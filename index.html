@@ -70,6 +70,7 @@ video::-webkit-media-controls, video::-webkit-media-controls-start-playback-butt
 .abierto .borroso { opacity: 1; }
 .pie { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(transparent, rgba(12, 11, 10, .55) 60%, rgba(12, 11, 10, .7)); opacity: 0; transition: opacity .9s; pointer-events: none; }
 .abierto .pie { opacity: 1; }
+.legal a { pointer-events: auto; color: inherit; display: inline-block; padding: 5px 10px 3px 0; }
 /* nombre legal y ciudad, siempre visibles abajo a la izquierda (los pide Meta para verificar el negocio) */
 .legal { position: fixed; z-index: 4; left: 16px; bottom: 10px; margin: 0; font: 500 11px/1.3 var(--sans); color: rgba(244, 239, 232, .55); letter-spacing: .01em; pointer-events: none; }
 .cuadro > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -407,7 +408,7 @@ html.dia {
 </div>
 <svg class="cursor" id="cursor" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 3 L4 27 L10.5 21 L15 31 L19.5 29 L15 19.2 L24 19.2 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
 <div class="onda" id="onda" aria-hidden="true"></div>
-<p class="legal">Alewox · Alejandro Nieblas Lopez · Hermosillo, Sonora, México</p>
+<p class="legal">Alewox · Alejandro Nieblas Lopez · Hermosillo, Sonora, México<br><a href="privacidad/">Privacidad</a> <a href="condiciones/">Condiciones</a></p>
 
 <a class="logo" href="#" aria-label="Alewox">
   <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2=".6" y2="0"><stop offset="0" stop-color="#ff6a33"/><stop offset="1" stop-color="#ffb06a"/></linearGradient></defs><polygon points="6,98 30,98 64,6 40,6" fill="url(#lg)"/><polygon points="52,38 64,6 98,98 74,98" fill="#f4efe8"/></svg>
