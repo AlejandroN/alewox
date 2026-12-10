@@ -621,6 +621,76 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
   .es-bajar svg { animation: none; }
 }
 .es-sec, .es-hero { scroll-margin-top: 70px; }
+
+/* ===== efectos del escaparate (solo la parte de abajo; el menú no se toca) ===== */
+@property --fx-ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.es-btn, .es-quiero { position: relative; overflow: hidden; isolation: isolate; transition: transform .25s, box-shadow .25s, translate .35s cubic-bezier(.2, .8, .2, 1), background .25s, border-color .25s; }
+.es-plan, .es-paso, .es-datos div, .es-lista-serv li, .es-ventana { position: relative; }
+.es-datos div, .es-lista-serv li { overflow: hidden; }
+.es-paso { padding: 22px 18px 20px; margin: 0 -18px; border-radius: 16px; cursor: pointer; transition: background .3s; }
+.es-paso::before { left: 18px; right: 18px; }
+.es-datos div, .es-plan, .es-lista-serv li { cursor: pointer; }
+/* luz que sigue al mouse dentro de cada cuadro */
+.fx-luz { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 122, 61, .16), transparent 70%); z-index: 1; }
+.dia .fx-luz { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(194, 82, 29, .12), transparent 70%); }
+.fx-sigue:hover > .fx-luz, .marcado > .fx-luz { opacity: 1; }
+/* aro de color que gira: marca el cuadro que elegiste */
+.fx-aro { position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2; background: conic-gradient(from var(--fx-ang), #ff7a3d, #e08aa1, #7a2040, #ffb27a, #ff7a3d); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transform: scale(1.03); transition: opacity .35s, transform .5s cubic-bezier(.2, 1.4, .4, 1); animation: fx-gira 4s linear infinite; }
+.marcado > .fx-aro { opacity: 1; transform: none; }
+@keyframes fx-gira { to { --fx-ang: 360deg; } }
+.es-paso.marcado, .es-datos div.marcado { background: color-mix(in srgb, var(--es-acento) 9%, transparent); }
+.es-plan.marcado { transform: translateY(-10px); box-shadow: 0 50px 100px -40px rgba(255, 122, 61, .55); }
+.es-planes:has(.marcado) .es-plan:not(.marcado) { opacity: .62; filter: saturate(.7); }
+.es-plan { transition: transform .45s cubic-bezier(.2, 1.2, .3, 1), opacity .4s, filter .4s, box-shadow .4s; }
+.fx-elegido { position: absolute; top: 0; left: 50%; translate: -50% 0; z-index: 3; font: 700 10.5px var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px 5px; border-radius: 0 0 10px 10px; background: var(--es-texto); color: var(--es-fondo); opacity: 0; scale: .6; transition: opacity .3s, scale .45s cubic-bezier(.2, 1.6, .4, 1); pointer-events: none; }
+.marcado > .fx-elegido { opacity: 1; scale: 1; }
+/* onda al hacer clic */
+.fx-onda { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: currentColor; opacity: .28; pointer-events: none; z-index: 3; animation: fx-onda .7s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes fx-onda { to { transform: scale(var(--fx-tam, 40)); opacity: 0; } }
+/* las ventanas del portafolio se inclinan en 3D con el mouse */
+.es-obras { perspective: 1100px; }
+.es-obra .es-ventana { transform-style: preserve-3d; }
+.es-obra:hover .es-ventana { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px); transition: transform .2s ease-out, box-shadow .45s, border-color .3s; }
+.es-obra:active .es-ventana { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.97); }
+.es-ventana .fx-brillo { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .22) 48%, transparent 62%); background-size: 250% 100%; background-position: var(--bx, 100%) 0; }
+.es-obra:hover .fx-brillo { opacity: 1; }
+/* burbuja "Ver página" que sigue al mouse sobre el portafolio */
+.fx-cursor { position: fixed; left: 0; top: 0; z-index: 40; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; display: grid; place-items: center; text-align: center; font: 700 13px/1.1 var(--sans); color: #1a0d08; background: linear-gradient(135deg, #ff6a33, #ffb27a); box-shadow: 0 14px 40px -10px rgba(255, 106, 51, .7); pointer-events: none; scale: 0; transition: scale .35s cubic-bezier(.2, 1.4, .4, 1); }
+.fx-cursor.ver { scale: 1; }
+/* barra de avance arriba */
+.fx-avance { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--es-grad); transform-origin: left; transform: scaleX(var(--p, 0)); pointer-events: none; }
+/* títulos que suben palabra por palabra */
+.fx-p { display: inline-block; overflow: clip; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+.fx-p > span { display: inline-block; translate: 0 110%; rotate: 5deg; transform-origin: left bottom; transition: translate 1s cubic-bezier(.2, .85, .2, 1), rotate 1s cubic-bezier(.2, .85, .2, 1); transition-delay: calc(var(--i) * 60ms + .12s); }
+.visto .fx-p > span { translate: none; rotate: none; }
+/* los cuadros de cada sección entran uno tras otro */
+.es-aparece:is(.es-obras, .es-planes, .es-pasos, .es-datos) > :not(.fx-listo) { opacity: 0; translate: 0 34px; transition: opacity .7s, translate .9s cubic-bezier(.2, .85, .2, 1); }
+.es-aparece.visto:is(.es-obras, .es-planes, .es-pasos, .es-datos) > :not(.fx-listo) { opacity: 1; translate: none; }
+.es-aparece.visto:is(.es-obras, .es-planes, .es-pasos, .es-datos) > :nth-child(2):not(.fx-listo) { transition-delay: 0.09s; }
+.es-aparece.visto:is(.es-obras, .es-planes, .es-pasos, .es-datos) > :nth-child(3):not(.fx-listo) { transition-delay: 0.18s; }
+.es-aparece.visto:is(.es-obras, .es-planes, .es-pasos, .es-datos) > :nth-child(4):not(.fx-listo) { transition-delay: 0.27s; }
+.es-aparece.visto:is(.es-obras, .es-planes, .es-pasos, .es-datos) > :nth-child(5):not(.fx-listo) { transition-delay: 0.36s; }
+.es-aparece.visto:is(.es-obras, .es-planes, .es-pasos, .es-datos) > :nth-child(6):not(.fx-listo) { transition-delay: 0.45s; }
+.es-aparece.visto:is(.es-obras, .es-planes, .es-pasos, .es-datos) > :nth-child(7):not(.fx-listo) { transition-delay: 0.54s; }
+.es-pasos .es-paso::before { transform: scaleX(0); transform-origin: left; transition: transform 1.1s cubic-bezier(.7, 0, .2, 1) .3s; }
+.es-pasos.visto .es-paso::before { transform: none; }
+.es-pasos.visto .es-paso:nth-child(2)::before { transition-delay: .6s; } .es-pasos.visto .es-paso:nth-child(3)::before { transition-delay: .9s; }
+.es-marco.es-aparece { transform: translateY(40px) scale(.94); transition: opacity 1s, transform 1.3s cubic-bezier(.2, .85, .2, 1); }
+.es-marco.es-aparece.visto { transform: none; }
+/* franja de giros que corre sola */
+.fx-cinta { margin-top: clamp(56px, 8vw, 100px); border-block: 1px solid var(--es-linea); overflow: hidden; padding: 20px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.fx-cinta > div { display: flex; width: max-content; animation: fx-corre 42s linear infinite; }
+.fx-cinta:hover > div { animation-play-state: paused; }
+.fx-cinta span { display: flex; align-items: center; gap: 44px; padding-right: 44px; font: 800 clamp(30px, 4.4vw, 58px)/1.05 var(--sans); letter-spacing: -.045em; white-space: nowrap; }
+.fx-cinta span:nth-child(odd) { color: transparent; -webkit-text-stroke: 1.2px color-mix(in srgb, var(--es-texto) 45%, transparent); }
+.fx-cinta span:nth-child(even) { background: var(--es-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fx-cinta span::after { content: ""; width: 12px; height: 12px; border-radius: 3px; rotate: 45deg; background: var(--naranja); flex: none; }
+@keyframes fx-corre { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-p > span, .es-aparece:is(.es-obras, .es-planes, .es-pasos, .es-datos) > * { translate: none; rotate: none; opacity: 1; transition: none; }
+  .fx-cinta > div, .fx-aro { animation: none; }
+  .es-pasos .es-paso::before { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -697,6 +767,8 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
       <div><b>Hermosillo</b><span>hecho en Sonora, para el mundo</span></div>
     </div>
   </div></section>
+
+  <div class="fx-cinta" aria-hidden="true"><div><span>Taquerías</span><span>Barberías</span><span>Estéticas</span><span>Talleres</span><span>Cafeterías</span><span>Gimnasios</span><span>Consultorios</span><span>Tiendas</span><span>Restaurantes</span><span>Eventos</span><span>Taquerías</span><span>Barberías</span><span>Estéticas</span><span>Talleres</span><span>Cafeterías</span><span>Gimnasios</span><span>Consultorios</span><span>Tiendas</span><span>Restaurantes</span><span>Eventos</span></div></div>
 
   <section class="es-sec" id="es-trabajos"><div class="es-ancho">
     <div class="es-cabeza es-aparece"><div><div class="es-eti">Portafolio</div><h2 class="es-h2">Páginas que ya <em>trabajan</em></h2></div><p>Un cliente real y muestras hechas por Alewox para distintos giros. Toca cualquiera para hojear el cuaderno de trabajos.</p></div>
@@ -1666,6 +1738,130 @@ if ('IntersectionObserver' in window && !reducir) {
 const esFilas = [...escaparate.querySelectorAll('.es-lista-serv li')], esFotosServ = [...escaparate.querySelectorAll('.es-foto-serv img')];
 esFilas.forEach((li, i) => li.addEventListener('pointerenter', () => { esFilas.forEach((x, k) => x.classList.toggle('activo', k === i)); esFotosServ.forEach((f, k) => f.classList.toggle('ver', k === i)); }));
 
+
+// ===== efectos del escaparate: luz, aro al elegir, onda al clic, 3D, títulos y cifras =====
+(() => {
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const MARCABLES = '.es-plan, .es-paso, .es-datos > div';
+  const SIGUEN = MARCABLES + ', .es-lista-serv li, .es-ventana';
+  const poner = (root) => {
+    root.querySelectorAll(SIGUEN).forEach((el) => {
+      if (el.querySelector(':scope > .fx-luz')) return;
+      el.classList.add('fx-sigue');
+      el.insertAdjacentHTML('beforeend', '<span class="fx-luz" aria-hidden="true"></span>');
+      if (el.matches(MARCABLES)) el.insertAdjacentHTML('beforeend', '<span class="fx-aro" aria-hidden="true"></span>');
+      if (el.matches('.es-plan')) el.insertAdjacentHTML('beforeend', '<span class="fx-elegido" aria-hidden="true">Tu elección</span>');
+      if (el.matches('.es-ventana')) el.insertAdjacentHTML('beforeend', '<span class="fx-brillo" aria-hidden="true"></span>');
+    });
+  };
+  poner(escaparate);
+  // la vista de planes del menú copia las tarjetas: también reciben los efectos
+  const vp = document.getElementById('vistaPlanes');
+  if (vp) new MutationObserver(() => { poner(vp); setTimeout(() => vp.querySelectorAll('.es-planes > *').forEach((c) => c.classList.add('fx-listo')), 1700); }).observe(vp, { childList: true });
+
+  // luz que sigue al mouse y onda al hacer clic (también en la vista de planes)
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest && e.target.closest('.fx-sigue');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+  document.addEventListener('pointerdown', (e) => {
+    if (reducir || !e.target.closest) return;
+    const el = e.target.closest('.escaparate .es-btn, .escaparate .es-quiero, .vista-planes .es-quiero, .fx-sigue');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const o = document.createElement('span');
+    o.className = 'fx-onda';
+    o.style.left = `${e.clientX - r.left}px`;
+    o.style.top = `${e.clientY - r.top}px`;
+    o.style.setProperty('--fx-tam', Math.ceil(Math.hypot(r.width, r.height) / 7));
+    const destino = el.matches('.es-ventana') ? el : el;
+    destino.append(o);
+    o.addEventListener('animationend', () => o.remove());
+  });
+  // al hacer clic, el cuadro se queda marcado con un aro de color; otro clic lo desmarca
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || e.target.closest('a, summary, button:not(.es-obra)')) return;
+    const el = e.target.closest(MARCABLES);
+    if (!el || !el.closest('.escaparate, .vista-planes')) return;
+    const ya = el.classList.contains('marcado');
+    el.parentElement.querySelectorAll(':scope > .marcado').forEach((x) => x.classList.remove('marcado'));
+    if (!ya) el.classList.add('marcado');
+  });
+  // servicios: al tocarlos en el celular también cambian la foto
+  escaparate.querySelectorAll('.es-lista-serv li').forEach((li) => li.addEventListener('click', () => li.dispatchEvent(new Event('pointerenter'))));
+
+  if (reducir) return;
+
+  // cuando ya entraron, los cuadros vuelven a sus animaciones normales de mouse
+  const listos = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { listos.unobserve(x.target); setTimeout(() => [...x.target.children].forEach((c) => c.classList.add('fx-listo')), 1700); } }), { threshold: 0.12 });
+  escaparate.querySelectorAll('.es-obras, .es-planes, .es-pasos, .es-datos').forEach((g) => listos.observe(g));
+
+  // títulos: cada palabra sube por separado
+  escaparate.querySelectorAll('.es-h2, .es-hero h2, .es-final h2').forEach((h) => {
+    let i = 0;
+    const caja = (n) => { const o = document.createElement('span'); o.className = 'fx-p'; const d = document.createElement('span'); d.style.setProperty('--i', i++); d.append(n); o.append(d); return o; };
+    const nodos = [...h.childNodes];
+    h.textContent = '';
+    nodos.forEach((n) => {
+      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) h.append(' '); else h.append(caja(document.createTextNode(t))); });
+      else if (n.nodeName === 'BR') h.append(n);
+      else h.append(caja(n));
+    });
+  });
+
+  // cifras que cuentan al aparecer
+  const contar = new IntersectionObserver((xs) => xs.forEach((x) => {
+    if (!x.isIntersecting) return;
+    contar.unobserve(x.target);
+    const b = x.target, txt = b.dataset.fx, m = txt.match(/\d+/), fin = +m[0], t0 = performance.now();
+    const paso = (t) => { const k = Math.min(1, (t - t0) / 1300), v = Math.round(fin * (1 - Math.pow(1 - k, 3))); b.textContent = txt.replace(m[0], v); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }), { threshold: 0.6 });
+  escaparate.querySelectorAll('.es-datos b').forEach((b) => { const m = b.textContent.match(/\d+/); if (m && +m[0] > 1) { b.dataset.fx = b.textContent; contar.observe(b); } });
+
+  // barra de avance arriba
+  const barra = escaparate.querySelector('.es-barra');
+  if (barra) {
+    barra.insertAdjacentHTML('beforeend', '<i class="fx-avance" aria-hidden="true"></i>');
+    const av = barra.lastElementChild;
+    const medir = () => { const r = escaparate.getBoundingClientRect(); av.style.setProperty('--p', Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)))); };
+    document.addEventListener('scroll', medir, { capture: true, passive: true });
+  }
+
+  if (!fino) return;
+  // portafolio: inclinación 3D, reflejo y burbuja "Ver página"
+  const burbuja = document.createElement('div');
+  burbuja.className = 'fx-cursor';
+  burbuja.setAttribute('aria-hidden', 'true');
+  burbuja.innerHTML = 'Ver<br>página';
+  document.body.append(burbuja);
+  escaparate.addEventListener('pointermove', (e) => {
+    const obra = e.target.closest('.es-obra');
+    burbuja.classList.toggle('ver', !!obra);
+    burbuja.style.translate = `${e.clientX}px ${e.clientY}px`;
+    if (!obra) return;
+    const v = obra.querySelector('.es-ventana'), r = v.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    v.style.setProperty('--ry', `${x * 9}deg`);
+    v.style.setProperty('--rx', `${-y * 7}deg`);
+    v.style.setProperty('--bx', `${100 - (x + 0.5) * 100}%`);
+  }, { passive: true });
+  escaparate.addEventListener('pointerleave', () => burbuja.classList.remove('ver'));
+  document.addEventListener('scroll', () => burbuja.classList.remove('ver'), { capture: true, passive: true });
+
+  // botones con imán: se acercan un poco al mouse
+  document.addEventListener('pointermove', (e) => {
+    const btn = e.target.closest && e.target.closest('.escaparate .es-btn, .escaparate .es-quiero, .vista-planes .es-quiero');
+    document.querySelectorAll('.fx-iman').forEach((x) => { if (x !== btn) { x.style.translate = ''; x.classList.remove('fx-iman'); } });
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    btn.classList.add('fx-iman');
+    btn.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.28}px`;
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
