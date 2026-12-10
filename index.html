@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Alewox | Hacemos que tu negocio venda más en internet</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Alewox hace que tu negocio venda más en internet: páginas web para negocios en Hermosillo, Sonora, y en cualquier parte del mundo. Conectadas a tu WhatsApp, listas desde 24 horas, desde $55 USD y con muestra gratis.">
+<meta name="description" content="Alewox hace que tu negocio venda más en internet: páginas web para negocios en Hermosillo, Sonora, y en cualquier parte del mundo. Conectadas a tu WhatsApp, listas desde 3 días, desde $85 USD y con prueba gratis al dar tu adelanto.">
 <link rel="canonical" href="https://alewox.com/">
 <link rel="stylesheet" href="media/fuentes/fuentes.css">
 <meta name="theme-color" content="#0c0b0a" id="color-tema">
 <meta property="og:title" content="Alewox | Hacemos que tu negocio venda más en internet">
-<meta property="og:description" content="Páginas web que te traen más clientes, conectadas a tu WhatsApp. Listas desde 24 horas. Muestra gratis.">
+<meta property="og:description" content="Páginas web que te traen más clientes, conectadas a tu WhatsApp. Listas desde 3 días. Prueba gratis al dar tu adelanto.">
 <meta property="og:image" content="https://alewox.com/media/portada-h.jpg">
 <meta property="og:url" content="https://alewox.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -378,6 +378,249 @@ html.dia {
 .dia.ligero .borroso { background: rgba(255, 250, 243, .38); }
 .dia.ligero .bloque, .dia.ligero .aviso { background: rgba(255, 250, 243, .92); }
 .dia.ligero .detalle { background: rgba(255, 252, 247, .97); }
+
+/* ---------- tercer color: vino (de noche tiñe el vidrio; de día, tarjetas rosa claro con letras vino) ---------- */
+:root { --vino: #4a1424; --vino-2: #e08aa1; }
+.escena::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .9s; background: radial-gradient(70% 60% at 100% 0%, rgba(74, 20, 36, .7), transparent 70%), radial-gradient(60% 55% at 0% 100%, rgba(74, 20, 36, .6), transparent 70%); }
+.abierto .escena::after { opacity: 1; }
+.bloque { background: color-mix(in srgb, var(--vino) 62%, transparent); border-color: color-mix(in srgb, var(--vino-2) 45%, transparent); }
+.bloque small { color: var(--vino-2); }
+.bloque span { color: #f1e6e9; }
+.bloque.destacado { background: rgba(255, 122, 61, .16); border-color: rgba(255, 122, 61, .65); }
+.bloque.destacado small { color: var(--naranja-2); }
+.legal { color: color-mix(in srgb, var(--vino-2) 80%, transparent); }
+.dia .escena::after { background: radial-gradient(70% 60% at 100% 0%, rgba(224, 138, 161, .4), transparent 70%), radial-gradient(60% 55% at 0% 100%, rgba(224, 138, 161, .3), transparent 70%); }
+.dia .bloque { background: color-mix(in srgb, var(--vino-2) 30%, rgba(255, 250, 243, .78)); border-color: color-mix(in srgb, var(--vino) 35%, transparent); }
+.dia .bloque b, .dia .bloque small { color: var(--vino); }
+.dia .bloque span { color: #2c2a28; }
+.dia .bloque.destacado { background: rgba(255, 236, 222, .85); border-color: rgba(214, 96, 40, .65); }
+.dia .bloque.destacado b { color: #1c1815; }
+.dia .bloque.destacado small { color: var(--naranja-2); }
+.dia .legal { color: #4a1424; text-shadow: 0 0 8px rgba(255, 248, 238, .9); font-weight: 600; }
+.legal { font-size: 12px; z-index: 8; } :root:not(.dia) .legal { color: rgba(244, 222, 228, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+@media (max-width: 720px) {
+  .bloque { background: color-mix(in srgb, var(--vino) 86%, #000); }
+  .dia .bloque { background: color-mix(in srgb, var(--vino-2) 28%, #fffaf3); }
+  .bloque.destacado { background: #3a1a0f; }
+  .dia .bloque.destacado { background: #ffece0; }
+}
+.ligero .bloque { background: color-mix(in srgb, var(--vino) 88%, #000); }
+.dia.ligero .bloque { background: color-mix(in srgb, var(--vino-2) 28%, #fffaf3); }
+
+/* ---------- escaparate: la portada sigue hacia abajo como una sola página (estilo editorial, limpio) ---------- */
+.es-bajar { position: fixed; z-index: 9; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); transform: translateY(20px); display: flex; align-items: center; gap: 10px; padding: 12px 22px 12px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); background: linear-gradient(100deg, #ff7a3d, #c2456a 60%, #7a2040); color: #fff; font: 700 15px var(--sans); letter-spacing: .01em; box-shadow: 0 14px 34px -10px rgba(194, 69, 106, .75), 0 0 0 6px rgba(255, 122, 61, .14); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s, transform .5s, box-shadow .3s; }
+.es-bajar:hover { box-shadow: 0 18px 40px -10px rgba(194, 69, 106, .9), 0 0 0 8px rgba(255, 122, 61, .2); }
+.es-bajar svg { width: 20px; height: 20px; animation: es-rebote 1.8s ease-in-out infinite; }
+@keyframes es-rebote { 50% { transform: translateY(3px); } }
+.abierto:not(.entrando):not(.bajo) .es-bajar { opacity: 1; pointer-events: auto; transform: none; transition-delay: 1.6s; }
+.dia .es-bajar { border-color: rgba(255, 255, 255, .6); }
+/* al tocar Planes en el menú: los planes nuevos (los mismos de abajo) a pantalla completa */
+.vista-planes { display: none; }
+.vista.modo-lista { display: block; padding: 0; overflow: hidden; }
+.modo-lista .vista-visual, .modo-lista .detalle { display: none; }
+.modo-lista .vista-planes { display: block; position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + 84px) 0 calc(env(safe-area-inset-bottom, 0px) + 40px); background: radial-gradient(60% 40% at 50% 0%, rgba(224, 138, 161, .16), transparent 70%), var(--es-fondo); color: var(--es-texto); }
+.dia .modo-lista .vista-planes { background: radial-gradient(60% 40% at 50% 0%, rgba(224, 138, 161, .28), transparent 70%), var(--es-fondo); }
+.modo-lista .volver-esc { z-index: 2; }
+.vista-planes .es-cabeza { text-align: center; display: block; margin-bottom: clamp(26px, 4vw, 44px); }
+.vista-planes .es-cabeza p { margin: 14px auto 0; justify-self: auto; max-width: 52ch; }
+.dia .modo-lista .volver-esc { background: rgba(255, 250, 243, .85); color: #1d1512; border-color: rgba(50, 30, 20, .15); }
+/* Planes: la tarjeta de en medio, con su propio color (naranja) para que resalte entre las de vino */
+.bloque.destacado { border: 1.5px solid #ff8a52; background: linear-gradient(160deg, rgba(255, 122, 61, .38), rgba(120, 40, 20, .55)); box-shadow: 0 0 0 4px rgba(255, 122, 61, .12), 0 18px 40px -14px rgba(255, 122, 61, .55); }
+.bloque.destacado small { color: #ffc29e; }
+.dia .bloque.destacado { border-color: #e2622a; background: linear-gradient(160deg, rgba(255, 214, 186, .95), rgba(255, 178, 130, .85)); box-shadow: 0 0 0 4px rgba(226, 98, 42, .12), 0 18px 40px -16px rgba(226, 98, 42, .5); }
+.dia .bloque.destacado small { color: #a63e10; }
+
+.escaparate, .vista-planes { --es-fondo: #0c0b0a; --es-tarjeta: #141011; --es-texto: #f4efe8; --es-gris: #a79c96; --es-linea: rgba(244, 239, 232, .1); --es-acento: var(--vino-2); --es-grad: linear-gradient(90deg, #ff7a3d, #e08aa1 55%, #7a2040); }
+.escaparate { position: relative; z-index: 7; display: none; margin-top: 100vh; margin-top: 100svh; background: var(--es-fondo); color: var(--es-texto); }
+.dia .escaparate, .dia .vista-planes { --es-fondo: #efe4d3; --es-tarjeta: #faf4ea; --es-texto: #1d1512; --es-gris: #6b5d54; --es-linea: rgba(50, 30, 20, .12); --es-acento: #8a2340; }
+.abierto .escaparate { display: block; }
+.escaparate::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: linear-gradient(transparent, var(--es-fondo)); pointer-events: none; }
+/* con el menú abierto, la portada se desplaza como una página normal: el escritorio y las tarjetas suben junto con lo demás */
+body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden; }
+.abierto .escena, .abierto .anillo, .abierto .hilos, .abierto .legal, .abierto .pie { position: absolute; }
+.abierto .escena { height: 100vh; height: 100svh; }
+.bajo .logo { opacity: 0; pointer-events: none; transition: opacity .3s; }
+
+.escaparate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.es-ancho { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 3.5vw, 40px); }
+.es-sec { padding: clamp(64px, 10vw, 130px) 0 0; }
+.es-eti { display: inline-flex; align-items: center; gap: 8px; font: 700 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--es-acento); margin-bottom: 16px; }
+.es-eti::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--es-grad); }
+.es-h2 { margin: 0; font: 800 clamp(36px, 5.2vw, 66px)/1 var(--sans); letter-spacing: -.045em; text-wrap: balance; }
+.es-h2 em, .es-hero h2 em, .es-final h2 em { font: inherit; font-style: normal; background: var(--es-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.es-cabeza { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+.es-cabeza p { margin: 0; color: var(--es-gris); font-size: 17px; line-height: 1.55; max-width: 44ch; justify-self: end; }
+.es-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px; font: 700 15px var(--sans); text-decoration: none; cursor: pointer; border: 0; transition: transform .25s, box-shadow .25s, background .25s; }
+.es-btn:hover { transform: translateY(-2px); }
+.es-btn.naranja { background: linear-gradient(135deg, #ff6a33, #ffa064); color: #1a0d08; box-shadow: 0 10px 30px -10px rgba(255, 106, 51, .7); }
+.es-btn.claro { background: #f4efe8; color: #14100e; }
+.es-btn.borde { border: 1px solid var(--es-linea); color: var(--es-texto); background: transparent; }
+.es-btn.borde:hover { border-color: var(--es-acento); }
+.es-btn.wa { background: var(--verde-wa); color: #052e14; }
+.es-btn svg { width: 17px; height: 17px; }
+/* lo que aparece al llegar: sube y se aclara, una sola vez */
+.es-aparece { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.es-aparece.visto { opacity: 1; transform: none; }
+
+/* barra de arriba (se queda pegada) */
+.es-barra { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top, 0px) + 12px) max(156px, calc(env(safe-area-inset-right, 0px) + 156px)) 12px max(18px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--es-fondo) 80%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--es-linea); }
+.ligero .es-barra { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--es-fondo); }
+.es-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: -.03em; margin-right: auto; }
+.es-logo b { color: var(--naranja); }
+.es-nav { display: flex; gap: 4px; margin-right: 6px; }
+.es-nav a, .es-arriba { padding: 8px 12px; border-radius: 999px; border: 0; background: none; color: var(--es-gris); font: 600 14px var(--sans); text-decoration: none; cursor: pointer; transition: color .2s, background .2s; }
+.es-nav a:hover, .es-arriba:hover { color: var(--es-texto); background: color-mix(in srgb, var(--es-texto) 7%, transparent); }
+.es-arriba { display: inline-flex; align-items: center; gap: 5px; }
+.es-barra .es-btn { min-height: 38px; padding: 8px 16px; font-size: 14px; }
+
+/* 1. portada del escaparate */
+.es-hero { padding: clamp(56px, 9vw, 110px) 0 0; text-align: center; }
+.es-hero .es-eti { justify-content: center; }
+.es-hero h2 { margin: 0 auto; max-width: 15ch; font: 800 clamp(44px, 7.4vw, 96px)/.95 var(--sans); letter-spacing: -.055em; text-wrap: balance; }
+.es-hero > .es-ancho > p { margin: 22px auto 30px; max-width: 46ch; color: var(--es-gris); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; }
+.es-botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.es-marco { position: relative; margin-top: clamp(40px, 6vw, 70px); aspect-ratio: 16 / 7.2; border-radius: 24px; overflow: hidden; background: #120c0d; border: 1px solid var(--es-linea); box-shadow: 0 60px 140px -60px rgba(160, 40, 80, .55), 0 30px 80px -40px rgba(255, 122, 61, .35); }
+.dia .es-marco { box-shadow: 0 50px 120px -60px rgba(122, 32, 64, .45), 0 20px 60px -30px rgba(80, 50, 30, .3); }
+.es-marco .es-foto { position: absolute; inset: 0; opacity: 0; transform: scale(1.05); transition: opacity 1.2s, transform 7s linear; }
+.es-marco .es-foto.ver { opacity: 1; transform: scale(1); }
+.es-marco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 6, 8, .65), transparent 40%); pointer-events: none; }
+.es-leyenda { position: absolute; z-index: 1; left: 22px; bottom: 18px; display: flex; align-items: center; gap: 12px; color: #f4efe8; font: 600 14px var(--sans); }
+.es-leyenda span { color: rgba(244, 239, 232, .7); font-weight: 500; }
+.es-puntos { position: absolute; z-index: 1; right: 20px; bottom: 20px; display: flex; gap: 6px; }
+.es-puntos button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 5px; background: rgba(244, 239, 232, .45); cursor: pointer; transition: width .4s, background .4s; }
+.es-puntos button[aria-current="true"] { width: 26px; background: #f4efe8; }
+
+/* datos en franja, divididos por líneas finas */
+.es-datos { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(40px, 6vw, 64px); border-top: 1px solid var(--es-linea); border-bottom: 1px solid var(--es-linea); }
+.es-datos div { padding: 22px 20px; text-align: left; }
+.es-datos div + div { border-left: 1px solid var(--es-linea); }
+.es-datos b { display: block; font: 800 clamp(24px, 2.6vw, 32px)/1.05 var(--sans); letter-spacing: -.04em; }
+.es-datos span { display: block; margin-top: 4px; color: var(--es-gris); font-size: 14px; }
+
+/* 2. trabajos en ventanas de navegador */
+.es-obras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.es-obra { grid-column: span 2; }
+/* los dos clientes reales van grandes arriba; las 5 muestras en filas de 3 y 2 */
+.es-obra:nth-child(-n+2), .es-obra:nth-child(n+6) { grid-column: span 3; }
+.es-obra { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.es-ventana { border-radius: 14px; overflow: hidden; background: var(--es-tarjeta); border: 1px solid var(--es-linea); box-shadow: 0 24px 60px -36px rgba(0, 0, 0, .6); transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s, border-color .3s; }
+.dia .es-ventana { box-shadow: 0 24px 50px -34px rgba(80, 50, 30, .4); }
+.es-ventana i { display: flex; gap: 5px; padding: 9px 12px; border-bottom: 1px solid var(--es-linea); }
+.es-ventana i::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff6159; box-shadow: 13px 0 0 #ffbd2e, 26px 0 0 #28c940; }
+.es-ventana div { aspect-ratio: 4 / 3; overflow: hidden; }
+.es-ventana img { object-position: top; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.es-obra:hover .es-ventana, .es-obra:focus-visible .es-ventana { transform: translateY(-6px); border-color: color-mix(in srgb, var(--es-acento) 50%, transparent); box-shadow: 0 34px 70px -36px rgba(160, 40, 80, .6); }
+.es-obra:hover img { transform: scale(1.04); }
+.es-obra b { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 17px; letter-spacing: -.02em; }
+.es-obra small { display: block; color: var(--es-gris); font-size: 14px; margin-top: 2px; }
+.es-real { font: 700 11px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: #1a0d08; background: var(--naranja); padding: 2px 8px; border-radius: 999px; }
+.es-mas-link { display: flex; justify-content: center; margin-top: 34px; }
+
+/* 3. lo que hacemos: foto grande y lista numerada con líneas finas */
+.es-servicios { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 70px); align-items: start; }
+.es-foto-serv { position: sticky; top: 90px; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; border: 1px solid var(--es-linea); }
+.es-foto-serv img { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
+.es-foto-serv img.ver { opacity: 1; }
+.es-lista-serv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--es-linea); }
+.es-lista-serv li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 24px 6px; border-bottom: 1px solid var(--es-linea); cursor: default; transition: background .3s, padding .3s; }
+.es-lista-serv li:hover, .es-lista-serv li.activo { background: linear-gradient(90deg, color-mix(in srgb, var(--vino) 30%, transparent), transparent); padding-left: 14px; }
+.dia .es-lista-serv li:hover, .dia .es-lista-serv li.activo { background: linear-gradient(90deg, rgba(224, 138, 161, .22), transparent); }
+.es-lista-serv .n { font: 700 13px var(--sans); color: var(--es-acento); padding-top: 6px; letter-spacing: .06em; }
+.es-lista-serv b { display: block; font: 700 clamp(21px, 2.2vw, 26px)/1.15 var(--sans); letter-spacing: -.03em; }
+.es-lista-serv p { margin: 6px 0 0; color: var(--es-gris); }
+.es-chip { display: inline-block; margin-left: 8px; vertical-align: 4px; font: 700 11px var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--es-acento); border: 1px solid color-mix(in srgb, var(--es-acento) 45%, transparent); padding: 2px 8px; border-radius: 999px; }
+
+/* 4. tres pasos con línea de color (como una línea de tiempo) */
+.es-pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+.es-paso { padding-top: 22px; position: relative; }
+.es-paso::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--es-grad); opacity: .9; }
+.es-paso .es-num { font: 700 13px var(--sans); letter-spacing: .1em; color: var(--es-acento); }
+.es-paso b { display: block; margin-top: 10px; font: 700 23px/1.15 var(--sans); letter-spacing: -.03em; }
+.es-paso p { margin: 8px 0 0; color: var(--es-gris); line-height: 1.55; }
+
+/* 5. planes: lo importante arriba, las mejoras en el color de cada plan y el resto plegado */
+.es-planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.es-plan { --c: var(--es-texto); --c2: rgba(244, 239, 232, .05); border-radius: 22px; background: var(--es-tarjeta); border: 1px solid var(--es-linea); overflow: hidden; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.es-plan:hover { transform: translateY(-4px); }
+.es-plan.pro { --c: #ff8a4c; --c2: rgba(255, 122, 61, .14); border-color: rgba(255, 122, 61, .5); box-shadow: 0 40px 90px -44px rgba(255, 122, 61, .6); }
+.es-plan.elite { --c: var(--vino-2); --c2: rgba(224, 138, 161, .14); border-color: rgba(224, 138, 161, .45); box-shadow: 0 40px 90px -44px rgba(160, 40, 80, .7); }
+.dia .es-plan { --c2: rgba(50, 30, 20, .04); box-shadow: 0 24px 60px -40px rgba(80, 50, 30, .35); }
+.dia .es-plan.pro { --c: #c2521d; --c2: rgba(255, 122, 61, .1); }
+.dia .es-plan.elite { --c: #8a2340; --c2: rgba(224, 138, 161, .18); border-color: rgba(138, 35, 64, .3); }
+.es-plan-cab { position: relative; padding: 24px 24px 20px; background: linear-gradient(160deg, var(--c2), transparent 70%); }
+.es-etq { position: absolute; top: 22px; right: 22px; font: 700 11px var(--sans); letter-spacing: .05em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--c); color: #1a0d08; }
+.dia .es-etq { color: #fff; }
+.es-plan-nom { font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
+.es-plan-frase { color: var(--es-gris); font-size: 14.5px; }
+.es-precio { display: flex; align-items: baseline; gap: 8px; margin-top: 18px; }
+.es-precio b { font-size: 50px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.es-precio span { color: var(--es-gris); font-size: 13.5px; line-height: 1.25; }
+.es-mes { margin-top: 8px; font-size: 14.5px; }
+.es-mes b { color: var(--c); }
+.es-quiero { display: block; margin-top: 18px; text-align: center; padding: 13px; border-radius: 999px; background: var(--es-texto); color: var(--es-fondo); font-weight: 700; text-decoration: none; transition: transform .2s; }
+.es-quiero:hover { transform: translateY(-2px); }
+.pro .es-quiero { background: linear-gradient(135deg, #ff6a33, #ffa064); color: #1a0d08; }
+.elite .es-quiero { background: linear-gradient(135deg, #7a2040, #d97f97); color: #fff; }
+.es-clave { padding: 18px 24px; border-top: 1px solid var(--es-linea); }
+.es-clave .es-t { font-size: 16.5px; font-weight: 700; color: var(--c); }
+.es-clave ul, .es-lista ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.es-clave li, .es-lista li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; font-size: 14.5px; }
+.es-clave li::before, .es-lista li::before { content: ""; width: 9px; height: 5px; margin: 7px 0 0 2px; border: solid var(--es-gris); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.es-lista li.m { color: var(--c); font-weight: 600; }
+.es-lista li.m::before, .es-clave li::before { border-color: var(--c); }
+.es-lista { padding: 4px 24px 22px; border-top: 1px solid var(--es-linea); }
+.es-lista h4 { margin: 16px 0 0; font: 700 11.5px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--es-gris); }
+.es-mas summary { list-style: none; cursor: pointer; margin-top: 16px; font: 700 14px var(--sans); color: var(--c); display: flex; align-items: center; gap: 6px; }
+.es-mas summary::-webkit-details-marker { display: none; }
+.es-mas summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .3s; }
+.es-mas[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.es-mas[open] > div { animation: es-abre .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes es-abre { from { opacity: 0; transform: translateY(-6px); } }
+.es-nota { margin: 22px auto 0; max-width: 80ch; text-align: center; color: var(--es-gris); font-size: 14px; }
+
+/* 6. cierre grande con resplandor de color */
+.es-final { position: relative; overflow: hidden; margin-top: clamp(64px, 10vw, 130px); padding: clamp(80px, 12vw, 150px) 20px; text-align: center; background: radial-gradient(60% 80% at 50% 115%, rgba(255, 122, 61, .75), transparent 70%), radial-gradient(55% 70% at 20% 110%, rgba(160, 40, 80, .9), transparent 70%), radial-gradient(55% 70% at 85% 110%, rgba(224, 138, 161, .55), transparent 70%), #0c0809; color: #f4efe8; }
+.es-final h2 { margin: 0 auto; max-width: 16ch; font: 800 clamp(40px, 6vw, 78px)/.98 var(--sans); letter-spacing: -.05em; }
+.es-final h2 em { background: linear-gradient(90deg, #ffb08a, #f6b8c8); -webkit-background-clip: text; background-clip: text; }
+.es-final p { margin: 18px auto 30px; color: rgba(244, 239, 232, .78); font-size: 18px; max-width: 42ch; }
+
+/* pie con columnas */
+.es-pie { background: #0c0809; color: rgba(244, 239, 232, .7); border-top: 1px solid rgba(244, 239, 232, .08); }
+.es-pie .es-ancho { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 30px; padding-top: 50px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); font-size: 14px; }
+.es-pie b { display: block; color: #f4efe8; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+.es-pie a, .es-pie button { display: block; padding: 4px 0; color: inherit; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; text-align: left; }
+.es-pie a:hover, .es-pie button:hover { color: #f4efe8; }
+.es-pie .es-logo { color: #f4efe8; margin-bottom: 10px; }
+.es-pie p { margin: 0; max-width: 32ch; line-height: 1.55; }
+
+@media (max-width: 860px) {
+  .es-cabeza { grid-template-columns: 1fr; gap: 14px; } .es-cabeza p { justify-self: start; }
+  .es-nav, .es-barra .es-btn { display: none; }
+  .es-marco { aspect-ratio: 4 / 5; }
+  .es-datos { grid-template-columns: repeat(2, 1fr); }
+  .es-datos div:nth-child(3) { border-left: 0; }
+  .es-datos div:nth-child(n+3) { border-top: 1px solid var(--es-linea); }
+  .es-obras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .es-obra, .es-obra:nth-child(-n+2), .es-obra:nth-child(n+6) { grid-column: auto; }
+  .es-obra:last-child { grid-column: 1 / -1; }
+  .es-servicios { grid-template-columns: 1fr; }
+  .es-foto-serv { position: relative; top: 0; aspect-ratio: 16 / 10; }
+  .es-pasos, .es-planes { grid-template-columns: minmax(0, 1fr); }
+  .es-planes { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .es-plan.pro { order: -1; }
+  .es-pie .es-ancho { grid-template-columns: 1fr 1fr; }
+  .es-pie .es-ancho > div:first-child { grid-column: span 2; }
+}
+@media (max-width: 520px) {
+  .es-obras { gap: 12px 10px; } .es-obra b { font-size: 15px; margin-top: 10px; flex-wrap: wrap; gap: 4px 6px; } .es-obra small { font-size: 12.5px; } .es-ventana i { padding: 6px 9px; }
+  .es-hero { text-align: left; } .es-hero .es-eti { justify-content: flex-start; } .es-hero h2 { margin: 0; } .es-hero > .es-ancho > p { margin-left: 0; } .es-botones { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-aparece, .es-marco .es-foto, .es-foto-serv img { transition: none; }
+  .es-aparece { opacity: 1; transform: none; }
+  .es-bajar svg { animation: none; }
+}
+.es-sec, .es-hero { scroll-margin-top: 70px; }
 </style>
 </head>
 <body>
@@ -424,6 +667,117 @@ html.dia {
   </span>
 </button>
 
+<!-- escaparate: la portada sigue hacia abajo desde el menú principal -->
+<button class="es-bajar" id="es-bajar" type="button" aria-label="Ver más de Alewox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>Desliza para ver más</button>
+<div class="escaparate" id="escaparate">
+  <div class="es-barra">
+    <span class="es-logo"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><polygon points="6,98 30,98 64,6 40,6" fill="#ff7a3d"/><polygon points="52,38 64,6 98,98 74,98" fill="currentColor"/></svg>alewox<b>.</b></span>
+    <nav class="es-nav" aria-label="Secciones"><a href="#es-trabajos">Trabajos</a><a href="#es-servicios">Servicios</a><a href="#es-planes">Planes</a></nav>
+    <button class="es-arriba" type="button" data-es-cerrar><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Menú</button>
+    <a class="es-btn naranja" href="#es-planes">Ver planes</a>
+  </div>
+
+  <section class="es-hero"><div class="es-ancho">
+    <div class="es-aparece"><div class="es-eti">Páginas web, fotos y videos con IA</div>
+      <h2>Tu negocio, listo para <em>vender</em> en internet</h2>
+      <p>Diseñamos tu página, tus fotos y tus videos para que te encuentren y te escriban. Al dar tu adelanto te mostramos una prueba gratis de tu página.</p>
+      <div class="es-botones"><a class="es-btn naranja" href="#es-planes"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.5L12 16l-1.8-5.5L4.5 9l5.7-1.4z"/></svg>Ver planes</a><button class="es-btn borde" type="button" data-ir="hablemos">Escríbeme</button></div></div>
+    <div class="es-marco es-aparece">
+      <img class="es-foto ver" src="img/alewox-taqueria.jpg" alt="Taquero cortando pastor del trompo" loading="lazy" decoding="async">
+      <img class="es-foto" src="img/alewox-barberia.jpg" alt="Barbero arreglando la barba de un cliente" loading="lazy" decoding="async">
+      <img class="es-foto" src="img/alewox-cafe.jpg" alt="Barista sonriendo en su cafetería" loading="lazy" decoding="async">
+      <img class="es-foto" src="img/alewox-taller.jpg" alt="Mecánico trabajando en su taller" loading="lazy" decoding="async">
+      <div class="es-leyenda">Fotos hechas con IA <span>por Alewox</span></div>
+      <div class="es-puntos" role="group" aria-label="Fotos"><button type="button" aria-label="Foto 1" aria-current="true"></button><button type="button" aria-label="Foto 2"></button><button type="button" aria-label="Foto 3"></button><button type="button" aria-label="Foto 4"></button></div>
+    </div>
+    <div class="es-datos es-aparece">
+      <div><b>3 días</b><span>tu página lista, desde</span></div>
+      <div><b>$85 USD</b><span>pago de inicio, desde</span></div>
+      <div><b>1 a 1</b><span>te atiende una persona</span></div>
+      <div><b>Hermosillo</b><span>hecho en Sonora, para el mundo</span></div>
+    </div>
+  </div></section>
+
+  <section class="es-sec" id="es-trabajos"><div class="es-ancho">
+    <div class="es-cabeza es-aparece"><div><div class="es-eti">Portafolio</div><h2 class="es-h2">Páginas que ya <em>trabajan</em></h2></div><p>Un cliente real y muestras hechas por Alewox para distintos giros. Toca cualquiera para hojear el cuaderno de trabajos.</p></div>
+    <div class="es-obras es-aparece">
+      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/kbar.jpg" alt="" loading="lazy" decoding="async"></div></span><b>K-BAR <span class="es-real">Cliente real</span></b><small>Snack bar para eventos</small></button>
+      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/aprender.jpg" alt="" loading="lazy" decoding="async"></div></span><b>Aprender jugando <span class="es-real">Cliente real</span></b><small>Educación física</small></button>
+      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/brasa.jpg" alt="" loading="lazy" decoding="async"></div></span><b>Brasa Burger</b><small>Hamburguesa que se arma capa por capa</small></button>
+      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/duna.jpg" alt="" loading="lazy" decoding="async"></div></span><b>Duna Runner</b><small>Tenis en 3D</small></button>
+      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/estetica.jpg" alt="" loading="lazy" decoding="async"></div></span><b>Bella Luna</b><small>Estética</small></button>
+      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/taqueria.jpg" alt="" loading="lazy" decoding="async"></div></span><b>La Brasa</b><small>Taquería</small></button>
+      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/taller.jpg" alt="" loading="lazy" decoding="async"></div></span><b>Taller Torque</b><small>Automotriz</small></button>
+    </div>
+    <div class="es-mas-link"><button class="es-btn borde" type="button" data-ir="portafolio">Hojear el cuaderno de trabajos</button></div>
+  </div></section>
+
+  <section class="es-sec" id="es-servicios"><div class="es-ancho">
+    <div class="es-cabeza es-aparece"><div><div class="es-eti">Lo que hacemos</div><h2 class="es-h2">Todo para que tu negocio <em>crezca</em></h2></div><p>Una sola persona te atiende de principio a fin: tú solo mandas tus datos y fotos.</p></div>
+    <div class="es-servicios es-aparece">
+      <div class="es-foto-serv"><img class="ver" src="img/alewox-estudio.jpg" alt="" loading="lazy" decoding="async"><img src="img/alewox-barberia.jpg" alt="" loading="lazy" decoding="async"><img src="img/alewox-cafe.jpg" alt="" loading="lazy" decoding="async"><img src="img/alewox-celular.jpg" alt="" loading="lazy" decoding="async"><img src="img/alewox-mostrador.jpg" alt="" loading="lazy" decoding="async"></div>
+      <ol class="es-lista-serv">
+        <li class="activo"><span class="n">01</span><div><b>Páginas web a la medida</b><p>Perfectas en el celular y conectadas a tu WhatsApp y Google Maps.</p></div></li>
+        <li><span class="n">02</span><div><b>Fotos y videos con IA</b><p>Contenido profesional de tu negocio, sin fotógrafo ni estudio.</p></div></li>
+        <li><span class="n">03</span><div><b>Asistente de WhatsApp <span class="es-chip">Próximamente</span></b><p>Contesta a tus clientes 24/7 y te avisa quién quiere comprar.</p></div></li>
+        <li><span class="n">04</span><div><b>Herramientas digitales</b><p>Agenda, cotizador, tarjeta de lealtad y más, hechas para tu negocio.</p></div></li>
+        <li><span class="n">05</span><div><b>Google Maps y reseñas</b><p>Que te encuentren cerca y que tus clientes te califiquen.</p></div></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="es-sec"><div class="es-ancho">
+    <div class="es-cabeza es-aparece"><div><div class="es-eti">Cómo trabajamos</div><h2 class="es-h2">Tu página en <em>3 pasos</em></h2></div><p>Sin juntas largas ni formularios eternos.</p></div>
+    <div class="es-pasos es-aparece">
+      <div class="es-paso"><div class="es-num">PASO 01</div><b>Elige tu plan</b><p>Das tu adelanto y te mostramos una prueba gratis de tu página.</p></div>
+      <div class="es-paso"><div class="es-num">PASO 02</div><b>Mándame tus datos</b><p>Llenas el formulario o me escribes por WhatsApp con tus fotos.</p></div>
+      <div class="es-paso"><div class="es-num">PASO 03</div><b>Recibe tu página</b><p>La revisas, pides ajustes y queda lista para recibir clientes.</p></div>
+    </div>
+  </div></section>
+
+  <section class="es-sec" id="es-planes"><div class="es-ancho">
+    <div class="es-cabeza es-aparece"><div><div class="es-eti">Planes</div><h2 class="es-h2">Elige cómo <em>crecer</em></h2></div><p>Un pago de inicio, meses incluidos y después una mensualidad. Precios en dólares.</p></div>
+    <div class="es-planes es-aparece">
+      <article class="es-plan">
+        <div class="es-plan-cab"><div class="es-plan-nom">Esencial</div><div class="es-plan-frase">Para verte profesional en internet</div>
+          <div class="es-precio"><b>$85</b><span>USD<br>pago de inicio</span></div>
+          <div class="es-mes"><b>1 mes incluido</b>, luego $14 al mes</div>
+          <a class="es-quiero" data-plan="Esencial" target="_blank" rel="noopener">Quiero el Esencial</a></div>
+        <div class="es-clave"><div class="es-t">Página a la medida en 3 días</div><ul><li>Dominio .com y correo propio por 1 año</li><li>1 herramienta digital al contratar</li></ul></div>
+        <div class="es-lista"><h4>Cada mes recibes</h4><ul><li class="m">4 estados de WhatsApp listos</li><li>3 cambios a tu página</li><li>Reporte de visitas</li></ul>
+          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li>Conectada a tu WhatsApp y Google Maps</li><li>Logo con colores y guía de marca</li><li>15 fotos con IA y 10 de tus fotos mejoradas</li><li>Kit de redes con 10 plantillas</li><li>7 estados de WhatsApp y 4 videos cortos</li><li>Google Maps optimizado y QR de reseñas</li><li>Menú en PDF, tarjeta digital y cotización</li><li>2 rondas de ajustes</li></ul></div></details></div>
+      </article>
+      <article class="es-plan pro">
+        <div class="es-plan-cab"><span class="es-etq">Más vendido</span><div class="es-plan-nom">PRO</div><div class="es-plan-frase">Para vender más en internet</div>
+          <div class="es-precio"><b>$115</b><span>USD<br>pago de inicio</span></div>
+          <div class="es-mes"><b>2 meses incluidos</b>, luego $19 al mes</div>
+          <a class="es-quiero" data-plan="PRO" target="_blank" rel="noopener">Quiero el PRO</a></div>
+        <div class="es-clave"><div class="es-t">Página para vender en 5 días</div><ul><li>Citas, pedidos, cotizaciones y catálogo</li><li>Asistente de WhatsApp con IA, 1 mes</li></ul></div>
+        <div class="es-lista"><h4>Cada mes recibes</h4><ul><li class="m">1 herramienta digital nueva cada 2 meses</li><li class="m">4 posts y 1 video corto</li><li class="m">5 cambios a tu página</li></ul>
+          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><h4>Todo lo del Esencial, y además</h4><ul><li class="m">SEO local para salir en Google</li><li class="m">4 anuncios en video, 12 posts y 4 historias</li><li class="m">10 fotos más con IA de lo que más vendes</li><li class="m">Portada en 3D y títulos animados</li><li class="m">Mensajes para recuperar clientes</li><li class="m">Estudio de 5 competidores</li><li>3 rondas de ajustes</li></ul></div></details></div>
+      </article>
+      <article class="es-plan elite">
+        <div class="es-plan-cab"><span class="es-etq">Todo incluido</span><div class="es-plan-nom">Élite</div><div class="es-plan-frase">Todo lo que necesitas</div>
+          <div class="es-precio"><b>$199</b><span>USD<br>pago de inicio</span></div>
+          <div class="es-mes"><b>3 meses incluidos</b>, luego $29 al mes</div>
+          <a class="es-quiero" data-plan="Élite" target="_blank" rel="noopener">Quiero el Élite</a></div>
+        <div class="es-clave"><div class="es-t">Página única, interactiva o en 3D</div><ul><li>Video de marca tipo comercial</li><li>Asistente con IA, 3 meses</li></ul></div>
+        <div class="es-lista"><h4>Cada mes recibes</h4><ul><li class="m">1 herramienta digital nueva cada mes</li><li class="m">8 posts y 2 videos cortos</li><li class="m">Cambios ilimitados y soporte en 24 horas</li></ul>
+          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><h4>Todo lo del PRO, y además</h4><ul><li class="m">En español e inglés</li><li class="m">Logo premium y manual de marca</li><li class="m">20 fotos y video en máxima calidad</li><li class="m">Dominio por 2 años</li><li class="m">Estudio de mercado, Excel de ventas y contratos</li><li class="m">Atención prioritaria</li><li>Ajustes ilimitados, entrega en 7 días</li></ul></div></details></div>
+      </article>
+    </div>
+    <p class="es-nota">Al dar tu adelanto recibes una prueba gratis de tu página. En color, lo que cada plan agrega. Sin tiempo mínimo. Pagas con PayPal o transferencia.</p>
+  </div></section>
+
+  <section class="es-final"><div class="es-aparece"><h2>¿Hacemos crecer <em>tu negocio</em>?</h2><p>Elige tu plan o escríbeme. Te contesto yo, no un call center.</p><div class="es-botones"><a class="es-btn claro" href="#es-planes">Ver planes</a><a class="es-btn wa" id="es-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div></div></section>
+  <footer class="es-pie"><div class="es-ancho">
+    <div><span class="es-logo"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><polygon points="6,98 30,98 64,6 40,6" fill="#ff7a3d"/><polygon points="52,38 64,6 98,98 74,98" fill="currentColor"/></svg>alewox<b>.</b></span><p>Páginas web, fotos y videos con IA para negocios. Alejandro Nieblas Lopez, Hermosillo, Sonora, México.</p></div>
+    <div><b>Servicios</b><a href="#es-planes">Planes</a><a href="#es-trabajos">Portafolio</a><a href="#es-servicios">Lo que hacemos</a></div>
+    <div><b>Alewox</b><button type="button" data-ir="nosotros">Todo sobre nosotros</button><button type="button" data-ir="formulario">Formulario</button><button type="button" data-ir="hablemos">Hablemos</button></div>
+    <div><b>Legal</b><a href="privacidad/">Privacidad</a><a href="condiciones/">Condiciones</a></div>
+  </div></footer>
+</div>
+
 <main class="solo-lectores">
   <section>
     <h2>Páginas web para negocios en Hermosillo y en todo el mundo</h2>
@@ -450,7 +804,7 @@ html.dia {
   <section>
     <h2>Cómo trabajamos</h2>
     <ol>
-      <li>Mira tu muestra gratis antes de pagar.</li>
+      <li>Eliges tu plan, das tu adelanto y te mostramos una prueba gratis de tu página.</li>
       <li>Me mandas tus datos y fotos por WhatsApp o con el formulario.</li>
       <li>Tu página queda lista para compartir en Google, Instagram, Facebook y WhatsApp: el Básico en 24 horas; Esencial, PRO y Élite de 3 a 7 días hábiles.</li>
     </ol>
@@ -464,12 +818,11 @@ html.dia {
     <h3>¿Hay mensualidad?</h3>
     <p>Sí. Cada plan incluye meses sin costo (Básico 1, Esencial 3, PRO 6 y Élite 8). Después, la mensualidad mantiene tu página en línea con hospedaje, soporte y tus cambios del mes: Básico $9, Esencial $14, PRO $19 y Élite $29 USD. Si no se paga, la página se pausa.</p>
     <h3>¿Puedo ver cómo quedaría antes de pagar?</h3>
-    <p>Sí, con la muestra gratis ves cómo se vería la página de tu negocio.</p>
+    <p>Sí. Al dar tu adelanto te mostramos una prueba gratis de tu página antes de terminarla.</p>
   </section>
   <section>
     <h2>Contacto</h2>
     <ul>
-      <li><a href="muestra/index.html">Crea tu muestra gratis</a></li>
       <li><a href="formulario/index.html">¿Ya tienes un plan? Llena tu formulario y recibe tu página</a></li>
       <li><a href="https://wa.me/526624002958">Escríbeme por WhatsApp</a></li>
       <li><a href="mailto:hola@alewox.com">hola@alewox.com</a></li>
@@ -488,6 +841,7 @@ html.dia {
   <button class="volver-esc" id="volver" type="button">← Volver al escritorio</button>
   <div class="vista-visual"><div class="grande-marco" id="marco"><div class="grande" id="grande"></div></div></div>
   <section class="detalle" id="detalle"></section>
+  <div class="vista-planes" id="vistaPlanes"></div>
   <iframe class="cuaderno" id="cuaderno" title="Cuaderno de trabajos de Alewox" allow="fullscreen"></iframe>
 </div>
 
@@ -572,7 +926,7 @@ function usarToma(nombre, otraVez) {
   video.play().catch(() => {});
 }
 // si el cel no lo dejó arrancar (por ejemplo, en ahorro de batería), arranca en cuanto lo carga o con el primer toque
-const arrancarVideo = () => { if (video.paused) video.play().catch(() => {}); };
+const arrancarVideo = () => { if (video.paused && scrollY < innerHeight * 0.6) video.play().catch(() => {}); };
 video.addEventListener('canplay', arrancarVideo);
 ['touchstart', 'pointerdown', 'scroll'].forEach((ev) => addEventListener(ev, arrancarVideo, { passive: true }));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) arrancarVideo(); });
@@ -601,15 +955,16 @@ function acomodar() {
 addEventListener('resize', acomodar);
 
 // ---------- al abrir: la cámara centra la laptop y los servicios salen alrededor ----------
-const SERVICIOS = [
-  // lugar: arriba al centro y pares simétricos (en compu); cel-a arriba y dos filas de dos (en cel)
-  { id: 'muestra', dato: 'Gratis', titulo: 'Muestra gratis', texto: 'Mira tu página antes de pagar un peso.', precio: 'En 1 minuto', lugar: 'arriba', cel: 'cel-a', destacado: true },
-  { id: 'portafolio', dato: 'Trabajos', titulo: 'Portafolio', texto: 'Páginas que ya hicimos para negocios reales.', precio: 'Ver trabajos', lugar: 'izq-0', cel: 'cel-b1' },
-  { id: 'planes', dato: 'Desde $55 USD', titulo: 'Planes y extras', texto: 'Tu página y todo lo que la hace crecer.', precio: 'Básico $55 · Esencial $85 · PRO $115 · Élite $199', lugar: 'der-0', cel: 'cel-b2' },
-  { id: 'nosotros', dato: 'Alewox', titulo: 'Todo sobre nosotros', texto: 'Quiénes somos, qué hacemos y cómo trabajamos.', precio: 'Desde Hermosillo para el mundo', lugar: 'abajo-izq', cel: 'cel-c1' },
-  { id: 'hablemos', dato: 'Te contesto yo', titulo: 'Hablemos', texto: 'Escríbeme por WhatsApp y te contesto yo.', precio: '662 400 2958', lugar: 'abajo-der', cel: 'cel-c2' },
+// en el menú van 4 tarjetas en diamante (arriba, izquierda, derecha y abajo); "oculto" se abre solo desde la parte de abajo
+const SERVICIOS_TODOS = [
+  { id: 'planes', dato: 'Desde $85 USD', titulo: 'Planes y extras', texto: 'Tu página y todo lo que la hace crecer. Con tu adelanto, prueba gratis.', precio: 'Esencial $85 · PRO $115 · Élite $199', lugar: 'arriba', cel: 'cel-a', destacado: true },
+  { id: 'portafolio', dato: 'Trabajos', titulo: 'Portafolio', texto: 'Páginas que ya hicimos para negocios reales.', precio: 'Ver trabajos', lugar: 'izq', cel: 'cel-b1' },
+  { id: 'asistente', dato: 'Pregúntale', titulo: 'Asistente Alewox', texto: 'Resuelve tus dudas aquí mismo, sin salir de la página.', precio: 'Próximamente', lugar: 'der', cel: 'cel-b2' },
   { id: 'formulario', dato: 'Formulario', titulo: '¿Ya tienes un plan?', texto: 'Llena tu formulario y recibe tu página.', precio: 'Llenar formulario', lugar: 'abajo', cel: 'cel-d' },
+  { id: 'nosotros', dato: 'Alewox', titulo: 'Todo sobre nosotros', texto: '', precio: '', oculto: true },
+  { id: 'hablemos', dato: 'Te contesto yo', titulo: 'Hablemos', texto: '', precio: '', oculto: true },
 ];
+const SERVICIOS = SERVICIOS_TODOS.filter((s) => !s.oculto);
 const anillo = document.getElementById('anillo');
 anillo.innerHTML = SERVICIOS.map((s, i) => `<button class="bloque${s.destacado ? ' destacado' : ''}${['arriba', 'abajo', 'abajo-izq', 'abajo-der'].includes(s.lugar) ? ' centro' : ''}" data-id="${s.id}" style="transition-delay:${reducir ? 0 : 0.5 + i * 0.09}s"><i class="dato">${esc(s.dato)}</i><b>${esc(s.titulo)}</b><span>${esc(s.texto)}</span><small>${esc(s.precio)}</small></button>`).join('');
 const bloques = [...anillo.children];
@@ -635,12 +990,15 @@ const ESCENAS = {
   planes: () => `<div class="escena-p"><div class="p-barra"><span>Para todo el mundo</span><span>USD · inicio + mensualidad</span></div><h4>Tu página, y todo para <em>crecer</em></h4><div class="p-precios" style="grid-template-columns:repeat(4,1fr)">${PLANES.map((pl, i) => `<button type="button" class="elige" data-plan="${i}" aria-pressed="false" style="animation-delay:${i * 0.1}s"><b>${pl.id}</b><strong>$${pl.precio}</strong></button>`).join('')}</div>
     <div class="p-precios" style="margin-top:4px;grid-template-columns:repeat(6,1fr)"><button type="button" class="elige ancha" data-extra="Asistente" aria-pressed="false" style="animation-delay:.36s"><b>Asistente</b><strong style="font-size:26px">Mantenimiento</strong></button><button type="button" class="elige" data-extra="Dominio" aria-pressed="false" style="animation-delay:.48s"><b>Dominio</b><strong style="font-size:28px">.com</strong></button><button type="button" class="elige" data-extra="Renovar" aria-pressed="false" style="animation-delay:.5s"><b>Renovar</b><strong style="font-size:28px">Anual</strong></button><button type="button" class="elige" data-extra="QR" aria-pressed="false" style="animation-delay:.54s"><b>Reseñas</b><strong style="font-size:28px">QR</strong></button><button type="button" class="elige" data-extra="Citas" aria-pressed="false" style="animation-delay:.66s"><b>Citas</b><strong style="font-size:28px;display:flex"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></strong></button></div>
     <p class="p-guia" aria-live="polite">Toca un plan para ver qué incluye</p></div>`,
+  asistente: () => `<div class="escena-p"><div class="p-barra"><span>Asistente Alewox</span><span>Próximamente</span></div><h4>Pregúntale a <em>Alewox</em></h4>
+    <div class="p-chat"><div class="b" style="animation-delay:.2s">¿Cuánto cuesta una página?</div><div class="c" style="animation-delay:.7s">Desde $85 USD con el Esencial, con 1 mes incluido.</div><div class="b" style="animation-delay:1.2s">¿En cuánto tiempo la tengo?</div><div class="c" style="animation-delay:1.7s">En 3 días. ¿Te enseño los planes?</div></div></div>`,
   formulario: () => `<div class="escena-p"><div class="p-barra"><span>alewox.com/formulario</span><span>Tu plan: Esencial</span></div><h4>Llena tu formulario y <em>recibe tu página</em></h4>
     <div class="p-chat"><div class="b" style="animation-delay:.2s">Negocio: Tacos Don Chuy</div><div class="b" style="animation-delay:.6s">Fotos y logo: 8 archivos</div><div class="c" style="animation-delay:1.1s">Tu página, lista en 3 días</div></div></div>`,
   portafolio: () => `<div style="position:absolute;inset:0;padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">${TRABAJOS.map((t, i) => `<div style="border-radius:12px;overflow:hidden;position:relative;background:#2a221d;animation:aparece .5s ${i * 0.1}s both"><img src="media/trabajos/${t.img}" alt="" decoding="sync" style="width:100%;height:100%;object-fit:cover;object-position:top"><span style="position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:15px;font-weight:700">${t.nombre}</span></div>`).join('')}</div>`,
 };
 const TRABAJOS = [
   { nombre: 'K-BAR', giro: 'Eventos · Snack bar', url: 'https://alejandron.github.io/kbar-landing/', img: 'kbar.jpg', real: true },
+  { nombre: 'Aprender jugando', giro: 'Educación · Proyecto escolar', url: 'https://alejandron.github.io/portafolio/aprender-jugando/', img: 'aprender.jpg', real: true },
   { nombre: 'Brasa Burger', giro: 'Restaurante · Interactiva', url: 'https://alejandron.github.io/portafolio/muestra-hamburguesa/', img: 'brasa.jpg' },
   { nombre: 'Duna Runner', giro: 'Tienda · Producto en 3D', url: 'https://alejandron.github.io/portafolio/muestra-tenis/', img: 'duna.jpg' },
   { nombre: 'Taquería La Brasa', giro: 'Restaurante', url: 'https://alejandron.github.io/portafolio/taqueria/', img: 'taqueria.jpg' },
@@ -729,7 +1087,8 @@ function enfocar() {
   tx = Math.min(-izq, Math.max(W - w - izq, cx - izq - centroLaptop[0] * escala * zoom));
   // en celular la laptop puede subir un poco más; la orilla de abajo la tapa un degradado oscuro (.pie)
   // en cel la laptop puede subir un poco; abajo el cuarto sigue con una copia desenfocada de la mesa (.escena::before)
-  ty = Math.min(-arr, Math.max(H - h - arr - (cel ? 170 : 0), cy - arr - centroLaptop[1] * escala * zoom));
+  // en compu la pantalla de la laptop queda al centro, para que el diamante de tarjetas la rodee
+  ty = Math.min(-arr, Math.max(H - h - arr - (cel ? 170 : 0), cel ? cy - arr - centroLaptop[1] * escala * zoom : H / 2 - arr - centroPantalla[1] * escala * zoom));
   cuadro.style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
   // dónde queda la laptop en pantalla, para acomodar los servicios a su alrededor
   const k = escala * zoom;
@@ -749,7 +1108,10 @@ function enfocar() {
       const abajo = H - 64 - mitad;
       const filas = [Math.max(arriba + 2 * mitad + 10, Math.min(...pant) - mitad - 8), Math.min(abajo - 2 * mitad - 10, Math.max(...pant) + mitad + 8)];
       const x = (lado) => (lado < 0 ? 14 + cw / 2 : W - 14 - cw / 2);
-      return { 'cel-a': [W / 2, arriba], 'cel-b1': [x(-1), filas[0]], 'cel-b2': [x(1), filas[0]], 'cel-c1': [x(-1), filas[1]], 'cel-c2': [x(1), filas[1]], 'cel-d': [W / 2, abajo] };
+      // diamante: una arriba de la pantalla, dos juntas debajo y una más abajo, todas pegadas
+      const fila = Math.min(abajo - 2 * mitad - 10, Math.max(...pant) + mitad + 8);
+      const lado = (l) => W / 2 + l * (cw / 2 + 5);
+      return { 'cel-a': [W / 2, Math.max(arriba, Math.min(...pant) - mitad - 8)], 'cel-b1': [lado(-1), fila], 'cel-b2': [lado(1), fila], 'cel-d': [W / 2, fila + 2 * mitad + 10] };
     })()
     // compu: en óvalo alrededor de la laptop, una arriba al centro y las demás en pares simétricos
     : (() => {
@@ -763,7 +1125,14 @@ function enfocar() {
       const libre = Math.max((Math.max(...pantX) + 14 + mw - lx) / c28, (lx - Math.min(...pantX) + 14 + mw) / c28);
       const rx = Math.min(Math.max((Math.min(lx, W - lx) - mw - 40) * 0.88, libre), (Math.min(lx, W - lx) - mw - 12) / c28);
       const en = (grados) => { const a = (grados * Math.PI) / 180; return [lx + rx * Math.cos(a), ly + ry * Math.sin(a)]; };
-      return { 'arriba': en(-90), 'der-0': en(-28), 'abajo-der': en(28), 'abajo': en(90), 'abajo-izq': en(152), 'izq-0': en(208) };
+      // diamante pegado a la pantalla de la laptop: arriba, a los lados y abajo
+      const pantY = T.pantalla.map(([, py]) => arr + ty + py * k);
+      const sx = (Math.min(...pantX) + Math.max(...pantX)) / 2, sy = (Math.min(...pantY) + Math.max(...pantY)) / 2;
+      const ladoX = Math.max(...pantX) - sx + 16 + mw;
+      const arribaY = Math.max(16 + mh, Math.min(...pantY) - 14 - mh), abajoY = Math.min(H - 16 - mh, Math.max(...pantY) + 14 + mh);
+      // todo el diamante se centra a lo alto de la ventana (sin salirse arriba ni abajo)
+      const mover = Math.max(16 + mh - arribaY, Math.min(H - 16 - mh - abajoY, H / 2 - (arribaY + abajoY) / 2));
+      return { 'arriba': [sx, arribaY + mover], 'izq': [sx - ladoX, sy + mover], 'der': [sx + ladoX, sy + mover], 'abajo': [sx, abajoY + mover] };
     })();
   // centro de la pantalla de la laptop: de ahí salen las tarjetas y los hilos de luz
   const S = [izq + tx + centroPantalla[0] * k, arr + ty + centroPantalla[1] * k];
@@ -912,7 +1281,7 @@ const DETALLE = {
     <p class="lema" style="margin-top:4px">Lo que hacemos</p>
     <ul class="puntos"><li><b>Páginas web</b>: hechas a la medida, perfectas en el celular y conectadas a tu WhatsApp. Listas desde 24 horas, con meses de servicio incluidos</li><li><b>Asistente con IA (próximamente)</b>: contestará tu WhatsApp 24/7, conocerá tu menú, precios y horarios, y te avisará de los clientes listos para comprar</li><li><b>Que te encuentren</b>: tu perfil de Google Maps, QR para tu mostrador y fotos profesionales con IA</li></ul>
     <p class="lema" style="margin-top:4px">Cómo trabajamos</p>
-    <ul class="puntos"><li>Mira tu muestra gratis antes de pagar</li><li>Me mandas tus datos y fotos por WhatsApp</li><li>Tu página queda lista: el Básico en 24 horas; Esencial, PRO y Élite de 3 a 7 días hábiles</li></ul>
+    <ul class="puntos"><li>Das tu adelanto y te mostramos una prueba gratis de tu página</li><li>Me mandas tus datos y fotos por WhatsApp</li><li>Tu página queda lista: el Básico en 24 horas; Esencial, PRO y Élite de 3 a 7 días hábiles</li></ul>
     <a class="btn btn-wa" href="${wa('Hola Alejandro, quiero saber más de Alewox')}" target="_blank" rel="noopener">Platiquemos</a>`,
   portafolio: () => `<h3>Portafolio</h3><p class="lema">Páginas que ya hicimos.</p>
     <div class="precios">${TRABAJOS.map((t) => `<a class="precio" style="text-decoration:none" href="${t.url}" target="_blank" rel="noopener"><div><b>${t.nombre}</b><br><span>${t.giro}</span></div><span style="color:var(--naranja-2);font-weight:700">${t.real ? 'Cliente real' : 'Ver →'}</span></a>`).join('')}</div>
@@ -922,6 +1291,11 @@ const DETALLE = {
     <ul class="puntos"><li>Los datos de tu negocio: nombre, dirección, horario y WhatsApp</li><li>Tus servicios o productos con precios</li><li>Tus fotos y tu logo</li><li>Lo que quieres lograr con tu página</li></ul>
     <p>Te mando tu página para que la revises: el Básico en 24 horas; Esencial, PRO y Élite de 3 a 7 días hábiles.</p>
     <a class="btn btn-naranja" href="formulario/index.html">Llenar mi formulario →</a>`,
+  asistente: () => `<h3>Asistente Alewox</h3><p class="lema">Resuelve tus dudas aquí mismo, sin salir de la página.</p>
+    <p>Muy pronto vas a poder preguntarle a nuestro asistente directo aquí en alewox.com, sin mandar WhatsApp, a cualquier hora.</p>
+    <ul class="puntos"><li>Precios y qué incluye cada plan</li><li>Cuánto tarda tu página y cómo se paga</li><li>Qué plan le conviene a tu negocio</li><li>Te ayuda a llenar tu formulario</li></ul>
+    <p>Mientras lo lanzamos, escríbeme y te contesto yo.</p>
+    <a class="btn btn-wa" href="${wa('Hola, tengo una duda sobre Alewox')}" target="_blank" rel="noopener">Escribirme por WhatsApp</a>`,
   hablemos: () => `<h3>Hablemos</h3><p class="lema">Te contesto yo, no un call center.</p>
     <p>Trabajo 100% en línea desde Hermosillo, para negocios de aquí y de cualquier parte.</p>
     <ul class="puntos"><li>WhatsApp 662 400 2958</li><li>hola@alewox.com</li><li>Instagram @alewox.web</li></ul>
@@ -975,16 +1349,26 @@ function conectarPlanes() {
   };
 }
 function verDetalle(id) {
-  const s = SERVICIOS.find((x) => x.id === id);
+  if (scrollY) scrollTo(0, 0);
+  const s = SERVICIOS_TODOS.find((x) => x.id === id);
   clearInterval(ciclo);
   activar(id);
   detalle.innerHTML = id === 'planes' ? '' : `<i class="dato-grande">${esc(s.dato)}</i>${DETALLE[id]()}`;
   grande.innerHTML = id === 'muestra' ? paginaMuestra() : ESCENAS[id]();
   grande.onclick = null;
   vista.classList.remove('elegido');
-  vista.classList.toggle('modo-planes', id === 'planes');
+  vista.classList.remove('modo-planes');
+  vista.classList.toggle('modo-lista', id === 'planes');
+  if (id === 'planes') {
+    // los mismos planes que en la parte de abajo de la página (Esencial, PRO y Élite)
+    const vp = document.getElementById('vistaPlanes');
+    vp.innerHTML = '<div class="es-ancho"><div class="es-cabeza"><div class="es-eti">Planes</div><h2 class="es-h2">Elige cómo <em>crecer</em></h2><p>Un pago de inicio, meses incluidos y después una mensualidad. Al dar tu adelanto te mostramos una prueba gratis de tu página.</p></div></div>';
+    const ancho = vp.firstChild;
+    ancho.append(document.querySelector('#es-planes .es-planes').cloneNode(true), document.querySelector('#es-planes .es-nota').cloneNode(true));
+    ancho.querySelectorAll('.es-aparece').forEach((el) => el.classList.add('visto'));
+    vp.scrollTop = 0;
+  }
   vista.classList.toggle('modo-cuaderno', id === 'portafolio');
-  if (id === 'planes') conectarPlanes();
   if (id === 'portafolio') cargarCuaderno();
   // antes de acercar, la pantalla del video se cambia por la versión nítida
   viva.innerHTML = pantallaNitida();
@@ -1096,6 +1480,7 @@ function abrir() {
 }
 function cerrar() {
   if (document.body.classList.contains('entrando')) { volver(); return; }
+  scrollTo(0, 0);
   abierto = false;
   clearInterval(ciclo);
   activo = null;
@@ -1230,6 +1615,57 @@ viva.innerHTML = pantallaNitida();
 viva.classList.add('nitida', 'ver');
 setInterval(() => { if (!document.body.classList.contains('entrando')) viva.innerHTML = pantallaNitida(); }, 30000);
 document.getElementById('video').play().catch(() => {});
+
+// ---------- escaparate: con el menú abierto, la portada es una sola página; al bajar, el escritorio sube y debajo sigue todo lo demás ----------
+const escaparate = document.getElementById('escaparate');
+const esBajar = document.getElementById('es-bajar');
+let esFotoTimer = null;
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+const esSubir = (fn) => {
+  // regresa arriba suave (al escritorio) y luego hace lo que sigue
+  if (scrollY < 4) return fn && fn();
+  scrollTo({ top: 0, behavior: reducir ? 'auto' : 'smooth' });
+  const t0 = Date.now(), espera = () => (scrollY < 4 || Date.now() - t0 > 1200) ? (scrollTo(0, 0), fn && fn()) : setTimeout(espera, 40);
+  setTimeout(espera, 40);
+};
+function esScroll() {
+  const y = scrollY, abajo = y > innerHeight * 0.6;
+  document.body.classList.toggle('bajo', y > 40);
+  // ya lejos del escritorio, el video se pausa para que todo vaya ligero; al volver, arranca otra vez
+  if (abajo && !video.paused) video.pause();
+  else if (!abajo && video.paused && abierto) arrancarVideo();
+  if (y > 200 && !esFotoTimer && !reducir) esFotoTimer = setInterval(() => esFoto(esFotoActual + 1), 5000);
+}
+addEventListener('scroll', esScroll, { passive: true });
+esBajar.addEventListener('click', () => scrollTo({ top: innerHeight * 0.92, behavior: reducir ? 'auto' : 'smooth' }));
+escaparate.addEventListener('click', (e) => {
+  if (e.target.closest('[data-es-cerrar]')) return esSubir();
+  const ir = e.target.closest('[data-ir]');
+  if (!ir) return;
+  // sube al escritorio y entra al servicio, como si tocaras su tarjeta
+  if (ir.dataset.ir === 'portafolio') cargarCuaderno();
+  esSubir(() => verDetalle(ir.dataset.ir));
+});
+escaparate.querySelectorAll('.es-quiero').forEach((a) => { a.href = wa(`Hola, quiero el plan ${a.dataset.plan}`); });
+document.getElementById('es-wa').href = wa('Hola, vi la página de Alewox y quiero información');
+// banner: pasa entre las fotos cada 5 segundos, o con los puntos
+const esFotos = [...escaparate.querySelectorAll('.es-foto')], esPuntos = [...escaparate.querySelectorAll('.es-puntos button')];
+let esFotoActual = 0;
+function esFoto(n) {
+  esFotoActual = (n + esFotos.length) % esFotos.length;
+  esFotos.forEach((f, i) => f.classList.toggle('ver', i === esFotoActual));
+  esPuntos.forEach((p, i) => p.setAttribute('aria-current', i === esFotoActual));
+}
+esPuntos.forEach((p, i) => p.addEventListener('click', () => { esFoto(i); clearInterval(esFotoTimer); }));
+// cada bloque aparece suave al llegar a él, una sola vez
+if ('IntersectionObserver' in window && !reducir) {
+  const obs = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('visto'); obs.unobserve(x.target); } }), { threshold: 0.12 });
+  escaparate.querySelectorAll('.es-aparece').forEach((el) => obs.observe(el));
+} else escaparate.querySelectorAll('.es-aparece').forEach((el) => el.classList.add('visto'));
+// lo que hacemos: al pasar por cada servicio, la foto grande cambia
+const esFilas = [...escaparate.querySelectorAll('.es-lista-serv li')], esFotosServ = [...escaparate.querySelectorAll('.es-foto-serv img')];
+esFilas.forEach((li, i) => li.addEventListener('pointerenter', () => { esFilas.forEach((x, k) => x.classList.toggle('activo', k === i)); esFotosServ.forEach((f, k) => f.classList.toggle('ver', k === i)); }));
+
 </script>
 </body>
 </html>
