@@ -140,10 +140,9 @@
           <h2>¿Qué paquete contrataste?</h2>
           <p>Si aún no lo decides, elige el que más te interese; lo confirmamos por WhatsApp.</p>
           <div class="options">
-            <div class="opt"><input type="radio" name="paquete" id="pBasico" value="Básico ($55 USD)" required><label for="pBasico"><div class="t">Básico <span>$55 USD</span></div><p>Lo que necesitas para salir a flote en internet. Tu página en 24 horas, con logo, videos y kit de redes para arrancar.</p></label></div>
-            <div class="opt"><input type="radio" name="paquete" id="pEsencial" value="Esencial ($85 USD)"><label for="pEsencial"><div class="t">Esencial <span>$85 USD</span></div><p>Lo que necesitas para verte profesional en internet. Diseño a tu medida, tu .com y correo por 1 año, marca completa, fotos con IA, Google Maps y QR de reseñas.</p></label></div>
-            <div class="opt"><input type="radio" name="paquete" id="pPro" value="PRO ($115 USD)"><label for="pPro"><div class="t">PRO <span>$115 USD</span></div><p>Lo que necesitas para vender más en internet. Página hecha para vender con citas o pedidos, SEO local, anuncios en video y contenido.</p></label></div>
-            <div class="opt"><input type="radio" name="paquete" id="pElite" value="Élite ($199 USD)"><label for="pElite"><div class="t">Élite <span>$199 USD</span></div><p>Todo lo que necesitas. Todo lo del PRO, más página única desde cero, video de marca, 8 meses de cambios ilimitados y asistente con IA 3 meses (próximamente).</p></label></div>
+            <div class="opt"><input type="radio" name="paquete" id="pEsencial" value="Esencial ($75 USD)" required><label for="pEsencial"><div class="t">Esencial <span>$75 USD</span></div><p>Para verte profesional en internet. Página a la medida en 3 días, tu .com y correo por 1 año, logo, 20 fotos y 4 videos publicitarios.</p></label></div>
+            <div class="opt"><input type="radio" name="paquete" id="pPro" value="PRO ($115 USD)"><label for="pPro"><div class="t">PRO <span>$115 USD</span></div><p>Para vender más en internet. Página con modelos 3D en 5 días, 30 fotos y 13 videos publicitarios, y asistente de WhatsApp personalizado.</p></label></div>
+            <div class="opt"><input type="radio" name="paquete" id="pElite" value="Élite ($199 USD)"><label for="pElite"><div class="t">Élite <span>$199 USD</span></div><p>Todo lo que necesitas. Página profesional desde cero, video de marca, fotos publicitarias y ajustes ilimitados, y asistente de WhatsApp avanzado sin límite de mensajes.</p></label></div>
           </div>
           <div class="grid" style="margin-top: 22px;">
             <label class="f"><span class="lt">Tu nombre <span class="req">*</span></span><input type="text" name="cliente" autocomplete="name" required></label>
@@ -229,7 +228,7 @@
             <label class="check"><input type="checkbox" name="a2" required><span>Autorizo que esta información y mis datos de contacto se publiquen en internet como parte de mi página.</span></label>
             <label class="check"><input type="checkbox" name="a3" required><span>Las opiniones de clientes que envío son reales y cuento con su permiso.</span></label>
             <label class="check"><input type="checkbox" name="a4" required><span>Revisaré la página antes de publicarla y puedo pedir cambios o que se retire en cualquier momento.</span></label>
-            <label class="check"><input type="checkbox" name="a5" required><span>Entiendo que, al terminar los meses incluidos en mi plan, la página tiene una mensualidad (Básico $9, Esencial $14, PRO $19, Élite $29 USD) con hospedaje, soporte y mis cambios del mes. Si no la pago, la página se pausa hasta ponerme al corriente, y cualquier cambio fuera de mis meses incluidos se cubre con el mes completo.</span></label>
+            <label class="check"><input type="checkbox" name="a5" required><span>Entiendo que, al terminar los meses incluidos en mi plan, la página tiene una mensualidad (Esencial $10, PRO $20, Élite $30 USD) con hospedaje, soporte, mis cambios y contenido del mes. Si no la pago, la página se pausa hasta ponerme al corriente, y cualquier cambio fuera de mis meses incluidos se cubre con el mes completo.</span></label>
           </div>
           <p class="note" style="margin-top: 18px;">Al enviar, se abrirá WhatsApp con toda tu información lista. Solo presiona <b>enviar</b> en el chat y después manda ahí mismo tu logo y tus fotos. Así cuido tus datos: <a href="../privacidad/" target="_blank" rel="noopener">aviso de privacidad</a>.</p>
           <details style="margin-top: 16px;"><summary style="cursor:pointer; color: var(--muted); font-size:.9rem;">Ver resumen antes de enviar</summary><div class="summary" id="preview" style="margin-top:10px;"></div></details>
@@ -243,7 +242,7 @@
           <ol>
             <li>Presiona <b>enviar</b> en el chat de WhatsApp.</li>
             <li>En ese mismo chat, manda tu <b>logo</b> y tus <b>fotos</b>.</li>
-            <li>Te mando tu página para revisarla: el Básico en <b>24 horas</b>; Esencial, PRO y Élite en <b>3 a 7 días hábiles</b>.</li>
+            <li>Te mando tu página para revisarla: Esencial en <b>3 días hábiles</b>, PRO en <b>5</b> y la primera versión del Élite en <b>7</b>.</li>
           </ol>
           <p style="color: var(--muted); font-size: .9rem;">¿No se abrió WhatsApp? Usa uno de estos botones:</p>
           <div class="row">
@@ -400,7 +399,6 @@
       if (params.get('paquete') === 'pro') document.getElementById('pPro').checked = true;
       if (params.get('paquete') === 'elite') document.getElementById('pElite').checked = true;
       if (params.get('paquete') === 'esencial') document.getElementById('pEsencial').checked = true;
-      if (params.get('paquete') === 'basico') document.getElementById('pBasico').checked = true;
       if (!data) return;
       Object.entries(data).forEach(([key, val]) => {
         const vals = [].concat(val);

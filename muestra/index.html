@@ -142,7 +142,7 @@
     .planes h2 { font-size: clamp(1.8rem, 4.4vw, 2.6rem); letter-spacing: -.04em; line-height: 1.05; }
     .planes h2 .serif { color: var(--clay-2); }
     .planes-sub { color: var(--muted); margin: 8px 0 30px; }
-    .planes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: left; align-items: stretch; }
+    .planes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; align-items: stretch; }
     .plan { border: 1.5px solid var(--line); border-radius: 22px; padding: 28px 24px; display: flex; flex-direction: column; position: relative; background: #fff; }
     .plan.rec { border-color: var(--clay); box-shadow: 0 24px 50px rgba(122, 59, 30, .14); }
     .plan .badge { position: absolute; top: -12px; left: 24px; background: var(--clay); color: #fff; font-size: .72rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
@@ -249,7 +249,7 @@
       .planes-grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
       .plan.rec { order: -1; }
     }
-    @media (max-width: 1180px) and (min-width: 721px) { .planes-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1000px) and (min-width: 721px) { .planes-grid { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
@@ -329,7 +329,7 @@
               <div id="pv"></div>
             </div>
           </div>
-          <p class="disclaimer">Esta muestra es solo un adelanto gratis con textos y fotos de ejemplo. Tu página final lleva tus fotos, servicios y precios reales, y queda lista para recibir clientes.</p>
+          <p class="disclaimer">Esta muestra es solo un ejemplo gratis con textos y fotos de ejemplo. Tu página final lleva tus fotos, servicios y precios reales, y queda lista para recibir clientes.</p>
 
 
           <div id="ganchoMarca" aria-hidden="true"></div>
@@ -342,9 +342,9 @@
 
           <section class="planes" id="planesSec">
             <h2>Elige cómo la <span class="serif">quieres</span></h2>
-            <p class="planes-sub">Precios en dólares (USD) · El Básico, listo en 24 horas; Esencial, PRO y Élite, de 3 a 7 días hábiles<br>Pagas el inicio, tienes meses incluidos y después una mensualidad. ¿Eres de Hermosillo? Pregúntanos por el precio especial de inicio.</p>
+            <p class="planes-sub">Precios en dólares (USD), iguales para todos · Esencial en 3 días hábiles, PRO en 5 y Élite con primera versión en 7<br>Pagas el inicio, tienes meses incluidos y después una mensualidad.</p>
             <div class="planes-grid" id="planes"></div>
-            <p class="planes-note">La mensualidad mantiene tu página en línea con hospedaje, soporte y tus cambios del mes; si no se paga, la página se pausa. Extras opcionales: asistente de WhatsApp con IA (próximamente), dominio y su renovación ($25 USD/año) y QR de reseñas de Google ($6 USD). <a href="../index.html">Ver todos los detalles</a></p>
+            <p class="planes-note">La mensualidad mantiene tu página en línea con hospedaje, soporte, tus cambios y fotos y videos nuevos cada mes; si no se paga, la página se pausa. Renovar dominio, cuando termina su tiempo incluido: $25 USD al año. <a href="../index.html">Ver todos los detalles</a></p>
           </section>
           <div class="result-actions">
             <button type="button" class="btn btn-ghost" id="share">Copiar enlace de mi muestra</button>
@@ -513,64 +513,50 @@
       const dominio = `${slug(nombre)}.com`;
       const form = FORMULARIO[giro];
       const planes = [
-        { id: 'Básico', precio: 55, frase: 'Lo que necesitas para salir a flote en internet', lead: 'Con tu información real, incluye:', items: [
-          'Página personalizada de una sección, lista en 24 horas: portada animada con tu negocio en movimiento, hasta 6 servicios con precios, botón directo a tu WhatsApp, ubicación en Google Maps con botón "Cómo llegar", preguntas frecuentes y dirección web gratuita',
-          '1 ronda de ajustes antes de publicar',
-          'Logo sencillo si no tienes: 4 opciones',
-          '10 de tus fotos mejoradas',
-          'Kit de redes: foto de perfil, portada, 3 posts y 4 portadas de historias destacadas',
-          '7 estados de WhatsApp listos',
-          'Video de presentación de 30 segundos y 3 videos de 15 segundos para reels y estados',
-          'Menú o lista de precios en imagen y PDF',
-          'Tarjeta de contacto digital',
-          'Código QR para imprimir en tu negocio',
-          'Guía: "tus primeros clientes"',
-          '1 mes incluido con hospedaje, soporte y 1 cambio',
-          'Después, $9 USD al mes, con 1 cambio al mes',
-          'Garantía: si algo de tu página falla, lo arreglo gratis mientras esté activa',
+        { id: 'Esencial', precio: 75, frase: 'Para verte profesional en internet', lead: 'Con tu información real, incluye:', items: [
+          'Página a la medida con animaciones 2D, lista en 3 días hábiles',
+          `Con lo que tu negocio necesite: ${form}, pedidos, cotizaciones o catálogo`,
+          `Tu propio dominio por 1 año (${dominio}) y correo propio`,
+          '1 herramienta digital',
+          'Logo y guía de marca',
+          '20 fotos publicitarias',
+          '1 video largo y 3 videos cortos publicitarios',
+          'SEO local, Google Maps y QR de reseñas',
+          'Menú en PDF y tarjeta digital',
+          '2 rondas de ajustes',
+          '1 mes incluido; después, $10 USD al mes',
+          'Cada mes: 5 imágenes y 1 video publicitario, 2 cambios y reporte de visitas',
         ] },
-        { id: 'Esencial', precio: 85, frase: 'Lo que necesitas para verte profesional en internet', rec: true, lead: 'Todo lo del Básico, más:', mas: true, items: [
-          'Página a la medida con varias secciones: servicios o menú, galería de hasta 12 fotos, quiénes somos, contacto, botones de WhatsApp con mensaje listo para cada servicio, animaciones y aviso de privacidad',
-          '2 rondas de ajustes y entrega en 3 días hábiles',
-          `Tu propio dominio por 1 año (${dominio}) y correo con tu dominio`,
-          'Logo final con colores, letras y guía de marca',
-          'Firma de correo, tarjeta de presentación y plantilla de cotización o recibo',
-          '10 plantillas de posts con tu marca',
-          '15 fotos profesionales con IA',
-          'Alta y optimización de tu perfil en Google Maps',
-          'QR con diseño y QR de reseñas de Google',
-          '3 meses incluidos con 3 cambios al mes',
-          'Después, $14 USD al mes, con 3 cambios y reporte de visitas',
+        { id: 'PRO', precio: 115, frase: 'Para vender más en internet', rec: true, lead: 'Con tu información real, incluye:', items: [
+          'Página a la medida con modelos 3D, lista en 5 días hábiles',
+          `Con lo que tu negocio necesite: ${form}, pedidos, cotizaciones o catálogo`,
+          `Tu propio dominio por 1 año (${dominio}) y correo propio`,
+          '1 herramienta digital, y 1 más a los 4 meses',
+          'Logo y guía de marca',
+          '30 fotos publicitarias',
+          '3 videos largos y 10 videos cortos publicitarios',
+          'Asistente de WhatsApp personalizado: contesta a tus clientes las 24 horas, con la información de tu negocio',
+          'SEO local, Google Maps y QR de reseñas',
+          'Menú en PDF y tarjeta digital',
+          '3 rondas de ajustes',
+          '2 meses incluidos; después, $20 USD al mes',
+          'Cada mes: asistente de WhatsApp, 8 imágenes y 2 videos publicitarios, 5 cambios y reporte de visitas',
         ] },
-        { id: 'PRO', precio: 115, frase: 'Lo que necesitas para vender más en internet', lead: 'Todo lo de la Esencial, más:', mas: true, items: [
-          `Página hecha para vender: formulario de ${form}, catálogo para pedir por WhatsApp, promociones con cuenta regresiva, opiniones de clientes, portada en 3D y títulos animados`,
-          '3 rondas de ajustes y entrega en 5 días hábiles',
-          'SEO local y medición de visitas y clics',
-          'Asistente de WhatsApp con IA (próximamente): instalación gratis y 1 mes incluido, contado desde que esté disponible',
-          '3 anuncios en video de 15 segundos y video de oferta de 30 segundos',
-          'Paquete de 12 posts y 4 historias',
-          '10 fotos más con IA de lo que más vendes',
-          'Cupón de primera compra con QR',
-          'Mensajes listos para recuperar clientes y pedir reseñas',
-          'Estudio de 5 competidores de tu zona',
-          '6 meses incluidos con 5 cambios al mes',
-          'Después, $19 USD al mes, con 5 cambios',
-        ] },
-        { id: 'Élite', precio: 199, frase: 'Todo lo que necesitas', lead: 'Todo lo del PRO, más:', mas: true, items: [
-          'Página única desde cero: varias pantallas, experiencia interactiva o escena 3D, y versión en español e inglés',
-          'Rondas de ajustes ilimitadas y entrega en 7 días hábiles',
-          'Tu dominio .com por 2 años',
-          'Asistente con IA (próximamente): 3 meses incluidos y entrenado a fondo con tu negocio, contados desde que esté disponible',
-          'Video de marca de 20 segundos tipo comercial, con sonido y música propios',
-          'Video de presentación y portada animada en la mejor calidad',
-          '20 fotos de máxima calidad de tu menú o servicios',
-          'Logo premium con 8 propuestas y manual de marca completo',
-          'Estudio de mercado, Excel de ventas y gastos, presentación para empresas y plantillas de contrato',
-          'Video tutorial para manejar todo',
-          '8 meses incluidos con cambios ilimitados, un pedido a la vez, y atención prioritaria en menos de 24 horas',
-          'Reporte mensual de visitas y mensajes',
-          'Después, $29 USD al mes, con cambios ilimitados',
-          'Mismo precio para todos en dólares: el Élite no tiene precio especial de Hermosillo',
+        { id: 'Élite', precio: 199, frase: 'Todo lo que necesitas', lead: 'Con tu información real, incluye:', items: [
+          'Ilimitado: fotos publicitarias durante la producción, ajustes hasta que tú decidas entregar tu página, cambios cada mes y mensajes del asistente de WhatsApp',
+          'Página profesional desde cero, primera versión en 7 días hábiles',
+          `Tu propio dominio por 2 años (${dominio}) y correo propio`,
+          '1 herramienta digital, y 1 más cada 4 meses durante un año',
+          'Logo premium y manual de marca',
+          '5 videos largos y 10 videos cortos publicitarios',
+          'Video de marca tipo comercial',
+          'Video de presentación y portada en la mejor calidad',
+          'Asistente de WhatsApp avanzado: personalizado y más inteligente, agenda citas y toma pedidos por ti. Las 24 horas, sin límite de mensajes',
+          'SEO local, Google Maps y QR de reseñas',
+          'Menú en PDF y tarjeta digital',
+          'Atención prioritaria y soporte en 24 horas',
+          '3 meses incluidos; después, $30 USD al mes',
+          'Cada mes: asistente de WhatsApp sin límite, 10 imágenes y 3 videos publicitarios, cambios ilimitados y reporte de visitas',
         ] },
       ];
       document.getElementById('planes').innerHTML = planes.map(p => {
