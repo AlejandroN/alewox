@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duna Norte Arquitectura | Hermosillo, Sonora</title>
+<meta name="description" content="Estudio de arquitectura en Hermosillo. Casas que responden al desierto: diseño, interiorismo y construcción.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../media/fuentes/fuentes.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+:root{--arena:#f3ede4;--piedra:#d9cfc1;--tinta:#1a1612;--gris:#7a6f64;--ocre:#b5642f;--noche:#0f0d0b;--ease:cubic-bezier(.2,.7,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;font-weight:300;color:var(--tinta);background:var(--arena);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.eti{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--ocre)}
+
+/* aviso de muestra */
+.muestra{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(15,13,11,.82);color:#f3ede4;font-size:.74rem;letter-spacing:.06em;padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap}
+.muestra b{color:#e9a477;font-weight:500}
+
+/* menú */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;color:#fff;transition:background .4s,color .4s,padding .4s}
+.nav.solida{background:rgba(243,237,228,.92);color:var(--tinta);padding:14px 32px;backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.marca{font-family:'Cormorant Garamond',serif;font-size:1.45rem;letter-spacing:.04em;font-weight:600}
+.marca small{font-family:'Jost';font-size:.6rem;letter-spacing:.3em;display:block;margin-top:-4px;opacity:.75;font-weight:400}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.nav .cta{border:1px solid currentColor;padding:9px 18px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* portada: el video avanza con el scroll */
+.recorrido{height:420vh;position:relative;background:var(--noche)}
+.recorrido .fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.recorrido canvas,.recorrido .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.recorrido .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 35%,rgba(0,0,0,.1) 65%,rgba(0,0,0,.6))}
+.capitulo{position:absolute;left:0;right:0;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
+.capitulo.on{opacity:1;transform:none;pointer-events:auto}
+.c1{top:50%;translate:0 -50%;text-align:center}
+.c1 h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(3rem,9vw,7.5rem);line-height:.95;letter-spacing:-.01em}
+.c1 h1 em{font-style:italic;font-weight:500}
+.c1 p{margin-top:18px;font-size:clamp(.95rem,1.4vw,1.1rem);letter-spacing:.3em;text-transform:uppercase}
+.lado{bottom:12vh}
+.lado .caja{max-width:440px}
+.lado.der .caja{margin-left:auto}
+.lado h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2rem,4vw,3.3rem);line-height:1.05;margin:10px 0 12px}
+.lado p{font-size:1.02rem;opacity:.9}
+.lado .eti{color:#e9a477}
+.datos{display:flex;gap:28px;margin-top:18px}
+.datos b{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;line-height:1}
+.datos span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.baja{position:absolute;bottom:28px;left:50%;translate:-50% 0;color:#fff;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.8;transition:opacity .4s}
+.baja i{display:block;width:1px;height:38px;background:#fff;margin:10px auto 0;animation:linea 2s infinite}
+@keyframes linea{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.barra{position:absolute;left:32px;right:32px;bottom:18px;height:1px;background:rgba(255,255,255,.2)}
+.barra i{display:block;height:100%;width:0;background:#e9a477}
+
+/* secciones */
+section{padding:120px 0}
+.estudio{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:center}
+.estudio h2,.titulo{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.3rem,4.6vw,3.8rem);line-height:1.04;margin:14px 0 22px}
+.estudio h2 em,.titulo em{font-style:italic;color:var(--ocre)}
+.estudio p{color:#4b423a;font-size:1.06rem;margin-bottom:14px}
+.firma{margin-top:26px;display:flex;gap:40px;border-top:1px solid var(--piedra);padding-top:22px}
+.firma div b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600}
+.firma div span{font-size:.8rem;color:var(--gris)}
+.foto-alta{position:relative;aspect-ratio:4/5;overflow:hidden}
+.foto-alta img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s var(--ease)}
+.foto-alta.vista img{transform:scale(1)}
+.sello{position:absolute;left:-30px;bottom:40px;background:var(--tinta);color:var(--arena);padding:18px 22px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.sello b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.6rem;letter-spacing:0;text-transform:none;font-weight:500;color:#e9a477}
+
+.servicios{background:var(--noche);color:var(--arena)}
+.servicios .cabeza{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px}
+.servicios .cabeza p{max-width:380px;color:#b9ad9f}
+.lista-s{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(243,237,228,.18)}
+.serv{padding:34px 26px 40px 0;border-right:1px solid rgba(243,237,228,.12);margin-right:26px}
+.serv:last-child{border-right:0;margin-right:0}
+.serv .n{font-family:'Cormorant Garamond',serif;font-size:1rem;color:#e9a477}
+.serv h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;margin:10px 0}
+.serv p{color:#b9ad9f;font-size:.95rem}
+
+.proyecto .cabeza{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;gap:30px}
+.ficha{display:grid;grid-template-columns:repeat(4,auto);gap:34px;font-size:.82rem}
+.ficha b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500}
+.ficha span{color:var(--gris);letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
+.galeria{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:300px 300px;gap:14px}
+.galeria figure{position:relative;overflow:hidden;cursor:zoom-in}
+.galeria figure:first-child{grid-row:span 2}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.galeria figure:hover img{transform:scale(1.05)}
+.galeria figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.interior{margin-top:14px;position:relative;height:min(78vh,620px);overflow:hidden}
+.interior video,.interior img{width:100%;height:100%;object-fit:cover}
+.interior .txt{position:absolute;left:40px;bottom:36px;color:#fff;max-width:420px}
+.interior .txt h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2.2rem;line-height:1.1}
+.interior::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 60%);pointer-events:none}
+.interior .txt{z-index:1}
+
+.tres{background:var(--piedra)}
+.tres .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+model-viewer{width:100%;height:560px;background:radial-gradient(circle at 50% 60%,#efe6d8,#d3c6b4);--poster-color:transparent}
+.tres p{color:#4b423a;margin-bottom:16px}
+.tres .pista{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+
+.proceso .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:50px}
+.paso{border-top:1px solid var(--tinta);padding-top:20px}
+.paso .n{font-family:'Cormorant Garamond',serif;font-size:3rem;line-height:1;color:var(--ocre)}
+.paso h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;margin:8px 0}
+.paso p{color:#4b423a;font-size:.95rem}
+
+.contacto{position:relative;color:#fff;padding:160px 0;overflow:hidden}
+.contacto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contacto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,13,11,.88),rgba(15,13,11,.45));z-index:1}
+.contacto .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contacto h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.02}
+.contacto h2 em{font-style:italic;color:#e9a477}
+form{background:rgba(243,237,228,.96);color:var(--tinta);padding:34px;display:grid;gap:14px}
+label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+input,select,textarea{width:100%;font:inherit;font-weight:400;border:0;border-bottom:1px solid #b9ad9f;background:transparent;padding:8px 0;outline:none;color:var(--tinta)}
+textarea{resize:vertical;min-height:70px}
+button{font:inherit;font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;background:var(--tinta);color:var(--arena);border:0;padding:16px;cursor:pointer;transition:background .3s}
+button:hover{background:var(--ocre)}
+footer{background:var(--noche);color:#9e9285;padding:40px 0 80px;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .marca{color:var(--arena)}
+
+.sube{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.sube.vista{opacity:1;transform:none}
+
+/* foto grande */
+.zoom{position:fixed;inset:0;z-index:80;background:rgba(10,8,6,.94);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.zoom.on{display:flex}
+.zoom img{max-height:100%;max-width:100%}
+
+@media (max-width:900px){
+  .nav{padding:16px 20px}.nav.solida{padding:12px 20px}
+  .nav ul{display:none}
+  .recorrido{height:340vh}
+  .lado{bottom:9vh}.lado .caja{max-width:none;padding-right:10px}
+  .lado.der .caja{margin-left:0}
+  section{padding:80px 0}
+  .estudio,.tres .grid,.contacto .wrap{grid-template-columns:1fr;gap:40px}
+  .sello{left:14px;bottom:14px}
+  .servicios .cabeza,.proyecto .cabeza{flex-direction:column;align-items:start}
+  .lista-s{grid-template-columns:1fr 1fr}
+  .serv{border-right:0;margin-right:0;padding-right:10px;border-bottom:1px solid rgba(243,237,228,.12)}
+  .ficha{grid-template-columns:1fr 1fr;gap:18px}
+  .galeria{grid-template-columns:1fr;grid-template-rows:260px 200px 200px}
+  .galeria figure:first-child{grid-row:auto}
+  .interior .txt{left:22px;right:22px;bottom:24px}
+  model-viewer{height:400px}
+  .proceso .pasos{grid-template-columns:1fr 1fr}
+  .contacto{padding:100px 0}
+  form{padding:24px}
+}
+@media (max-width:560px){.lista-s,.proceso .pasos{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.sube,.capitulo,.foto-alta img{transition:none}}
+</style>
+</head>
+<body>
+<div class="muestra"><b>Página de ejemplo</b> hecha por Alewox · negocio ficticio</div>
+
+<nav class="nav" id="nav">
+  <a href="#" class="marca">Duna Norte<small>ARQUITECTURA</small></a>
+  <ul><li><a href="#estudio">Estudio</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#proyecto">Proyectos</a></li><li><a href="#proceso">Proceso</a></li></ul>
+  <a href="#contacto" class="cta">Agenda una cita</a>
+</nav>
+
+<!-- Portada: recorrido de la Casa Palo Verde que avanza con el scroll -->
+<header class="recorrido" id="recorrido">
+  <div class="fijo">
+    <img class="poster" src="img/inicio.webp" alt="Casa Palo Verde en el desierto de Sonora al atardecer">
+    <canvas id="lienzo"></canvas>
+    <div class="velo"></div>
+
+    <div class="capitulo c1 on" data-de="0" data-a=".2">
+      <p class="eti" style="color:#e9a477">Estudio de arquitectura · Hermosillo</p>
+      <h1>Casas que <em>entienden</em><br>el desierto</h1>
+      <p>Casa Palo Verde</p>
+    </div>
+    <div class="capitulo lado" data-de=".25" data-a=".52"><div class="wrap"><div class="caja">
+      <span class="eti">El sitio</span>
+      <h2>Diseñada a partir del sol, el viento y la vista</h2>
+      <p>Orientamos la casa para que el concreto cargue el calor del día y los voladizos den sombra a los ventanales en la tarde.</p>
+    </div></div></div>
+    <div class="capitulo lado der" data-de=".55" data-a=".8"><div class="wrap"><div class="caja">
+      <span class="eti">Los materiales</span>
+      <h2>Concreto aparente, madera y vidrio</h2>
+      <p>Materiales honestos que envejecen bien en el clima de Sonora y piden poco mantenimiento.</p>
+    </div></div></div>
+    <div class="capitulo lado" data-de=".84" data-a="1.01"><div class="wrap"><div class="caja">
+      <span class="eti">El resultado</span>
+      <h2>Adentro y afuera, un mismo espacio</h2>
+      <div class="datos"><div><b>320</b><span>m² construidos</span></div><div><b>14</b><span>meses de obra</span></div><div><b>2025</b><span>terminada</span></div></div>
+    </div></div></div>
+
+    <div class="baja" id="baja">Desliza<i></i></div>
+    <div class="barra"><i id="barra"></i></div>
+  </div>
+</header>
+
+<section id="estudio">
+  <div class="wrap estudio">
+    <div class="sube">
+      <span class="eti">El estudio</span>
+      <h2>Arquitectura hecha <em>para este lugar</em></h2>
+      <p>Duna Norte es un estudio de arquitectura en Hermosillo. Diseñamos casas y espacios que responden al clima del desierto: sombra, ventilación cruzada y materiales que aguantan el sol.</p>
+      <p>Acompañamos cada proyecto desde el terreno hasta la entrega de llaves, con un solo equipo para el diseño, el interiorismo y la obra.</p>
+      <div class="firma"><div><b>Diseño</b><span>Arquitectónico e interior</span></div><div><b>Obra</b><span>Construcción y supervisión</span></div><div><b>Sonora</b><span>Hermosillo y la costa</span></div></div>
+    </div>
+    <div class="foto-alta sube" id="fotoAlta">
+      <img src="img/fachada.webp" alt="Fachada de la Casa Palo Verde con los cerros al fondo" loading="lazy">
+      <div class="sello"><b>Casa Palo Verde</b>Proyecto destacado</div>
+    </div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="wrap">
+    <div class="cabeza sube">
+      <div><span class="eti" style="color:#e9a477">Servicios</span><h2 class="titulo" style="margin-bottom:0">Todo el proyecto, <em>un solo equipo</em></h2></div>
+      <p>Usted nos cuenta cómo vive; nosotros lo convertimos en planos, renders y una obra bien hecha.</p>
+    </div>
+    <div class="lista-s">
+      <div class="serv sube"><span class="n">01</span><h3>Diseño arquitectónico</h3><p>Anteproyecto, proyecto ejecutivo y permisos, pensados para su terreno y su presupuesto.</p></div>
+      <div class="serv sube"><span class="n">02</span><h3>Interiorismo</h3><p>Distribución, iluminación, mobiliario y acabados para que cada espacio se sienta suyo.</p></div>
+      <div class="serv sube"><span class="n">03</span><h3>Construcción</h3><p>Obra llave en mano con supervisión, calendario y reportes semanales con fotos.</p></div>
+      <div class="serv sube"><span class="n">04</span><h3>Renders y recorridos 3D</h3><p>Vea su casa terminada antes de poner el primer block, por dentro y por fuera.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proyecto" id="proyecto">
+  <div class="wrap">
+    <div class="cabeza sube">
+      <div><span class="eti">Proyecto destacado</span><h2 class="titulo" style="margin-bottom:0">Casa <em>Palo Verde</em></h2></div>
+      <div class="ficha"><div><span>Ubicación</span><b>Hermosillo</b></div><div><span>Superficie</span><b>320 m²</b></div><div><span>Terreno</span><b>1,800 m²</b></div><div><span>Año</span><b>2025</b></div></div>
+    </div>
+    <div class="galeria sube">
+      <figure><img src="img/inicio.webp" alt="Vista general de la casa entre sahuaros" loading="lazy"><figcaption>Vista general</figcaption></figure>
+      <figure><img src="img/alberca.webp" alt="Alberca y terraza de madera al atardecer" loading="lazy"><figcaption>Alberca y terraza</figcaption></figure>
+      <figure><img src="img/aerea.webp" alt="Vista aérea de la casa y el terreno" loading="lazy"><figcaption>Vista aérea</figcaption></figure>
+    </div>
+    <div class="interior sube">
+      <video id="vidInterior" muted loop playsinline preload="none" poster="img/interior.webp"><source src="media/interior.mp4" type="video/mp4"></video>
+      <div class="txt"><span class="eti" style="color:#e9a477">Interior</span><h3>Luz de la tarde, sin el calor de la tarde</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="tres" id="tres">
+  <div class="wrap grid">
+    <div class="sube">
+      <span class="eti">Recorrido 3D</span>
+      <h2 class="titulo">Gírela, <em>acérquese</em></h2>
+      <p>Así entregamos cada anteproyecto: un modelo 3D que usted puede girar desde su celular para entender los volúmenes, la sombra y la vista antes de construir.</p>
+      <p class="pista">Arrastre para girar · pellizque para acercar</p>
+    </div>
+    <model-viewer class="sube" src="casa.glb" alt="Modelo 3D de la Casa Palo Verde" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" camera-orbit="35deg 68deg 46m" min-camera-orbit="auto 20deg 20m" max-camera-orbit="auto 85deg 70m" shadow-intensity="1" exposure="1.05" environment-image="neutral" interaction-prompt="none" loading="lazy"></model-viewer>
+  </div>
+</section>
+
+<section class="proceso" id="proceso">
+  <div class="wrap">
+    <div class="sube"><span class="eti">Cómo trabajamos</span><h2 class="titulo">De la idea <em>a las llaves</em></h2></div>
+    <div class="pasos">
+      <div class="paso sube"><span class="n">1</span><h3>Escuchamos</h3><p>Visitamos su terreno y platicamos cómo vive, qué necesita y cuánto quiere invertir.</p></div>
+      <div class="paso sube"><span class="n">2</span><h3>Diseñamos</h3><p>Le presentamos planos, renders y el modelo 3D. Ajustamos hasta que quede como lo imaginó.</p></div>
+      <div class="paso sube"><span class="n">3</span><h3>Construimos</h3><p>Tramitamos permisos y llevamos la obra con calendario y reportes cada semana.</p></div>
+      <div class="paso sube"><span class="n">4</span><h3>Entregamos</h3><p>Revisamos cada detalle con usted y le entregamos su casa lista para vivir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <img src="img/final.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="sube">
+      <span class="eti" style="color:#e9a477">Contacto</span>
+      <h2>Platiquemos de <em>su casa</em></h2>
+      <p style="margin-top:16px;max-width:420px;color:#e6ddd2">La primera cita es sin costo. Cuéntenos de su terreno y le respondemos por WhatsApp el mismo día.</p>
+    </div>
+    <form class="sube" id="forma">
+      <div><label for="fNombre">Nombre</label><input id="fNombre" required maxlength="60"></div>
+      <div><label for="fTipo">Proyecto</label><select id="fTipo"><option>Casa nueva</option><option>Remodelación</option><option>Interiorismo</option><option>Local o negocio</option></select></div>
+      <div><label for="fMsg">Cuéntenos un poco</label><textarea id="fMsg" maxlength="400" placeholder="Terreno, ubicación, tiempos..."></textarea></div>
+      <button type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><div class="marca">Duna Norte<small>ARQUITECTURA</small></div><p style="margin-top:10px">Hermosillo, Sonora</p></div>
+    <p>Página de ejemplo hecha por <a href="https://alewox.com" style="color:#e9a477">Alewox</a>. El estudio y el proyecto son ficticios.</p>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script>window.CUADROS = 120;</script>
+<script>
+// ---------- portada: cuadros del video dibujados según el scroll ----------
+(() => {
+  const TOTAL = window.CUADROS || 0;           // se define abajo cuando existen los cuadros
+  const sec = document.getElementById('recorrido');
+  const lienzo = document.getElementById('lienzo');
+  const ctx = lienzo.getContext('2d');
+  const barra = document.getElementById('barra');
+  const baja = document.getElementById('baja');
+  const caps = [...document.querySelectorAll('.capitulo')];
+  const chico = innerWidth < 900;
+  const cuadros = [];
+  let actual = -1;
+  const ruta = i => `media/cuadros${chico ? '-m' : ''}/c${String(i + 1).padStart(3, '0')}.webp`;
+  if (TOTAL) for (let i = 0; i < TOTAL; i++) { const im = new Image(); im.src = ruta(i); cuadros.push(im); }
+
+  function ajustar() { const r = devicePixelRatio > 1 ? 1.5 : 1; lienzo.width = innerWidth * r; lienzo.height = innerHeight * r; actual = -1; pintar(); }
+  function dibujar(im) {
+    if (!im || !im.complete || !im.naturalWidth) return false;
+    const W = lienzo.width, H = lienzo.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); return true;
+  }
+  function avance() { const r = sec.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); }
+  function pintar() {
+    const p = avance();
+    barra.style.width = (p * 100) + '%';
+    baja.style.opacity = p > .03 ? 0 : .8;
+    caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.de && p < +c.dataset.a));
+    if (!TOTAL) return;
+    const i = Math.min(TOTAL - 1, Math.round(p * (TOTAL - 1)));
+    if (i !== actual && dibujar(cuadros[i])) actual = i;
+  }
+  let pendiente = false;
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; pintar(); }); } }, { passive: true });
+  addEventListener('resize', ajustar);
+  if (cuadros[0]) cuadros[0].onload = () => { actual = -1; pintar(); };
+  ajustar();
+})();
+
+// para la miniatura del portafolio: sin el aviso de abajo
+if (location.search.includes('foto')) document.querySelector('.muestra').remove();
+
+// ---------- menú sólido al bajar ----------
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solida', scrollY > document.getElementById('recorrido').offsetHeight - 80), { passive: true });
+
+// ---------- aparecer al hacer scroll ----------
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.sube, .foto-alta').forEach(el => io.observe(el));
+
+// ---------- video del interior: solo corre cuando se ve ----------
+const vi = document.getElementById('vidInterior');
+new IntersectionObserver(([e]) => { if (e.isIntersecting) { vi.preload = 'auto'; vi.play().catch(() => {}); } else vi.pause(); }, { threshold: .3 }).observe(vi);
+
+// ---------- fotos en grande ----------
+const zoom = document.getElementById('zoom');
+document.querySelectorAll('.galeria img').forEach(im => im.addEventListener('click', () => { zoom.querySelector('img').src = im.src; zoom.classList.add('on'); }));
+zoom.addEventListener('click', () => zoom.classList.remove('on'));
+
+// ---------- formulario a WhatsApp ----------
+document.getElementById('forma').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = `Hola, me interesa un proyecto con Duna Norte.\nNombre: ${fNombre.value}\nProyecto: ${fTipo.value}\n${fMsg.value}`;
+  open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
