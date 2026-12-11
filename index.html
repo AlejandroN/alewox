@@ -785,7 +785,7 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
 @keyframes hs-flota { 0%, 100% { transform: translateY(0) rotate(var(--r0, 0deg)); } 50% { transform: translateY(-14px) rotate(calc(var(--r0, 0deg) + 4deg)); } }
 
 /* el celular: la imagen 3D y encima una pantalla hecha con código, puesta en perspectiva */
-.hs-tel { position: relative; aspect-ratio: 563 / 1100; }
+.hs-tel { position: relative; aspect-ratio: 641 / 1309; }
 .hs-tel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .hs-pantalla { position: absolute; left: 0; top: 0; width: 360px; height: 800px; transform-origin: 0 0; overflow: hidden; border-radius: 40px; background: #fbf6ef; }
 .hs-pantalla::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; background: linear-gradient(118deg, rgba(255, 255, 255, .2), transparent 32%); pointer-events: none; }
@@ -955,7 +955,7 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
   .escaparate .hs-solo-ancho { display: none; }
   .hs-escenario { height: clamp(400px, 64svh, 560px); }
   .escaparate img.hs-fin-1, .escaparate img.hs-fin-3 { display: none; }
-  .hs-fin-2 { top: 5%; right: 6%; width: 120px; }
+  .hs-fin-2 { top: 6px; right: 3%; width: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hs-obj, .hs-tel-hero, .hs-fin, .hs-g-burbuja, .hs-fotos.n1 .hs-claqueta, .hs-fotos.n1 .hs-play { animation: none; }
@@ -972,6 +972,192 @@ i.hs-g-pin { top: 30%; width: 44px; height: 44px; margin-left: 0; border-radius:
 i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: #fbf6ef; }
 @media (max-width: 860px) { .hs-google .hs-g-msgs { height: auto; } .hs-google .hs-cabeza p { display: block; } }
 @media (prefers-reduced-motion: reduce) { .hs-google .hs-m, .hs-google .hs-g-est i, .hs-google .hs-g-cal strong { opacity: 1; translate: none; scale: 1; filter: none; } }
+
+/* ===================== rediseño dic 2026 ===================== */
+/* el celular real: la cámara de arriba queda encima de la página */
+.hs-tel::after { content: ""; position: absolute; z-index: 6; left: 50%; top: 2.5%; width: 15%; height: 1.8%; translate: -50% 0; border-radius: 99px; background: #050505; pointer-events: none; }
+.escaparate .hs-vuela, .escaparate .hs-fin { filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45)); }
+.dia .escaparate :is(.hs-vuela, .hs-fin) { filter: drop-shadow(0 22px 26px rgba(90, 50, 25, .28)); }
+
+/* fondo vivo: luces de la marca que se mueven, puntos finos, grano y una luz que sigue al mouse */
+.fx-fondo { position: sticky; top: 0; z-index: -1; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; pointer-events: none; }
+.fx-nubes { position: absolute; inset: -15%; transform: rotate(calc(var(--fx-p, 0) * 120deg)) scale(calc(1 + var(--fx-p, 0) * .15)); }
+.fx-nubes i { position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%; will-change: transform; }
+.fx-nubes .f1 { left: -8%; top: -6%; background: radial-gradient(closest-side, rgba(255, 122, 61, .32), transparent); animation: fx-deriva1 24s ease-in-out infinite alternate; }
+.fx-nubes .f2 { right: -10%; top: 18%; background: radial-gradient(closest-side, rgba(224, 138, 161, .26), transparent); animation: fx-deriva2 30s ease-in-out infinite alternate; }
+.fx-nubes .f3 { left: 22%; bottom: -14%; background: radial-gradient(closest-side, rgba(150, 36, 74, .42), transparent); animation: fx-deriva3 36s ease-in-out infinite alternate; }
+.dia .fx-nubes .f1 { background: radial-gradient(closest-side, rgba(255, 122, 61, .2), transparent); }
+.dia .fx-nubes .f2 { background: radial-gradient(closest-side, rgba(224, 138, 161, .26), transparent); }
+.dia .fx-nubes .f3 { background: radial-gradient(closest-side, rgba(138, 35, 64, .12), transparent); }
+@keyframes fx-deriva1 { to { transform: translate(22vw, 18vh) scale(1.18); } }
+@keyframes fx-deriva2 { to { transform: translate(-20vw, 14vh) scale(.86); } }
+@keyframes fx-deriva3 { to { transform: translate(14vw, -22vh) scale(1.12); } }
+.fx-fondo::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(244, 239, 232, .09) 1px, transparent 1.3px); background-size: 30px 30px; -webkit-mask: radial-gradient(75% 65% at 50% 45%, #000, transparent); mask: radial-gradient(75% 65% at 50% 45%, #000, transparent); }
+.dia .fx-fondo::before { background-image: radial-gradient(rgba(60, 30, 20, .1) 1px, transparent 1.3px); }
+.fx-fondo::after { content: ""; position: absolute; inset: 0; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.dia .fx-fondo::after { opacity: .05; }
+.fx-foco { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; background: radial-gradient(460px circle at var(--lx, 50%) var(--ly, 40%), rgba(255, 150, 100, .11), transparent 62%); }
+.fx-fondo.con-foco .fx-foco { opacity: 1; }
+.dia .fx-foco { background: radial-gradient(460px circle at var(--lx, 50%) var(--ly, 40%), rgba(255, 122, 61, .1), transparent 62%); }
+.ligero .fx-nubes i { animation: none; }
+
+/* título: la palabra de color cambia sola */
+.es-h2 em.fx-gira-em { background: none; }
+.fx-gira { display: inline-grid; justify-items: start; vertical-align: bottom; overflow: hidden; clip-path: inset(0 -.3em); white-space: nowrap; transition: width .6s cubic-bezier(.2, .85, .2, 1); padding: 0 .06em .14em; margin: 0 -.06em -.14em; }
+.fx-gira > b { grid-area: 1 / 1; font: inherit; white-space: nowrap; background: var(--es-grad); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; transform: translateY(100%); transition: transform .75s cubic-bezier(.2, .85, .2, 1), opacity .45s; }
+.fx-gira > b.on { opacity: 1; transform: none; }
+.fx-gira > b.sale { opacity: 0; transform: translateY(-100%); }
+
+/* sin el botón flotante "Desliza para ver más" */
+.es-bajar { display: none !important; }
+
+/* portafolio: una pantalla en 3D que va mostrando los trabajos al bajar */
+#es-trabajos.pf-pin { height: 340vh; height: 340svh; padding-top: 0; }
+.pf-fijo { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding-top: 62px; box-sizing: border-box; overflow: hidden; }
+.pf-fijo > .es-ancho { width: 100%; }
+.pf-fijo .es-cabeza { margin-bottom: 0; }
+.pf { display: grid; grid-template-columns: minmax(230px, .75fr) 1.6fr; gap: clamp(24px, 4vw, 70px); align-items: center; margin-top: clamp(18px, 3.5vh, 40px); }
+.pf-lista { display: flex; flex-direction: column; gap: 2px; }
+.pf-it { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; padding: 7px 14px; border-left: 2px solid var(--es-linea); border-radius: 0 12px 12px 0; opacity: .42; transition: opacity .45s, background .45s, border-color .45s, translate .45s cubic-bezier(.2, .8, .2, 1); }
+.pf-it b { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; font-size: 17px; letter-spacing: -.02em; }
+.pf-it small { display: block; margin-top: 2px; color: var(--es-gris); font-size: 13.5px; }
+.pf-it:hover { opacity: .8; }
+.pf-it.on { opacity: 1; translate: 6px 0; border-color: var(--naranja); background: linear-gradient(90deg, rgba(255, 122, 61, .13), transparent); }
+.pf-it:focus-visible { outline: 2px solid var(--naranja-2); outline-offset: 2px; }
+.pf-escena { perspective: 1500px; width: min(100%, calc((100vh - 380px) * 1.3)); width: min(100%, calc((100svh - 380px) * 1.3)); justify-self: center; }
+.pf-pantalla { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: block; width: 100%; overflow: hidden; border-radius: 18px; background: var(--es-tarjeta); border: 1px solid var(--es-linea);
+  box-shadow: 0 70px 120px -60px rgba(0, 0, 0, .8), 0 0 90px -30px rgba(255, 122, 61, .45);
+  transform: rotateX(calc(16deg - var(--pf, 0) * 13deg)) rotateY(calc(-18deg + var(--pf, 0) * 15deg)) rotateZ(calc(2.5deg - var(--pf, 0) * 2.5deg)); transform-origin: 50% 60%; will-change: transform; }
+.dia .pf-pantalla { box-shadow: 0 70px 120px -60px rgba(80, 50, 30, .5), 0 0 90px -40px rgba(255, 122, 61, .4); }
+.pf-pantalla:focus-visible { outline: 2px solid var(--naranja-2); outline-offset: 4px; }
+.pf-barra { display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--es-linea); }
+.pf-barra::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ff6159; box-shadow: 14px 0 0 #ffbd2e, 28px 0 0 #28c940; }
+.pf-fotos { position: relative; aspect-ratio: 4 / 3; }
+.escaparate .pf-fotos img { position: absolute; inset: 0; object-position: top; opacity: 0; transform: scale(1.05) translateY(2%); transition: opacity .6s, transform 1s cubic-bezier(.2, .8, .2, 1); }
+.escaparate .pf-fotos img.on { opacity: 1; transform: none; }
+.pf-pantalla::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .16), transparent 34%); }
+.pf-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.pf-cuenta { font: 600 13px var(--sans); letter-spacing: .14em; color: var(--es-gris); }
+.pf-cuenta b { color: var(--es-texto); font-size: 18px; }
+@media (max-width: 860px) {
+  #es-trabajos.pf-pin { height: 300vh; height: 300svh; }
+  .pf-fijo .es-cabeza p { display: none; }
+  .pf { grid-template-columns: 1fr; gap: 10px; }
+  .pf-escena { order: -1; width: min(100%, calc((100svh - 300px) * 1.25)); }
+  .pf-lista { display: block; min-height: 58px; }
+  .pf-it { display: none; translate: none; border-left: 0; background: none; padding: 4px 2px; }
+  .pf-it.on { display: block; translate: none; background: none; }
+  .pf-pie { margin-top: 14px; }
+  .pf-pie .es-btn { min-height: 40px; padding: 9px 14px; font-size: 14px; }
+}
+
+/* Alewox no es solo tu página: cuatro cosas que hacemos + la mensualidad */
+.td { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.td-c { position: relative; display: flex; flex-direction: column; padding: 18px 18px 22px; border-radius: 22px; border: 1px solid var(--es-linea); background: color-mix(in srgb, var(--es-tarjeta) 78%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); overflow: hidden; transition: translate .5s cubic-bezier(.2, .8, .2, 1), border-color .4s, box-shadow .5s; }
+.td-c::before { content: ""; position: absolute; inset: auto -30% -60% -30%; height: 80%; background: radial-gradient(closest-side, rgba(255, 122, 61, .22), transparent); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.td-c:hover { translate: 0 -6px; border-color: rgba(255, 122, 61, .55); box-shadow: 0 30px 60px -36px rgba(255, 122, 61, .55); }
+.td-c:hover::before { opacity: 1; }
+.td-foto { position: relative; height: clamp(120px, 13vw, 170px); margin-bottom: 14px; }
+.escaparate .td-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)); transition: scale .6s cubic-bezier(.2, .8, .2, 1), rotate .6s; }
+.dia .escaparate .td-foto img { filter: drop-shadow(0 16px 20px rgba(90, 50, 25, .25)); }
+.td-c:hover .td-foto img { scale: 1.07; rotate: -3deg; }
+.td-c b { position: relative; font-size: 19px; letter-spacing: -.02em; }
+.td-c small { position: relative; margin-top: 6px; color: var(--es-gris); font-size: 14.5px; line-height: 1.5; }
+.td-mes { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; margin-top: clamp(14px, 2vw, 22px); padding: 20px 24px; border-radius: 20px; border: 1px solid rgba(255, 122, 61, .35); background: linear-gradient(90deg, rgba(255, 122, 61, .14), rgba(224, 138, 161, .08) 60%, transparent); }
+.td-mes p { margin: 0; flex: 1 1 420px; font-size: 16.5px; line-height: 1.55; color: var(--es-gris); }
+.td-mes p b { color: var(--es-texto); }
+@media (max-width: 980px) { .td { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .td { gap: 10px; }
+  .td-c { padding: 14px 12px 16px; border-radius: 18px; }
+  .td-foto { height: 92px; margin-bottom: 10px; }
+  .td-c b { font-size: 16px; }
+  .td-c small { font-size: 13px; }
+  .td-mes { padding: 16px; }
+  .td-mes .es-btn { width: 100%; justify-content: center; }
+}
+
+/* Google y WhatsApp: perfil de Google y chat de WhatsApp como se ven de verdad */
+.gw-dos { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
+.gw-intro { margin: 18px 0 0; max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: color-mix(in srgb, var(--es-texto) 74%, transparent); }
+.gw-lista { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 4px; }
+.gw-lista li { display: grid; gap: 3px; padding: 16px 0 16px 20px; border-top: 1px solid var(--es-linea); position: relative; }
+.gw-lista li::before { content: ""; position: absolute; left: 0; top: 23px; width: 8px; height: 8px; border-radius: 50%; background: var(--es-grad); }
+.gw-lista b { font-size: 18px; letter-spacing: -.02em; }
+.gw-lista span { color: var(--es-gris); font-size: 15px; line-height: 1.5; }
+.gw-escena { position: relative; min-height: 470px; }
+.gw-perfil, .gw-chat { position: absolute; overflow: hidden; color: #1f1f1f; font-family: Roboto, "Segoe UI", Arial, sans-serif; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .75), 0 0 0 1px rgba(0, 0, 0, .06); }
+.gw-perfil { left: 0; top: 0; width: 66%; border-radius: 18px; background: #fff; transform: rotate(-2.5deg); }
+.gw-foto { height: 170px; overflow: hidden; }
+.escaparate .gw-foto img { width: 100%; height: 100%; object-fit: cover; }
+.gw-datos { padding: 16px 18px 18px; }
+.gw-datos > b { display: block; font: 500 21px/1.2 Roboto, "Segoe UI", Arial, sans-serif; color: #1f1f1f; }
+.gw-cal { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; }
+.gw-cal strong { font-weight: 500; color: #3c4043; }
+.gw-cal small { color: #70757a; font-size: 14px; }
+.gw-est { display: flex; gap: 1px; }
+.gw-est i { width: 14px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fbbc04' d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .25; transition: opacity .3s; }
+.gw.n1 .gw-est i { opacity: 1; }
+.gw.n1 .gw-est i:nth-child(2) { transition-delay: .1s; } .gw.n1 .gw-est i:nth-child(3) { transition-delay: .2s; } .gw.n1 .gw-est i:nth-child(4) { transition-delay: .3s; } .gw.n1 .gw-est i:nth-child(5) { transition-delay: .4s; }
+.gw-giro { display: block; margin-top: 4px; color: #70757a; font-size: 14px; }
+.escaparate .gw-giro em { font-style: normal; font-family: inherit; background: none; color: #188038; -webkit-text-fill-color: #188038; }
+.gw-acc { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.gw-acc span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid #dadce0; color: #0b57d0; font-size: 13.5px; font-weight: 500; }
+.gw-acc i { width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.gw-i-ruta { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5z'/%3E%3C/svg%3E"); }
+.gw-i-tel { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z'/%3E%3C/svg%3E"); }
+.gw-i-web { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.7 15.7 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4a14 14 0 011.9 4h-3.8A14 14 0 0112 4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4zm.8 2h3a15.7 15.7 0 001.3 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6A15.7 15.7 0 008 8zm4 12a14 14 0 01-1.9-4h3.8A14 14 0 0112 20zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6a15.7 15.7 0 001.4-3.6h2.9a8 8 0 01-4.3 3.6zm1.7-5.6a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4z'/%3E%3C/svg%3E"); }
+.gw-chat { right: 0; bottom: 0; width: 58%; border-radius: 22px; background: #efeae2; transform: rotate(2deg); }
+.gw-cab { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #008069; color: #fff; }
+.escaparate .gw-cab img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.gw-cab b { display: block; font-size: 15.5px; font-weight: 500; } .gw-cab small { font-size: 12.5px; opacity: .85; }
+.gw-msgs { display: flex; flex-direction: column; gap: 6px; min-height: 236px; padding: 14px 12px 16px; background-color: #efeae2; background-image: radial-gradient(rgba(0, 0, 0, .045) 1px, transparent 1.4px); background-size: 14px 14px; }
+.gw-m { position: relative; max-width: 80%; margin: 0; padding: 7px 10px 18px; border-radius: 9px; font-size: 14px; line-height: 1.35; color: #111b21; box-shadow: 0 1px .5px rgba(11, 20, 26, .13); opacity: 0; translate: 0 10px; transition: opacity .35s, translate .5s cubic-bezier(.2, 1.3, .4, 1); }
+.gw-m time { position: absolute; right: 8px; bottom: 4px; font-size: 10.5px; color: #667781; }
+.gw-m.cliente { align-self: flex-start; background: #fff; border-top-left-radius: 0; padding-right: 58px; }
+.gw-m.negocio { align-self: flex-end; background: #d9fdd3; border-top-right-radius: 0; padding-right: 72px; }
+.gw-m.negocio time::after { content: ""; display: inline-block; width: 16px; height: 10px; margin-left: 3px; vertical-align: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 11'%3E%3Cpath fill='none' stroke='%2353bdeb' stroke-width='1.6' d='M1 6l3 3 6-7M6 8l1 1 6-7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.gw-m.on { opacity: 1; translate: none; }
+@media (max-width: 900px) {
+  .gw-dos { grid-template-columns: 1fr; }
+  .gw-escena { min-height: 0; display: grid; gap: 0; }
+  .gw-perfil, .gw-chat { position: relative; transform: none; }
+  .gw-perfil { width: 88%; }
+  .gw-chat { width: 84%; justify-self: end; margin-top: -60px; }
+  .gw-foto { height: 120px; }
+  .gw-msgs { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .gw-m { opacity: 1; translate: none; transition: none; } .gw-est i { opacity: 1; } }
+/* textos junto a los títulos: cortos, más grandes y con una línea de color */
+.escaparate .es-cabeza > p { font-size: clamp(17px, 1.55vw, 21px); line-height: 1.4; max-width: 30ch; color: color-mix(in srgb, var(--es-texto) 74%, transparent); padding-left: 18px; border-left: 2px solid; border-image: var(--es-grad) 1; }
+/* Google y WhatsApp: tiras de lo que incluye, corriendo */
+.fx-cinta { overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.fx-cinta:first-of-type { margin-top: clamp(36px, 5vw, 64px); }
+.fx-cinta + .fx-cinta { margin-top: 12px; }
+.fx-cinta > div { display: flex; gap: 12px; width: max-content; animation: fx-corre 42s linear infinite; }
+.fx-cinta.al-reves > div { animation-duration: 50s; animation-direction: reverse; }
+.fx-cinta span { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--es-linea); background: color-mix(in srgb, var(--es-tarjeta) 72%, transparent); font: 600 15px var(--sans); letter-spacing: -.01em; white-space: nowrap; }
+.fx-cinta span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--es-grad); }
+
+/* cómo trabajamos: números grandes de contorno detrás de cada paso */
+#es-pasos .es-paso { isolation: isolate; padding-top: 40px; }
+#es-pasos .es-paso::after { content: attr(data-n); position: absolute; z-index: -1; right: 0; top: -.1em; font: 800 clamp(96px, 12vw, 180px)/1 var(--sans); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--es-texto) 15%, transparent); pointer-events: none; opacity: 0; translate: 0 30px; transition: opacity 1s .4s, translate 1.2s cubic-bezier(.2, .85, .2, 1) .4s; }
+#es-pasos .es-pasos.visto .es-paso::after { opacity: 1; translate: none; }
+#es-pasos .es-pasos.visto .es-paso:nth-child(2)::after { transition-delay: .7s; }
+#es-pasos .es-pasos.visto .es-paso:nth-child(3)::after { transition-delay: 1s; }
+
+/* planes: el PRO respira con un brillo naranja (mismos colores) */
+@keyframes fx-respira { 50% { box-shadow: 0 46px 110px -40px rgba(255, 122, 61, .9), 0 0 0 1px rgba(255, 122, 61, .6); } }
+.es-planes .es-plan.pro { animation: fx-respira 4.5s ease-in-out infinite; }
+
+/* final: ALEWOX gigante de contorno */
+.fx-gigante { position: absolute; left: 50%; bottom: -.16em; z-index: 0; translate: calc(-50% + var(--fg, 0) * 1px) 0; font: 800 clamp(110px, 23vw, 360px)/.8 var(--sans); letter-spacing: .02em; color: transparent; background: linear-gradient(180deg, rgba(244, 239, 232, .13), rgba(244, 239, 232, .02) 80%); -webkit-background-clip: text; background-clip: text; white-space: nowrap; pointer-events: none; user-select: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-nubes i, .fx-cinta > div, .es-planes .es-plan.pro { animation: none; }
+  .fx-gira > b { transition: none; }
+  .pf-pantalla { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -1030,9 +1216,9 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
 
   <section class="hs-pin hs-arma" id="es-inicio" data-hs="arma" style="--largo:3"><div class="hs-fijo"><div class="es-ancho hs-dos">
     <div class="hs-texto">
-      <div class="es-aparece"><div class="es-eti">Páginas web, fotos y videos</div><h2 class="es-h2 hs-titulo">Tu negocio, listo para <em>vender</em> en internet</h2></div>
-      <p class="hs-intro">Tu página, tus fotos y tus videos, armados pieza por pieza para que te encuentren y te escriban.</p>
-      <div class="es-botones hs-botones"><a class="es-btn naranja" href="#es-planes">Ver planes</a><button class="es-btn borde" type="button" data-ir="hablemos">Escríbeme</button></div>
+      <div class="es-aparece"><div class="es-eti">Páginas web, contenido y WhatsApp</div><h2 class="es-h2 hs-titulo">Tu negocio, listo para <em>vender</em> en internet</h2></div>
+      <p class="hs-intro">Página web, fotos, videos y atención por WhatsApp, hechos a la medida de tu negocio.</p>
+      <div class="es-botones hs-botones"><a class="es-btn naranja" href="#es-planes">Ver planes</a><button class="es-btn borde" type="button" data-ir="hablemos">Escríbenos</button></div>
       <ol class="hs-pasos">
         <li data-s="1"><b>Tu nombre y tu marca</b><span>Tu logo y tus colores, para que te reconozcan.</span></li>
         <li data-s="2"><b>Fotos de tu negocio</b><span>Las hacemos nosotros, sin fotógrafo ni estudio.</span></li>
@@ -1042,60 +1228,78 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
       </ol>
     </div>
     <div class="hs-tablero" aria-hidden="true">
-      <img class="hs-vuela" data-s="1" src="img/3d/letra-a-2.webp" alt="" loading="lazy" decoding="async" style="--ax:.74;--ay:-.7;--bx:-.1;--by:-.8;--fx:2.2;--fy:-1.4;--t:.62">
-      <img class="hs-vuela" data-s="2" src="img/3d/camara-1.webp" alt="" loading="lazy" decoding="async" style="--ax:-.84;--ay:-.46;--bx:0;--by:-.37;--fx:-2;--fy:-1;--t:.62">
-      <img class="hs-vuela" data-s="3" src="img/3d/burbuja-2.webp" alt="" loading="lazy" decoding="async" style="--ax:1.04;--ay:.02;--bx:0;--by:.1;--fx:2.4;--fy:.2;--t:.7">
-      <img class="hs-vuela" data-s="4" src="img/3d/estrellas-1.webp" alt="" loading="lazy" decoding="async" style="--ax:-.86;--ay:.38;--bx:0;--by:.33;--fx:-2;--fy:1;--t:.62">
-      <img class="hs-vuela" data-s="5" src="img/3d/pin-1.webp" alt="" loading="lazy" decoding="async" style="--ax:1;--ay:.66;--bx:0;--by:.66;--fx:2.2;--fy:1.6;--t:.5">
-      <div class="hs-tel" id="hsArmaTel"><img src="img/3d/celular-1.webp" alt="" loading="lazy" decoding="async"><div class="hs-pantalla hs-armando"></div></div>
+      <img class="hs-vuela" data-s="1" src="img/real/muestras.webp" alt="" loading="lazy" decoding="async" style="--ax:.74;--ay:-.7;--bx:-.1;--by:-.8;--fx:2.2;--fy:-1.4;--t:.62">
+      <img class="hs-vuela" data-s="2" src="img/real/camara.webp" alt="" loading="lazy" decoding="async" style="--ax:-.84;--ay:-.46;--bx:0;--by:-.37;--fx:-2;--fy:-1;--t:.62">
+      <img class="hs-vuela" data-s="3" src="img/real/neon.webp" alt="" loading="lazy" decoding="async" style="--ax:1.04;--ay:.02;--bx:0;--by:.1;--fx:2.4;--fy:.2;--t:.7">
+      <img class="hs-vuela" data-s="4" src="img/real/resenas.webp" alt="" loading="lazy" decoding="async" style="--ax:-.86;--ay:.38;--bx:0;--by:.33;--fx:-2;--fy:1;--t:.62">
+      <img class="hs-vuela" data-s="5" src="img/real/pin.webp" alt="" loading="lazy" decoding="async" style="--ax:1;--ay:.66;--bx:0;--by:.66;--fx:2.2;--fy:1.6;--t:.5">
+      <div class="hs-tel" id="hsArmaTel"><img src="img/real/celular.webp" alt="" loading="lazy" decoding="async"><div class="hs-pantalla hs-armando"></div></div>
     </div>
   </div></div></section>
 
-  <section class="es-sec" id="es-trabajos"><div class="es-ancho">
-    <div class="es-cabeza es-aparece"><div><div class="es-eti">Portafolio</div><h2 class="es-h2">Páginas que ya <em>trabajan</em></h2></div><p>Un cliente real y muestras hechas por Alewox para distintos giros. Toca cualquiera para hojear el cuaderno de trabajos.</p></div>
-    <div class="es-obras es-aparece"><div class="fx-pista">
-      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/kbar.jpg?v=2" alt="" loading="lazy" decoding="async"></div></span><b>K-BAR <span class="es-real">Cliente real</span></b><small>Snack bar para eventos</small></button>
-      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/aprender.jpg?v=2" alt="" loading="lazy" decoding="async"></div></span><b>Aprender jugando <span class="es-real">Cliente real</span></b><small>Educación física</small></button>
-      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/brasa.jpg?v=2" alt="" loading="lazy" decoding="async"></div></span><b>Brasa Burger</b><small>Hamburguesa que se arma capa por capa</small></button>
-      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/duna.jpg?v=2" alt="" loading="lazy" decoding="async"></div></span><b>Duna Runner</b><small>Tenis en 3D</small></button>
-      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/estetica.jpg?v=2" alt="" loading="lazy" decoding="async"></div></span><b>Bella Luna</b><small>Estética</small></button>
-      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/taqueria.jpg?v=2" alt="" loading="lazy" decoding="async"></div></span><b>La Brasa</b><small>Taquería</small></button>
-      <button type="button" class="es-obra" data-ir="portafolio"><span class="es-ventana"><i></i><div><img src="media/trabajos/taller.jpg?v=2" alt="" loading="lazy" decoding="async"></div></span><b>Taller Torque</b><small>Automotriz</small></button>
-    </div></div>
-    <div class="es-mas-link"><button class="es-btn borde" type="button" data-ir="portafolio">Hojear el cuaderno de trabajos</button></div>
+  <section class="es-sec" id="es-todo"><div class="es-ancho">
+    <div class="es-cabeza es-aparece"><div><div class="es-eti">Más que una página</div><h2 class="es-h2">Alewox no es solo <em>tu página</em></h2></div><p>Diseño, contenido y atención a tus clientes, en un solo equipo.</p></div>
+    <div class="td es-aparece">
+      <article class="td-c"><div class="td-foto"><img src="img/real/celular-web.webp" alt="" loading="lazy" decoding="async"></div><b>Tu página web</b><small>Profesional, con tu dominio .com y tu botón de WhatsApp.</small></article>
+      <article class="td-c"><div class="td-foto"><img src="img/real/camara.webp" alt="" loading="lazy" decoding="async"></div><b>Fotos y videos</b><small>Los hacemos nosotros para tu página y tus redes, sin fotógrafo ni estudio.</small></article>
+      <article class="td-c"><div class="td-foto"><img src="img/real/neon.webp" alt="" loading="lazy" decoding="async"></div><b>Asistente de WhatsApp</b><small>Contesta a tus clientes las 24 horas, aunque tú estés ocupado.</small></article>
+      <article class="td-c"><div class="td-foto"><img src="img/real/resenas.webp" alt="" loading="lazy" decoding="async"></div><b>Herramientas digitales</b><small>Para que tu negocio trabaje solo y tus clientes te encuentren más fácil.</small></article>
+    </div>
+    <div class="td-mes es-aparece"><p><b>Con tu mensualidad tu negocio no se queda quieto:</b> cada mes recibes imágenes y videos nuevos, cambios a tu página y reporte de visitas.</p><a class="es-btn borde" href="#es-planes">Ver qué incluye cada plan</a></div>
   </div></section>
+  <section class="es-sec pf-pin" id="es-trabajos"><div class="pf-fijo"><div class="es-ancho">
+    <div class="es-cabeza es-aparece"><div><div class="es-eti">Portafolio</div><h2 class="es-h2">Páginas que ya <em>trabajan</em></h2></div><p>Proyectos para restaurantes, estéticas, talleres y más.</p></div>
+    <div class="pf es-aparece">
+      <div class="pf-lista"><button type="button" class="pf-it on" data-ir="portafolio"><b>K-BAR</b><small>Snack bar · Eventos</small></button><button type="button" class="pf-it" data-ir="portafolio"><b>Aprender jugando</b><small>Educación física</small></button><button type="button" class="pf-it" data-ir="portafolio"><b>Brasa Burger</b><small>Hamburguesería</small></button><button type="button" class="pf-it" data-ir="portafolio"><b>Duna Runner</b><small>Tienda de tenis</small></button><button type="button" class="pf-it" data-ir="portafolio"><b>Bella Luna</b><small>Estética</small></button><button type="button" class="pf-it" data-ir="portafolio"><b>La Brasa</b><small>Taquería</small></button><button type="button" class="pf-it" data-ir="portafolio"><b>Taller Torque</b><small>Taller automotriz</small></button></div>
+      <div class="pf-escena"><button type="button" class="pf-pantalla" data-ir="portafolio" aria-label="Hojear el cuaderno de trabajos"><i class="pf-barra"></i><div class="pf-fotos"><img class="on" src="media/trabajos/kbar.jpg?v=2" alt="" loading="lazy" decoding="async"><img src="media/trabajos/aprender.jpg?v=2" alt="" loading="lazy" decoding="async"><img src="media/trabajos/brasa.jpg?v=2" alt="" loading="lazy" decoding="async"><img src="media/trabajos/duna.jpg?v=2" alt="" loading="lazy" decoding="async"><img src="media/trabajos/estetica.jpg?v=2" alt="" loading="lazy" decoding="async"><img src="media/trabajos/taqueria.jpg?v=2" alt="" loading="lazy" decoding="async"><img src="media/trabajos/taller.jpg?v=2" alt="" loading="lazy" decoding="async"></div></button>
+        <div class="pf-pie"><span class="pf-cuenta"><b>01</b> / 07</span><button class="es-btn borde" type="button" data-ir="portafolio">Hojear el cuaderno de trabajos</button></div></div>
+    </div>
+  </div></div></section>
 
-  <section class="es-sec hs-google" id="es-google"><div class="es-ancho">
-    <div class="hs-cabeza es-aparece"><div class="es-eti">Google y WhatsApp</div><h2 class="es-h2">Te encuentran en Google y te <em>escriben</em></h2><p>Sales en Maps con tus reseñas y tus clientes te escriben en un clic. En PRO y Élite, tu asistente contesta las 24 horas.</p></div>
-    <div class="hs-g" aria-hidden="true">
-      <div class="hs-g-mapa">
-        <div class="hs-g-calles"><i class="hs-g-pin"></i><i class="hs-g-sombra"></i></div>
-        <div class="hs-g-info"><b>Barbería Filo</b><div class="hs-g-cal"><strong>4.9</strong><span class="hs-g-est"><i></i><i></i><i></i><i></i><i></i></span></div><small>Barbería · Abierto hoy</small>
-          <div class="hs-g-acc"><span>Cómo llegar</span><span>Llamar</span><span>Sitio web</span></div></div>
+  <section class="es-sec gw" id="es-google"><div class="es-ancho gw-dos">
+    <div class="gw-texto es-aparece">
+      <div class="es-eti">Google y WhatsApp</div>
+      <h2 class="es-h2">Que te encuentren. Que te <em>escriban</em>.</h2>
+      <p class="gw-intro">Tu negocio visible en Google y atendido por WhatsApp al momento.</p>
+      <ul class="gw-lista">
+        <li><b>Perfil en Google Maps</b><span>Ubicación, horario, fotos y reseñas listos para que te elijan.</span></li>
+        <li><b>QR de reseñas</b><span>Tus clientes te califican en segundos desde tu mostrador.</span></li>
+        <li><b>Asistente de WhatsApp</b><span>Responde a tus clientes las 24 horas en PRO y Élite.</span></li>
+      </ul>
+    </div>
+    <div class="gw-escena" aria-hidden="true">
+      <div class="gw-perfil">
+        <div class="gw-foto"><img src="img/alewox-barberia.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="gw-datos">
+          <b>Barbería Filo</b>
+          <div class="gw-cal"><strong>4.9</strong><span class="gw-est" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><small>(128)</small></div>
+          <small class="gw-giro">Barbería · <em>Abierto</em> · Cierra a las 20:00</small>
+          <div class="gw-acc"><span><i class="gw-i-ruta"></i>Cómo llegar</span><span><i class="gw-i-tel"></i>Llamar</span><span><i class="gw-i-web"></i>Sitio web</span></div>
+        </div>
       </div>
-      <div class="hs-g-chat">
-        <div class="hs-g-cab"><i>BF</i><div><b>Barbería Filo</b><small>en línea</small></div></div>
-        <div class="hs-g-msgs">
-          <p class="hs-m cliente" data-n="3">Hola, ¿tienen lugar hoy en la tarde?</p>
-          <p class="hs-m negocio" data-n="4">Hola, sí: tenemos a las 5 y a las 6. ¿Cuál te aparto?</p>
-          <p class="hs-m cliente" data-n="5">A las 5, porfa</p>
-          <p class="hs-m negocio" data-n="6">Listo, te esperamos a las 5.</p>
+      <div class="gw-chat">
+        <div class="gw-cab"><img src="img/alewox-barberia.jpg" alt="" loading="lazy" decoding="async"><div><b>Barbería Filo</b><small>en línea</small></div></div>
+        <div class="gw-msgs">
+          <p class="gw-m cliente" data-n="2">Hola, ¿tienen lugar hoy en la tarde?<time>4:12 p.m.</time></p>
+          <p class="gw-m negocio" data-n="3">Hola, sí: tenemos a las 5 y a las 6. ¿Cuál te aparto?<time>4:12 p.m.</time></p>
+          <p class="gw-m cliente" data-n="4">A las 5, porfa<time>4:13 p.m.</time></p>
+          <p class="gw-m negocio" data-n="5">Listo, te esperamos a las 5.<time>4:13 p.m.</time></p>
         </div>
       </div>
     </div>
   </div></section>
 
   <section class="es-sec" id="es-pasos"><div class="es-ancho">
-    <div class="es-cabeza es-aparece"><div><div class="es-eti">Cómo trabajamos</div><h2 class="es-h2">Tu página en <em>3 pasos</em></h2></div><p>Sin juntas largas ni formularios eternos.</p></div>
+    <div class="es-cabeza es-aparece"><div><div class="es-eti">Cómo trabajamos</div><h2 class="es-h2">Tu página en <em>3 pasos</em></h2></div><p>Rápido, claro y sin complicaciones.</p></div>
     <div class="es-pasos es-aparece">
-      <div class="es-paso"><div class="es-num">PASO 01</div><b>Elige tu plan</b><p>Pagas tu plan con PayPal y te mandamos una muestra gratis.</p></div>
-      <div class="es-paso"><div class="es-num">PASO 02</div><b>Mándame tus datos</b><p>Llenas el formulario o me escribes por WhatsApp con tus fotos.</p></div>
-      <div class="es-paso"><div class="es-num">PASO 03</div><b>Recibe tu página</b><p>La revisas, pides ajustes y queda lista para recibir clientes.</p></div>
+      <div class="es-paso" data-n="01"><div class="es-num">PASO 01</div><b>Elige tu plan</b><p>Paga con PayPal y recibe una muestra gratis.</p></div>
+      <div class="es-paso" data-n="02"><div class="es-num">PASO 02</div><b>Envíanos tu información</b><p>Llena el formulario o mándanos tus fotos por WhatsApp.</p></div>
+      <div class="es-paso" data-n="03"><div class="es-num">PASO 03</div><b>Recibe tu página</b><p>Revísala, pide ajustes y queda lista para recibir clientes.</p></div>
     </div>
   </div></section>
 
   <section class="es-sec" id="es-planes"><div class="es-ancho">
-    <div class="es-cabeza es-aparece"><div><div class="es-eti">Planes</div><h2 class="es-h2">Elige cómo <em>crecer</em></h2></div><p>Un pago de inicio, meses incluidos y después una mensualidad. Precios en dólares.</p></div>
+    <div class="es-cabeza es-aparece"><div><div class="es-eti">Planes</div><h2 class="es-h2">Elige cómo <em>crecer</em></h2></div><p>Un pago de inicio, meses incluidos y una mensualidad accesible. Precios en USD.</p></div>
     <div class="es-planes es-aparece">
       <article class="es-plan">
         <div class="es-plan-cab"><div class="es-plan-nom">Esencial</div><div class="es-plan-frase">Para verte profesional en internet</div>
@@ -1130,7 +1334,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
     <p class="es-nota">Pagas con PayPal en un solo pago y te mandamos una muestra gratis. Todos los planes incluyen hospedaje, soporte, garantía y SEO local. En color, lo que cada plan agrega. Sin tiempo mínimo.</p>
   </div></section>
 
-  <section class="es-final"><img class="hs-fin hs-fin-1" src="img/3d/claqueta-1.webp" alt="" loading="lazy" decoding="async"><img class="hs-fin hs-fin-2" src="img/3d/estrellas-2.webp" alt="" loading="lazy" decoding="async"><img class="hs-fin hs-fin-3" src="img/3d/play-1.webp" alt="" loading="lazy" decoding="async"><div class="es-aparece"><h2>¿Hacemos crecer <em>tu negocio</em>?</h2><p>Elige tu plan o escríbeme. Te contesto yo, no un call center.</p><div class="es-botones"><a class="es-btn claro" href="#es-planes">Ver planes</a><a class="es-btn wa" id="es-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div></div></section>
+  <section class="es-final"><img class="hs-fin hs-fin-1" src="img/real/claqueta.webp" alt="" loading="lazy" decoding="async"><img class="hs-fin hs-fin-2" src="img/real/aro.webp" alt="" loading="lazy" decoding="async"><img class="hs-fin hs-fin-3" src="img/real/microfono.webp" alt="" loading="lazy" decoding="async"><div class="fx-gigante" aria-hidden="true">ALEWOX</div><div class="es-aparece"><h2>¿Hacemos crecer <em>tu negocio</em>?</h2><p>Elige tu plan o escríbenos. Te atiende una persona, no un call center.</p><div class="es-botones"><a class="es-btn claro" href="#es-planes">Ver planes</a><a class="es-btn wa" id="es-wa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></div></section>
   <footer class="es-pie"><div class="es-ancho">
     <div><span class="es-logo"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><polygon points="6,98 30,98 64,6 40,6" fill="#ff7a3d"/><polygon points="52,38 64,6 98,98 74,98" fill="currentColor"/></svg>alewox<b>.</b></span><p>Páginas web, fotos y videos para negocios. Alejandro Nieblas Lopez, Hermosillo, Sonora, México.</p></div>
     <div><b>Servicios</b><a href="#es-planes">Planes</a><a href="#es-trabajos">Portafolio</a><a href="#es-pasos">Cómo trabajamos</a></div>
@@ -1314,7 +1518,7 @@ addEventListener('resize', acomodar);
 // en el menú van 4 tarjetas en diamante (arriba, izquierda, derecha y abajo); "oculto" se abre solo desde la parte de abajo
 const SERVICIOS_TODOS = [
   { id: 'planes', dato: 'Desde $75 USD', titulo: 'Planes', texto: 'Tu página y todo lo que la hace crecer, con muestra gratis.', precio: 'Esencial $75 · PRO $115 · Élite $199', lugar: 'arriba', cel: 'cel-a', destacado: true },
-  { id: 'portafolio', dato: 'Trabajos', titulo: 'Portafolio', texto: 'Páginas que ya hicimos para negocios reales.', precio: 'Ver trabajos', lugar: 'izq', cel: 'cel-b1' },
+  { id: 'portafolio', dato: 'Trabajos', titulo: 'Portafolio', texto: 'Páginas que ya hicimos para distintos negocios.', precio: 'Ver trabajos', lugar: 'izq', cel: 'cel-b1' },
   { id: 'asistente', dato: 'Pregúntale', titulo: 'Asistente Alewox', texto: 'Resuelve tus dudas aquí mismo, sin salir de la página.', precio: 'Abrir chat', lugar: 'der', cel: 'cel-b2' },
   { id: 'formulario', dato: 'Formulario', titulo: '¿Ya tienes un plan?', texto: 'Llena tu formulario y recibe tu página.', precio: 'Llenar formulario', lugar: 'abajo', cel: 'cel-d' },
   { id: 'nosotros', dato: 'Alewox', titulo: 'Todo sobre nosotros', texto: '', precio: '', oculto: true },
@@ -1631,7 +1835,7 @@ const DETALLE = {
     <ul class="puntos"><li>Pagas tu plan con PayPal y te mandamos una muestra gratis</li><li>Me mandas tus datos y fotos por WhatsApp</li><li>Tu página queda lista: Esencial en 3 días hábiles, PRO en 5 y Élite en 7</li></ul>
     <a class="btn btn-wa" href="${wa('Hola Alejandro, quiero saber más de Alewox')}" target="_blank" rel="noopener">Platiquemos</a>`,
   portafolio: () => `<h3>Portafolio</h3><p class="lema">Páginas que ya hicimos.</p>
-    <div class="precios">${TRABAJOS.map((t) => `<a class="precio" style="text-decoration:none" href="${t.url}" target="_blank" rel="noopener"><div><b>${t.nombre}</b><br><span>${t.giro}</span></div><span style="color:var(--naranja-2);font-weight:700">${t.real ? 'Cliente real' : 'Ver →'}</span></a>`).join('')}</div>
+    <div class="precios">${TRABAJOS.map((t) => `<a class="precio" style="text-decoration:none" href="${t.url}" target="_blank" rel="noopener"><div><b>${t.nombre}</b><br><span>${t.giro}</span></div><span style="color:var(--naranja-2);font-weight:700">Ver →</span></a>`).join('')}</div>
     <a class="btn btn-naranja" href="https://alejandron.github.io/portafolio/cuaderno/" target="_blank" rel="noopener">Hojear el cuaderno de trabajos →</a>`,
   formulario: () => `<h3>¿Ya tienes un plan?</h3><p class="lema">Llena tu formulario y recibe tu página.</p>
     <p class="f-reloj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Te toma unos 5 minutos, como si me platicaras de tu negocio</p>
@@ -1790,8 +1994,8 @@ if (!listo) escena.classList.add('esperando');
 const desbloquear = () => { listo = true; escena.classList.remove('esperando'); };
 // por si algo impide la demostración, a los 8 s la laptop se desbloquea de todos modos
 setTimeout(desbloquear, 8000);
-let llamar = setTimeout(() => escena.classList.add('llamando'), 1000);
-let demo = reducir ? null : setTimeout(demostrar, 2500);
+let llamar = setTimeout(() => escena.classList.add('llamando'), 700);
+let demo = reducir ? null : setTimeout(demostrar, 1600);
 const cursor = document.getElementById('cursor');
 const onda = document.getElementById('onda');
 function demostrar() {
@@ -1804,18 +2008,18 @@ function demostrar() {
     { transform: `translate(${desde[0] - 60}px, ${desde[1] - 20}px)`, opacity: 1, offset: 0.12 },
     { transform: `translate(${medio[0]}px, ${medio[1]}px)`, opacity: 1, offset: 0.6 },
     { transform: `translate(${x}px, ${y}px)`, opacity: 1 },
-  ], { duration: 1200, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
+  ], { duration: 850, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' });
   viaje.onfinish = () => {
     if (abierto) return cursor.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
     // el click: el cursor se encoge, sale una onda de luz y se abre todo
-    cursor.animate([{ transform: `translate(${x}px, ${y}px) scale(1)` }, { transform: `translate(${x}px, ${y}px) scale(.8)` }, { transform: `translate(${x}px, ${y}px) scale(1)` }], { duration: 260, delay: 250, fill: 'forwards' });
+    cursor.animate([{ transform: `translate(${x}px, ${y}px) scale(1)` }, { transform: `translate(${x}px, ${y}px) scale(.8)` }, { transform: `translate(${x}px, ${y}px) scale(1)` }], { duration: 220, delay: 120, fill: 'forwards' });
     Object.assign(onda.style, { left: `${x + 4}px`, top: `${y + 3}px` });
-    onda.animate([{ opacity: 1, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(3.2)' }], { duration: 650, delay: 330, easing: 'ease-out' });
+    onda.animate([{ opacity: 1, transform: 'scale(.4)' }, { opacity: 0, transform: 'scale(3.2)' }], { duration: 600, delay: 200, easing: 'ease-out' });
     setTimeout(() => {
       abrir();
       desbloquear();
-      cursor.animate([{ opacity: 1, transform: `translate(${x}px, ${y}px)` }, { opacity: 0, transform: `translate(${x + 30}px, ${y + 40}px)` }], { duration: 500, fill: 'forwards' });
-    }, 480);
+      cursor.animate([{ opacity: 1, transform: `translate(${x}px, ${y}px)` }, { opacity: 0, transform: `translate(${x + 30}px, ${y + 40}px)` }], { duration: 400, fill: 'forwards' });
+    }, 300);
   };
 }
 function abrir() {
@@ -1832,18 +2036,31 @@ function abrir() {
   setTimeout(() => { if (abierto) { activar(SERVICIOS[1].id); ciclar(); } }, reducir ? 0 : 1200);
   bajarSolo();
 }
-// la primera vez que se abre: deja ver el menú unos segundos y baja sola a la página de Alewox
-// (si la persona ya se movió, tocó algo o entró a un servicio, no la jala)
-let yaBajo = false, seMovio = false;
-['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, () => { if (abierto) seMovio = true; }, { passive: true }));
+// la primera vez que se abre: un vistazo corto al menú y baja sola al inicio de la página de Alewox.
+// Mientras tanto la rueda, el dedo y las flechas no hacen nada, para que la bajada no se corte.
+// (si la persona toca un servicio o abre el chat en ese rato, no la jala)
+let yaBajo = false, seMovio = false, quieta = false;
+const frenar = (e) => { if (quieta) e.preventDefault(); };
+addEventListener('wheel', frenar, { passive: false });
+addEventListener('touchmove', frenar, { passive: false });
+addEventListener('keydown', (e) => { if (quieta && [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); });
 function bajarSolo() {
   if (yaBajo) return;
   yaBajo = true;
+  quieta = true;
+  const soltar = () => { quieta = false; };
   setTimeout(() => {
     const b = document.body.classList;
-    if (!abierto || seMovio || scrollY > 40 || b.contains('viendo') || b.contains('entrando') || document.querySelector('.chat.abierto, .chat.visible')) return;
-    scrollTo({ top: escaparate.getBoundingClientRect().top + scrollY, behavior: reducir ? 'auto' : 'smooth' });
-  }, reducir ? 1500 : 3800);
+    if (!abierto || b.contains('viendo') || b.contains('entrando') || document.querySelector('.chat.abierto, .chat.visible')) { soltar(); return; }
+    const desde = scrollY, hasta = escaparate.getBoundingClientRect().top + scrollY, dura = reducir ? 0 : 900, t0 = performance.now();
+    const paso = (t) => {
+      const k = dura ? Math.min(1, (t - t0) / dura) : 1;
+      const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      scrollTo(0, desde + (hasta - desde) * e);
+      if (k < 1) requestAnimationFrame(paso); else setTimeout(soltar, 150);
+    };
+    requestAnimationFrame(paso);
+  }, reducir ? 1000 : 1300);
 }
 function cerrar() {
   if (document.body.classList.contains('entrando')) { volver(); return; }
@@ -1999,8 +2216,8 @@ esFilas.forEach((li, i) => li.addEventListener('pointerenter', () => { esFilas.f
 
 // ===== historia al bajar: celular 3D con páginas, la página se arma, fotos, Google y WhatsApp, planes con color =====
 (() => {
-  // esquinas de la pantalla dentro de img/3d/celular-1.webp (arriba-izq, arriba-der, abajo-der, abajo-izq), medidas en la imagen
-  const ESQ = [[.1821, .0803], [.9413, -.0007], [.7803, .9323], [.011, .9734]];
+  // esquinas de la pantalla dentro de img/real/celular.webp (arriba-izq, arriba-der, abajo-der, abajo-izq), medidas en la imagen
+  const ESQ = [[.0374, .0183], [.958, .0183], [.958, .9824], [.0374, .9824]];
   const GIROS = [
     { n: 'La Brasa', g: 'Taquería', t: 'Tacos al pastor recién salidos del trompo', f: 'img/alewox-taqueria.jpg', c: '#ff7a3d', b: 'Pedir por WhatsApp', h: 'Abierto hoy · 6 pm a 1 am' },
     { n: 'Barbería Filo', g: 'Barbería', t: 'Corte y barba con cita, sin esperar', f: 'img/alewox-barberia.jpg', c: '#2f4a6d', b: 'Agendar por WhatsApp', h: 'Abierto hoy · 10 am a 8 pm' },
@@ -2042,19 +2259,34 @@ esFilas.forEach((li, i) => li.addEventListener('pointerenter', () => { esFilas.f
   // Google y WhatsApp: el pin cae, salen las estrellas y la plática se escribe sola, una vez
   const googleSec = document.getElementById('es-google');
   if (googleSec) {
-    const msgs = [...googleSec.querySelectorAll('.hs-m')];
+    const msgs = [...googleSec.querySelectorAll('.gw-m')];
     const correr = () => [0, 1, 2, 3, 4, 5].forEach((i) => setTimeout(() => {
       googleSec.classList.add('n' + (i + 1));
       msgs.forEach((m) => { if (+m.dataset.n === i + 1) m.classList.add('on'); });
     }, reducir ? 0 : 250 + i * 750));
     if ('IntersectionObserver' in window) {
       const og = new IntersectionObserver((xs) => { if (xs.some((x) => x.isIntersecting)) { og.disconnect(); correr(); } }, { threshold: 0.35 });
-      og.observe(googleSec.querySelector('.hs-g'));
+      og.observe(googleSec.querySelector('.gw-escena'));
     } else correr();
   }
 
+  // el paso 01 ("Tu nombre y tu marca") se arma solo al llegar; lo demás sigue al bajar
+  let solo = 0;
+  if ('IntersectionObserver' in window && !reducir) {
+    const oa = new IntersectionObserver((xs) => {
+      if (!xs.some((x) => x.isIntersecting)) return;
+      oa.disconnect();
+      setTimeout(() => {
+        const t0 = performance.now();
+        const sube = (t) => { solo = Math.min(1, (t - t0) / 1400) * .17; medir(); if (solo < .17) requestAnimationFrame(sube); };
+        requestAnimationFrame(sube);
+      }, 500);
+    }, { threshold: 0.4 });
+    oa.observe(armaSec.querySelector('.hs-fijo'));
+  }
   const PASOS = {
     arma(p) {
+      p = Math.max(p, solo);
       let paso = 0;
       LLEGA.forEach((t, i) => {
         const s = i + 1, v = vuelan[i];
@@ -2306,6 +2538,91 @@ function abrirChat() {
     btn.classList.add('fx-iman');
     btn.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.28}px`;
   }, { passive: true });
+})();
+</script>
+<script>
+// ===== rediseño dic 2026: fondo vivo, palabra que cambia, portafolio en pantalla 3D, ALEWOX gigante =====
+(() => {
+  const esc = document.getElementById('escaparate');
+  if (!esc) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // fondo vivo
+  const fondo = document.createElement('div');
+  fondo.className = 'fx-fondo';
+  fondo.setAttribute('aria-hidden', 'true');
+  fondo.innerHTML = '<div class="fx-nubes"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div><b class="fx-foco"></b>';
+  esc.prepend(fondo);
+  if (matchMedia('(pointer: fine)').matches) {
+    esc.addEventListener('pointermove', (e) => {
+      fondo.style.setProperty('--lx', e.clientX + 'px');
+      fondo.style.setProperty('--ly', e.clientY + 'px');
+      fondo.classList.add('con-foco');
+    }, { passive: true });
+    esc.addEventListener('pointerleave', () => fondo.classList.remove('con-foco'));
+  }
+
+  // la palabra de color del título cambia sola
+  const em = esc.querySelector('#es-inicio .hs-titulo em');
+  if (em) {
+    const P = ['vender', 'crecer', 'destacar'];
+    em.classList.add('fx-gira-em');
+    em.innerHTML = '<span class="fx-gira">' + P.map((w, i) => i ? `<b aria-hidden="true">${w}</b>` : `<b class="on">${w}</b>`).join('') + '</span>';
+    if (!quieto) {
+      const bs = [...em.querySelectorAll('b')], gira = em.querySelector('.fx-gira');
+      const ancho = () => { gira.style.width = (bs[k].scrollWidth + 4) + 'px'; };
+      let k = 0;
+      requestAnimationFrame(ancho);
+      addEventListener('resize', ancho);
+      setInterval(() => {
+        if (document.hidden) return;
+        const a = bs[k];
+        k = (k + 1) % bs.length;
+        a.classList.replace('on', 'sale');
+        bs[k].classList.remove('sale');
+        bs[k].classList.add('on');
+        ancho();
+        setTimeout(() => a.classList.remove('sale'), 800);
+      }, 2600);
+    }
+  }
+
+  // tiras que corren: se copian una vez para que la vuelta no se note
+  if (!quieto) esc.querySelectorAll('.fx-cinta > div').forEach((d) => { d.innerHTML += d.innerHTML; });
+
+  // al bajar: el fondo gira, el portafolio avanza y ALEWOX se desliza
+  const pf = esc.querySelector('.pf-pin');
+  const fotos = pf ? [...pf.querySelectorAll('.pf-fotos img')] : [];
+  const its = pf ? [...pf.querySelectorAll('.pf-it')] : [];
+  const cuenta = pf && pf.querySelector('.pf-cuenta b');
+  const gigante = esc.querySelector('.fx-gigante');
+  let actual = 0, pendiente = false;
+  function medir() {
+    pendiente = false;
+    const vh = innerHeight;
+    fondo.style.setProperty('--fx-p', (scrollY / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4));
+    if (pf) {
+      const r = pf.getBoundingClientRect();
+      if (r.bottom > -vh && r.top < vh * 2) {
+        const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+        pf.style.setProperty('--pf', p.toFixed(4));
+        const i = Math.min(fotos.length - 1, Math.floor(p * fotos.length));
+        if (i !== actual) {
+          actual = i;
+          fotos.forEach((f, j) => f.classList.toggle('on', j === i));
+          its.forEach((t, j) => t.classList.toggle('on', j === i));
+          if (cuenta) cuenta.textContent = String(i + 1).padStart(2, '0');
+        }
+      }
+    }
+    if (gigante && !quieto) {
+      const r = gigante.parentElement.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) gigante.style.setProperty('--fg', ((r.top + r.height / 2 - vh / 2) * -.3).toFixed(1));
+    }
+  }
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } }, { passive: true });
+  addEventListener('resize', medir);
+  medir();
 })();
 </script>
 </body>
