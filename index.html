@@ -285,7 +285,7 @@ video::-webkit-media-controls, video::-webkit-media-controls-start-playback-butt
 @media (max-width: 720px) {
   /* la orilla de abajo del video se funde con el cuarto desenfocado, sin línea */
   .cuadro { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent); }
-  .bloque { width: 44vw; padding: 11px 12px; border-radius: 14px; }
+  .bloque { width: 40vw; max-width: 190px; padding: 10px 11px; border-radius: 14px; }
   .bloque .dato { font-size: 22px; margin-bottom: 4px; }
   .bloque span { display: none; }
   .bloque b { font-size: 17px; }
@@ -397,7 +397,8 @@ html.dia {
 .dia .bloque.destacado b { color: #1c1815; }
 .dia .bloque.destacado small { color: var(--naranja-2); }
 .dia .legal { color: #4a1424; text-shadow: 0 0 8px rgba(255, 248, 238, .9); font-weight: 600; }
-.legal { font-size: 12px; z-index: 8; } :root:not(.dia) .legal { color: rgba(244, 222, 228, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.legal { font-size: 12px; z-index: 8; }
+@media (max-width: 720px) { .legal { top: calc(env(safe-area-inset-top, 0px) + 14px); bottom: auto; } } :root:not(.dia) .legal { color: rgba(244, 222, 228, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
 @media (max-width: 720px) {
   .bloque { background: color-mix(in srgb, var(--vino) 86%, #000); }
   .dia .bloque { background: color-mix(in srgb, var(--vino-2) 28%, #fffaf3); }
@@ -835,6 +836,15 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
 .hs-cabeza .es-eti { justify-content: center; }
 .hs-cabeza p { margin: 14px auto 0; max-width: 52ch; color: var(--es-gris); font-size: clamp(15px, 1.5vw, 18px); line-height: 1.5; }
 
+/* inicio: el título y el celular que se arma pieza por pieza */
+.hs-arma { scroll-margin-top: 0; }
+.hs-titulo { font-size: clamp(34px, 4.4vw, 62px); max-width: 14ch; }
+.hs-intro { margin: 14px 0 0; max-width: 42ch; color: var(--es-gris); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.5; }
+.hs-botones { margin-top: 18px; justify-content: flex-start; }
+.hs-arma .hs-pasos { margin-top: 20px; gap: 2px; }
+.hs-arma .hs-pasos li { padding: 9px 14px; }
+@media (max-height: 820px) and (min-width: 861px) { .hs-intro { display: none; } .hs-arma .hs-pasos li span { display: none; } }
+@media (max-width: 860px) { .hs-intro, .hs-botones { display: none; } .hs-titulo { font-size: clamp(30px, 8.4vw, 42px); } .hs-arma .hs-pasos { margin-top: 10px; } }
 /* 2. la página se arma pieza por pieza */
 .hs-dos { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 30px; }
 .hs-pasos { list-style: none; margin: 34px 0 0; padding: 0; counter-reset: hs; display: grid; gap: 6px; }
@@ -915,7 +925,7 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
 .hs-fin { position: absolute; z-index: 0; animation: hs-flota 7s ease-in-out infinite; opacity: .95; }
 .es-final > .es-aparece { position: relative; z-index: 1; }
 .hs-fin-1 { left: 7%; bottom: 14%; width: clamp(80px, 11vw, 160px); --r0: -8deg; }
-.hs-fin-2 { right: 8%; top: 14%; width: clamp(70px, 9vw, 140px); --r0: 10deg; animation-delay: -2s; }
+.hs-fin-2 { right: 8%; top: 14%; width: clamp(110px, 13vw, 200px); --r0: 10deg; animation-delay: -2s; }
 .hs-fin-3 { right: 12%; bottom: 10%; width: clamp(80px, 10vw, 150px); --r0: -4deg; animation-delay: -4s; }
 
 @media (max-width: 860px) {
@@ -944,7 +954,8 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
   .hs-escenario.visto .hs-obj { left: var(--xm, var(--x)); top: var(--ym, var(--y)); }
   .escaparate .hs-solo-ancho { display: none; }
   .hs-escenario { height: clamp(400px, 64svh, 560px); }
-  .escaparate .hs-fin-3 { display: none; }
+  .escaparate img.hs-fin-1, .escaparate img.hs-fin-3 { display: none; }
+  .hs-fin-2 { top: 5%; right: 6%; width: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hs-obj, .hs-tel-hero, .hs-fin, .hs-g-burbuja, .hs-fotos.n1 .hs-claqueta, .hs-fotos.n1 .hs-play { animation: none; }
@@ -952,6 +963,15 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
 }
 .ligero .hs-obj, .ligero .hs-tel-hero { animation: none; }
 .hs-obj, .hs-tel-hero, .hs-fin, .hs-g-burbuja, .hs-claqueta, .hs-play, .hs-vuela, .hs-foto { will-change: transform; }
+/* Google y WhatsApp, corto: se anima solo una vez al llegar */
+.hs-google .hs-cabeza { padding-top: 0; }
+.hs-google .hs-g { padding: clamp(24px, 4vw, 44px) 0 0; align-items: stretch; }
+.hs-google .hs-g-msgs { min-height: 0; height: 100%; box-sizing: border-box; }
+.hs-google .hs-g-chat { display: flex; flex-direction: column; }
+i.hs-g-pin { top: 30%; width: 44px; height: 44px; margin-left: 0; border-radius: 50% 50% 50% 0; background: #ff7a3d; rotate: -45deg; box-shadow: -4px 6px 14px rgba(0, 0, 0, .28); }
+i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: #fbf6ef; }
+@media (max-width: 860px) { .hs-google .hs-g-msgs { height: auto; } .hs-google .hs-cabeza p { display: block; } }
+@media (prefers-reduced-motion: reduce) { .hs-google .hs-m, .hs-google .hs-g-est i, .hs-google .hs-g-cal strong { opacity: 1; translate: none; scale: 1; filter: none; } }
 </style>
 </head>
 <body>
@@ -1003,36 +1023,16 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
 <div class="escaparate" id="escaparate">
   <div class="es-barra">
     <span class="es-logo"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><polygon points="6,98 30,98 64,6 40,6" fill="#ff7a3d"/><polygon points="52,38 64,6 98,98 74,98" fill="currentColor"/></svg>alewox<b>.</b></span>
-    <nav class="es-nav" aria-label="Secciones"><a href="#es-trabajos">Trabajos</a><a href="#es-servicios">Servicios</a><a href="#es-planes">Planes</a></nav>
+    <nav class="es-nav" aria-label="Secciones"><a href="#es-trabajos">Trabajos</a><a href="#es-pasos">Cómo trabajamos</a><a href="#es-planes">Planes</a></nav>
     <button class="es-arriba" type="button" data-es-cerrar><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Menú</button>
     <a class="es-btn naranja" href="#es-planes">Ver planes</a>
   </div>
 
-  <section class="es-hero"><div class="es-ancho">
-    <div class="es-aparece"><div class="es-eti">Páginas web, fotos y videos</div>
-      <h2>Tu negocio, listo para <em>vender</em> en internet</h2>
-      <p>Diseñamos tu página, tus fotos y tus videos para que te encuentren y te escriban. Al pagar te mandamos una muestra gratis para que veas cómo trabajamos.</p>
-      <div class="es-botones"><a class="es-btn naranja" href="#es-planes"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.5L12 16l-1.8-5.5L4.5 9l5.7-1.4z"/></svg>Ver planes</a><button class="es-btn borde" type="button" data-ir="hablemos">Escríbeme</button></div></div>
-    <div class="hs-escenario es-aparece" id="hsHero" aria-hidden="true">
-      <img class="hs-obj" src="img/3d/letra-a-2.webp" alt="" loading="lazy" decoding="async" style="--x:21%;--y:24%;--xm:13%;--ym:12%;--w:clamp(84px,11vw,170px);--z:1.4;--d:.1s;--r0:-8deg">
-      <img class="hs-obj" src="img/3d/pin-1.webp" alt="" loading="lazy" decoding="async" style="--x:77%;--y:21%;--xm:88%;--ym:13%;--w:clamp(62px,7.5vw,118px);--z:1.1;--d:.25s;--r0:8deg">
-      <img class="hs-obj" src="img/3d/estrellas-1.webp" alt="" loading="lazy" decoding="async" style="--x:17%;--y:70%;--xm:12%;--ym:80%;--w:clamp(92px,12vw,184px);--z:.8;--d:.4s;--r0:-4deg">
-      <img class="hs-obj" src="img/3d/burbuja-2.webp" alt="" loading="lazy" decoding="async" style="--x:82%;--y:64%;--xm:88%;--ym:76%;--w:clamp(84px,11vw,168px);--z:1.3;--d:.55s;--r0:6deg">
-      <img class="hs-obj hs-solo-ancho" src="img/3d/play-1.webp" alt="" loading="lazy" decoding="async" style="--x:7%;--y:44%;--w:clamp(56px,6vw,96px);--z:.6;--d:.7s;--r0:-10deg">
-      <img class="hs-obj hs-solo-ancho" src="img/3d/camara-1.webp" alt="" loading="lazy" decoding="async" style="--x:94%;--y:40%;--w:clamp(70px,7.5vw,120px);--z:.7;--d:.85s;--r0:9deg">
-      <div class="hs-tel hs-tel-hero" id="hsHeroTel"><img src="img/3d/celular-1.webp" alt="" decoding="async"><div class="hs-pantalla hs-carrusel"></div></div>
-    </div>
-    <div class="es-datos es-aparece">
-      <div><b>3 días</b><span>tu página lista, desde</span></div>
-      <div><b>$75 USD</b><span>pago de inicio, desde</span></div>
-      <div><b>1 a 1</b><span>te atiende una persona</span></div>
-      <div><b>Hermosillo</b><span>hecho en Sonora, para el mundo</span></div>
-    </div>
-  </div></section>
-
-  <section class="hs-pin hs-arma" data-hs="arma" style="--largo:3.2"><div class="hs-fijo"><div class="es-ancho hs-dos">
+  <section class="hs-pin hs-arma" id="es-inicio" data-hs="arma" style="--largo:3"><div class="hs-fijo"><div class="es-ancho hs-dos">
     <div class="hs-texto">
-      <div class="es-aparece"><div class="es-eti">Cómo se arma</div><h2 class="es-h2">Tu página, pieza por <em>pieza</em></h2></div>
+      <div class="es-aparece"><div class="es-eti">Páginas web, fotos y videos</div><h2 class="es-h2 hs-titulo">Tu negocio, listo para <em>vender</em> en internet</h2></div>
+      <p class="hs-intro">Tu página, tus fotos y tus videos, armados pieza por pieza para que te encuentren y te escriban.</p>
+      <div class="es-botones hs-botones"><a class="es-btn naranja" href="#es-planes">Ver planes</a><button class="es-btn borde" type="button" data-ir="hablemos">Escríbeme</button></div>
       <ol class="hs-pasos">
         <li data-s="1"><b>Tu nombre y tu marca</b><span>Tu logo y tus colores, para que te reconozcan.</span></li>
         <li data-s="2"><b>Fotos de tu negocio</b><span>Las hacemos nosotros, sin fotógrafo ni estudio.</span></li>
@@ -1042,7 +1042,7 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
       </ol>
     </div>
     <div class="hs-tablero" aria-hidden="true">
-      <img class="hs-vuela" data-s="1" src="img/3d/letra-a-2.webp" alt="" loading="lazy" decoding="async" style="--ax:1.02;--ay:-.78;--bx:-.1;--by:-.8;--fx:2.2;--fy:-1.4;--t:.62">
+      <img class="hs-vuela" data-s="1" src="img/3d/letra-a-2.webp" alt="" loading="lazy" decoding="async" style="--ax:.74;--ay:-.7;--bx:-.1;--by:-.8;--fx:2.2;--fy:-1.4;--t:.62">
       <img class="hs-vuela" data-s="2" src="img/3d/camara-1.webp" alt="" loading="lazy" decoding="async" style="--ax:-.84;--ay:-.46;--bx:0;--by:-.37;--fx:-2;--fy:-1;--t:.62">
       <img class="hs-vuela" data-s="3" src="img/3d/burbuja-2.webp" alt="" loading="lazy" decoding="async" style="--ax:1.04;--ay:.02;--bx:0;--by:.1;--fx:2.4;--fy:.2;--t:.7">
       <img class="hs-vuela" data-s="4" src="img/3d/estrellas-1.webp" alt="" loading="lazy" decoding="async" style="--ax:-.86;--ay:.38;--bx:0;--by:.33;--fx:-2;--fy:1;--t:.62">
@@ -1065,30 +1065,13 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
     <div class="es-mas-link"><button class="es-btn borde" type="button" data-ir="portafolio">Hojear el cuaderno de trabajos</button></div>
   </div></section>
 
-  <section class="hs-pin hs-fotos" data-hs="fotos" style="--largo:2.4"><div class="hs-fijo">
-    <div class="es-ancho hs-cabeza es-aparece"><div class="es-eti">Fotos y videos</div><h2 class="es-h2">Fotos y videos que <em>venden</em></h2><p>Contenido profesional de tu negocio, hecho por nosotros. Y cada mes te llegan nuevos.</p></div>
-    <div class="hs-estudio" aria-hidden="true">
-      <img class="hs-foto" src="img/alewox-taqueria.jpg" alt="" loading="lazy" decoding="async" data-fx="-.66" data-fy="-.5" data-r="-8">
-      <img class="hs-foto" src="img/alewox-barberia.jpg" alt="" loading="lazy" decoding="async" data-fx=".64" data-fy="-.56" data-r="7">
-      <img class="hs-foto vertical" src="img/alewox-estudio.jpg" alt="" loading="lazy" decoding="async" data-fx="-.9" data-fy=".2" data-r="5">
-      <img class="hs-foto" src="img/alewox-cafe.jpg" alt="" loading="lazy" decoding="async" data-fx=".74" data-fy=".42" data-r="-6">
-      <img class="hs-foto vertical" src="img/alewox-mostrador.jpg" alt="" loading="lazy" decoding="async" data-fx=".94" data-fy="-.08" data-r="-4">
-      <img class="hs-foto" src="img/alewox-taller.jpg" alt="" loading="lazy" decoding="async" data-fx="-.5" data-fy=".62" data-r="4">
-      <img class="hs-foto vertical" src="img/alewox-celular.jpg" alt="" loading="lazy" decoding="async" data-fx=".1" data-fy=".72" data-r="-3">
-      <img class="hs-claqueta" src="img/3d/claqueta-1.webp" alt="" loading="lazy" decoding="async">
-      <img class="hs-play" src="img/3d/play-1.webp" alt="" loading="lazy" decoding="async">
-      <img class="hs-camara" src="img/3d/camara-1.webp" alt="" loading="lazy" decoding="async">
-    </div>
-  </div></section>
-
-  <section class="hs-pin hs-google" data-hs="google" style="--largo:2.6"><div class="hs-fijo">
-    <div class="es-ancho hs-cabeza es-aparece"><div class="es-eti">Google y WhatsApp</div><h2 class="es-h2">Te encuentran en Google y te <em>escriben</em></h2><p>Sales en Maps, juntas reseñas y contestas rápido. En PRO y Élite, tu asistente de WhatsApp contesta las 24 horas.</p></div>
+  <section class="es-sec hs-google" id="es-google"><div class="es-ancho">
+    <div class="hs-cabeza es-aparece"><div class="es-eti">Google y WhatsApp</div><h2 class="es-h2">Te encuentran en Google y te <em>escriben</em></h2><p>Sales en Maps con tus reseñas y tus clientes te escriben en un clic. En PRO y Élite, tu asistente contesta las 24 horas.</p></div>
     <div class="hs-g" aria-hidden="true">
       <div class="hs-g-mapa">
-        <div class="hs-g-calles"><img class="hs-g-pin" src="img/3d/pin-1.webp" alt="" loading="lazy" decoding="async"><i class="hs-g-sombra"></i></div>
+        <div class="hs-g-calles"><i class="hs-g-pin"></i><i class="hs-g-sombra"></i></div>
         <div class="hs-g-info"><b>Barbería Filo</b><div class="hs-g-cal"><strong>4.9</strong><span class="hs-g-est"><i></i><i></i><i></i><i></i><i></i></span></div><small>Barbería · Abierto hoy</small>
           <div class="hs-g-acc"><span>Cómo llegar</span><span>Llamar</span><span>Sitio web</span></div></div>
-        <img class="hs-g-estrellas" src="img/3d/estrellas-2.webp" alt="" loading="lazy" decoding="async">
       </div>
       <div class="hs-g-chat">
         <div class="hs-g-cab"><i>BF</i><div><b>Barbería Filo</b><small>en línea</small></div></div>
@@ -1098,26 +1081,11 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
           <p class="hs-m cliente" data-n="5">A las 5, porfa</p>
           <p class="hs-m negocio" data-n="6">Listo, te esperamos a las 5.</p>
         </div>
-        <img class="hs-g-burbuja" src="img/3d/burbuja-2.webp" alt="" loading="lazy" decoding="async">
       </div>
     </div>
   </div></section>
 
-  <section class="es-sec" id="es-servicios"><div class="es-ancho">
-    <div class="es-cabeza es-aparece"><div><div class="es-eti">Lo que hacemos</div><h2 class="es-h2">Todo para que tu negocio <em>crezca</em></h2></div><p>Una sola persona te atiende de principio a fin: tú solo mandas tus datos y fotos.</p></div>
-    <div class="es-servicios es-aparece">
-      <div class="es-foto-serv"><img class="ver" src="img/alewox-estudio.jpg" alt="" loading="lazy" decoding="async"><img src="img/alewox-barberia.jpg" alt="" loading="lazy" decoding="async"><img src="img/alewox-cafe.jpg" alt="" loading="lazy" decoding="async"><img src="img/alewox-celular.jpg" alt="" loading="lazy" decoding="async"><img src="img/alewox-mostrador.jpg" alt="" loading="lazy" decoding="async"></div>
-      <ol class="es-lista-serv">
-        <li class="activo"><span class="n">01</span><div><b>Páginas web a la medida</b><p>Perfectas en el celular y conectadas a tu WhatsApp y Google Maps.</p></div></li>
-        <li><span class="n">02</span><div><b>Fotos y videos publicitarios</b><p>Contenido profesional de tu negocio, sin fotógrafo ni estudio.</p></div></li>
-        <li><span class="n">03</span><div><b>Asistente de WhatsApp</b><p>Contesta a tus clientes 24/7 y te avisa quién quiere comprar.</p></div></li>
-        <li><span class="n">04</span><div><b>Herramientas digitales</b><p>Agenda, cotizador, tarjeta de lealtad y más, hechas para tu negocio.</p></div></li>
-        <li><span class="n">05</span><div><b>Google Maps y reseñas</b><p>Que te encuentren cerca y que tus clientes te califiquen.</p></div></li>
-      </ol>
-    </div>
-  </div></section>
-
-  <section class="es-sec"><div class="es-ancho">
+  <section class="es-sec" id="es-pasos"><div class="es-ancho">
     <div class="es-cabeza es-aparece"><div><div class="es-eti">Cómo trabajamos</div><h2 class="es-h2">Tu página en <em>3 pasos</em></h2></div><p>Sin juntas largas ni formularios eternos.</p></div>
     <div class="es-pasos es-aparece">
       <div class="es-paso"><div class="es-num">PASO 01</div><b>Elige tu plan</b><p>Pagas tu plan con PayPal y te mandamos una muestra gratis.</p></div>
@@ -1162,10 +1130,10 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
     <p class="es-nota">Pagas con PayPal en un solo pago y te mandamos una muestra gratis. Todos los planes incluyen hospedaje, soporte, garantía y SEO local. En color, lo que cada plan agrega. Sin tiempo mínimo.</p>
   </div></section>
 
-  <section class="es-final"><img class="hs-fin hs-fin-1" src="img/3d/burbuja-2.webp" alt="" loading="lazy" decoding="async"><img class="hs-fin hs-fin-2" src="img/3d/letra-a-2.webp" alt="" loading="lazy" decoding="async"><img class="hs-fin hs-fin-3" src="img/3d/estrellas-1.webp" alt="" loading="lazy" decoding="async"><div class="es-aparece"><h2>¿Hacemos crecer <em>tu negocio</em>?</h2><p>Elige tu plan o escríbeme. Te contesto yo, no un call center.</p><div class="es-botones"><a class="es-btn claro" href="#es-planes">Ver planes</a><a class="es-btn wa" id="es-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div></div></section>
+  <section class="es-final"><img class="hs-fin hs-fin-1" src="img/3d/claqueta-1.webp" alt="" loading="lazy" decoding="async"><img class="hs-fin hs-fin-2" src="img/3d/estrellas-2.webp" alt="" loading="lazy" decoding="async"><img class="hs-fin hs-fin-3" src="img/3d/play-1.webp" alt="" loading="lazy" decoding="async"><div class="es-aparece"><h2>¿Hacemos crecer <em>tu negocio</em>?</h2><p>Elige tu plan o escríbeme. Te contesto yo, no un call center.</p><div class="es-botones"><a class="es-btn claro" href="#es-planes">Ver planes</a><a class="es-btn wa" id="es-wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div></div></section>
   <footer class="es-pie"><div class="es-ancho">
     <div><span class="es-logo"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><polygon points="6,98 30,98 64,6 40,6" fill="#ff7a3d"/><polygon points="52,38 64,6 98,98 74,98" fill="currentColor"/></svg>alewox<b>.</b></span><p>Páginas web, fotos y videos para negocios. Alejandro Nieblas Lopez, Hermosillo, Sonora, México.</p></div>
-    <div><b>Servicios</b><a href="#es-planes">Planes</a><a href="#es-trabajos">Portafolio</a><a href="#es-servicios">Lo que hacemos</a></div>
+    <div><b>Servicios</b><a href="#es-planes">Planes</a><a href="#es-trabajos">Portafolio</a><a href="#es-pasos">Cómo trabajamos</a></div>
     <div><b>Alewox</b><button type="button" data-ir="nosotros">Todo sobre nosotros</button><button type="button" data-ir="formulario">Formulario</button><button type="button" data-ir="hablemos">Hablemos</button></div>
     <div><b>Legal</b><a href="privacidad/">Privacidad</a><a href="condiciones/">Condiciones</a></div>
   </div></footer>
@@ -1505,10 +1473,12 @@ function enfocar() {
       const abajo = H - 64 - mitad;
       const filas = [Math.max(arriba + 2 * mitad + 10, Math.min(...pant) - mitad - 8), Math.min(abajo - 2 * mitad - 10, Math.max(...pant) + mitad + 8)];
       const x = (lado) => (lado < 0 ? 14 + cw / 2 : W - 14 - cw / 2);
-      // diamante: una arriba de la pantalla, dos juntas debajo y una más abajo, todas pegadas
-      const fila = Math.min(abajo - 2 * mitad - 10, Math.max(...pant) + mitad + 8);
-      const lado = (l) => W / 2 + l * (cw / 2 + 5);
-      return { 'cel-a': [W / 2, Math.max(arriba, Math.min(...pant) - mitad - 8)], 'cel-b1': [lado(-1), fila], 'cel-b2': [lado(1), fila], 'cel-d': [W / 2, fila + 2 * mitad + 10] };
+      // diamante alrededor de la pantalla de la laptop: una arriba, una a cada lado (a media pantalla) y una abajo
+      const anchoB = bloques[0].offsetWidth, medio = (Math.min(...pant) + Math.max(...pant)) / 2;
+      // los lados quedan a media pantalla; arriba y abajo se separan lo suficiente para no encimarse
+      const ladoY = Math.max(arriba + 2 * mitad + 34, Math.min(abajo - 2 * mitad - 34, medio + 20));
+      const arribaY = Math.max(arriba, ladoY - 2 * mitad - 34), abajoY = Math.min(abajo, ladoY + 2 * mitad + 34);
+      return { 'cel-a': [W / 2, arribaY], 'cel-b1': [10 + anchoB / 2, ladoY], 'cel-b2': [W - 10 - anchoB / 2, ladoY], 'cel-d': [W / 2, abajoY] };
     })()
     // compu: en óvalo alrededor de la laptop, una arriba al centro y las demás en pares simétricos
     : (() => {
@@ -1860,6 +1830,20 @@ function abrir() {
   document.body.classList.add('abierto');
   activo = null;
   setTimeout(() => { if (abierto) { activar(SERVICIOS[1].id); ciclar(); } }, reducir ? 0 : 1200);
+  bajarSolo();
+}
+// la primera vez que se abre: deja ver el menú unos segundos y baja sola a la página de Alewox
+// (si la persona ya se movió, tocó algo o entró a un servicio, no la jala)
+let yaBajo = false, seMovio = false;
+['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, () => { if (abierto) seMovio = true; }, { passive: true }));
+function bajarSolo() {
+  if (yaBajo) return;
+  yaBajo = true;
+  setTimeout(() => {
+    const b = document.body.classList;
+    if (!abierto || seMovio || scrollY > 40 || b.contains('viendo') || b.contains('entrando') || document.querySelector('.chat.abierto, .chat.visible')) return;
+    scrollTo({ top: escaparate.getBoundingClientRect().top + scrollY, behavior: reducir ? 'auto' : 'smooth' });
+  }, reducir ? 1500 : 3800);
 }
 function cerrar() {
   if (document.body.classList.contains('entrando')) { volver(); return; }
@@ -1915,7 +1899,8 @@ function ponerModo(nuevo) {
     acomodar();
   };
   if (reducir) aplicar();
-  else if (document.startViewTransition) {
+  // en celular no se usa la fundida del navegador: toma foto de toda la página y en el teléfono se traba y brinca
+  else if (document.startViewTransition && matchMedia('(pointer: fine)').matches) {
     // el navegador funde la página completa (escena, colores y tarjetas) de un modo al otro
     // (espera a que la foto del modo nuevo esté lista, máximo medio segundo, para no fundir hacia un cuadro vacío)
     document.startViewTransition(() => {
@@ -2047,43 +2032,26 @@ esFilas.forEach((li, i) => li.addEventListener('pointerenter', () => { esFilas.f
   if ('ResizeObserver' in window) { const ro = new ResizeObserver((xs) => xs.forEach((x) => ajustarTel(x.target))); tels.forEach((t) => ro.observe(t)); }
   addEventListener('resize', () => tels.forEach(ajustarTel));
 
-  // 1. hero: las páginas de distintos negocios van pasando dentro del celular
-  const carrusel = document.querySelector('#hsHeroTel .hs-pantalla');
-  carrusel.innerHTML = GIROS.map((x) => pagina(x)).join('');
-  const pags = [...carrusel.children];
-  let gi = 0;
-  pags[0].classList.add('ver');
-  const hero = document.getElementById('hsHero');
-  if (!reducir) setInterval(() => {
-    if (document.hidden || !document.body.classList.contains('abierto')) return;
-    const r = hero.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    // el cambio va con animaciones que siempre terminan solas: nunca se queda una página a medias
-    const antes = pags[gi];
-    gi = (gi + 1) % pags.length;
-    const nueva = pags[gi], curva = { duration: 900, easing: 'cubic-bezier(.7, 0, .2, 1)' };
-    pags.forEach((x) => x.getAnimations().forEach((a) => a.cancel()));
-    antes.classList.remove('ver'); nueva.classList.add('ver');
-    nueva.animate([{ transform: 'translateX(104%)' }, { transform: 'none' }], curva);
-    antes.animate([{ transform: 'none', opacity: 1, visibility: 'visible' }, { transform: 'translateX(-38%)', opacity: .3, visibility: 'visible' }], curva);
-  }, 3400);
-  if (matchMedia('(pointer: fine)').matches && !reducir) {
-    hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
-    hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
-  }
-
   // 2. la página se arma: cada objeto llega volando, entra al celular y se vuelve una pieza de la página
   const armaSec = escaparate.querySelector('.hs-arma');
   const armando = armaSec.querySelector('.hs-armando');
-  armando.innerHTML = pagina(GIROS[0], true);
+  armando.innerHTML = pagina(GIROS[1], true);
   const piezas = [...armando.querySelectorAll('.mp-pz')], vuelan = [...armaSec.querySelectorAll('.hs-vuela')], pasos = [...armaSec.querySelectorAll('.hs-pasos li')];
-  const LLEGA = [.04, .21, .38, .55, .72], ENTRA = 0.1;
-  // 4. las fotos salen de la cámara
-  const fotosSec = escaparate.querySelector('.hs-fotos'), estudio = fotosSec.querySelector('.hs-estudio');
-  const fotos = [...fotosSec.querySelectorAll('.hs-foto')];
-  // 5. Google y WhatsApp
-  const googleSec = escaparate.querySelector('.hs-google'), msgs = [...googleSec.querySelectorAll('.hs-m')];
-  const G_PASOS = [.06, .2, .34, .48, .62, .76];
+  const LLEGA = [0, .18, .36, .54, .72], ENTRA = 0.1;
+
+  // Google y WhatsApp: el pin cae, salen las estrellas y la plática se escribe sola, una vez
+  const googleSec = document.getElementById('es-google');
+  if (googleSec) {
+    const msgs = [...googleSec.querySelectorAll('.hs-m')];
+    const correr = () => [0, 1, 2, 3, 4, 5].forEach((i) => setTimeout(() => {
+      googleSec.classList.add('n' + (i + 1));
+      msgs.forEach((m) => { if (+m.dataset.n === i + 1) m.classList.add('on'); });
+    }, reducir ? 0 : 250 + i * 750));
+    if ('IntersectionObserver' in window) {
+      const og = new IntersectionObserver((xs) => { if (xs.some((x) => x.isIntersecting)) { og.disconnect(); correr(); } }, { threshold: 0.35 });
+      og.observe(googleSec.querySelector('.hs-g'));
+    } else correr();
+  }
 
   const PASOS = {
     arma(p) {
@@ -2098,19 +2066,6 @@ esFilas.forEach((li, i) => li.addEventListener('pointerenter', () => { esFilas.f
       });
       pasos.forEach((li, i) => { li.classList.toggle('ahora', i + 1 === paso); li.classList.toggle('hecho', i + 1 < paso); });
       armando.classList.toggle('lista', p >= .9);
-    },
-    fotos(p) {
-      const r = estudio.getBoundingClientRect(), mx = Math.min(r.width * .4, 600), my = r.height * .36;
-      fotos.forEach((f, i) => {
-        const k = Math.max(0, Math.min(1, (p - .05 - i * .055) / .32)), e = 1 - Math.pow(1 - k, 3);
-        f.style.opacity = Math.min(1, k * 4);
-        f.style.transform = `translate(-50%, -50%) translate(${(+f.dataset.fx * mx * e).toFixed(1)}px, ${(+f.dataset.fy * my * e).toFixed(1)}px) rotate(${(+f.dataset.r * e).toFixed(2)}deg) scale(${(.15 + .85 * e).toFixed(3)})`;
-      });
-      fotosSec.classList.toggle('n1', p >= .5);
-    },
-    google(p) {
-      G_PASOS.forEach((t, i) => googleSec.classList.toggle('n' + (i + 1), p >= t));
-      msgs.forEach((m) => m.classList.toggle('on', p >= G_PASOS[+m.dataset.n - 1]));
     },
   };
   const escenas = [...escaparate.querySelectorAll('.hs-pin')];
