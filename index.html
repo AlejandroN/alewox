@@ -1141,6 +1141,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
 .cap-obj.es-aparece.visto { transform: none; }
 .cap-mas { margin-top: clamp(40px, 6vw, 80px); text-align: center; }
 .cap-mas .fx-cinta { margin-top: 6px; }
+.cap-mas-h { margin: 0 auto 4px; font-size: clamp(30px, 4.2vw, 56px); }
 @media (max-width: 860px) {
   .cap-indice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cap-indice a { padding: 14px; font-size: 15px; }
@@ -1281,6 +1282,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
 .ini-cab { max-width: 980px; }
 .ini-h { font-size: clamp(44px, 7.4vw, 108px); line-height: .98; max-width: 13ch; }
 .ini-p { margin: 22px 0 0; max-width: 46ch; color: var(--es-gris); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; }
+.ini-mas { color: #ffb48a; font-weight: 600; }
 .ini-cab .es-botones { margin-top: 28px; justify-content: flex-start; }
 /* 01: la foto de la casa entra por la izquierda y se vuelve la página */
 .ad.al-izq { grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); }
@@ -1452,7 +1454,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
   <section class="es-sec ini" id="es-todo"><div class="es-ancho ini-dos">
     <div class="ini-cab es-aparece"><div class="es-eti">Páginas web, fotos, videos y WhatsApp</div>
       <h2 class="es-h2 ini-h">Tu negocio, listo para <em>vender</em> en internet</h2>
-      <p class="ini-p">Somos un paquete completo para tu negocio: página web, fotos y videos, asistente de WhatsApp y herramientas digitales.</p>
+      <p class="ini-p">Somos un paquete completo para tu negocio: página web, fotos y videos, asistente de WhatsApp, herramientas digitales <strong class="ini-mas">y mucho más de lo que ves aquí</strong>.</p>
       <div class="es-botones"><a class="es-btn naranja" href="#es-planes">Ver planes</a><button class="es-btn borde" type="button" data-ir="hablemos">Escríbenos</button></div>
     </div>
     <div class="ini-collage" aria-hidden="true">
@@ -1505,7 +1507,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
     <div class="cap-texto es-aparece"><div class="es-eti">04 · Herramientas digitales</div><h3 class="ad-h">Herramientas para que tu negocio <em>trabaje solo</em></h3><p>Para que tu negocio trabaje solo y tus clientes te encuentren más fácil.</p></div>
     <div class="cap-obj es-aparece"><img src="img/real/resenas.webp" alt="" loading="lazy" decoding="async"></div>
   </div>
-    <div class="cap-mas es-aparece"><div class="es-eti">Y mucho más</div>
+    <div class="cap-mas es-aparece"><h3 class="ad-h cap-mas-h">Y mucho más <em>de lo que ves aquí</em></h3>
       <div class="fx-cinta"><div><span>Dominio .com</span><span>Correo con tu nombre</span><span>Logo y colores</span><span>Perfil en Google Maps</span><span>QR de reseñas</span><span>Videos para redes</span><span>Cambios cada mes</span><span>Reporte de visitas</span><span>Botón de WhatsApp</span><span>Imágenes nuevas cada mes</span></div></div>
     </div>
   </div></section>
