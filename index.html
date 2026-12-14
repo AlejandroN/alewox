@@ -568,6 +568,8 @@ body.abierto:not(.entrando):not(.viendo) { overflow-y: auto; overflow-x: hidden;
 .es-quiero:hover { transform: translateY(-2px); }
 .pro .es-quiero { background: linear-gradient(135deg, #ff6a33, #ffa064); color: #1a0d08; }
 .elite .es-quiero { background: linear-gradient(135deg, #7a2040, #d97f97); color: #fff; }
+.es-dudas { display: block; margin-top: 12px; text-align: center; font-size: 14px; color: var(--es-texto); opacity: .8; text-decoration: underline; text-underline-offset: 3px; }
+.es-dudas:hover { opacity: 1; }
 .es-renovar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 18px 26px; margin-top: 22px; padding: 18px 24px; border-radius: 20px; border: 1px dashed var(--es-linea); background: var(--es-tarjeta); }
 .es-renovar b { display: block; font-size: 17px; }
 .es-renovar span { display: block; margin-top: 3px; font-size: 14px; color: var(--es-gris); }
@@ -1573,7 +1575,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
         <div class="es-plan-cab"><div class="es-plan-nom">Esencial</div><div class="es-plan-frase">Para verte profesional en internet</div>
           <div class="es-precio"><b>$75</b><span>USD<br>pago de inicio</span></div>
           <div class="es-mes"><b>1 mes incluido</b>, luego $10 al mes</div>
-          <a class="es-quiero" data-plan="Esencial" target="_blank" rel="noopener">Quiero el Esencial</a></div>
+          <a class="es-quiero" data-plan="Esencial" href="pagar/index.html?plan=esencial" target="_blank" rel="noopener">Pagar con PayPal o tarjeta</a><a class="es-dudas" data-plan="Esencial" target="_blank" rel="noopener">¿Tienes dudas? Escríbenos por WhatsApp</a></div>
         <div class="es-clave"><div class="es-t">Página a la medida en 3 días</div><ul><li>Dominio .com y correo propio por 1 año</li><li>20 fotos y 4 videos publicitarios</li></ul></div>
         <div class="es-lista"><h4>Cada mes recibes</h4><ul><li>5 imágenes y 1 video publicitario</li><li>2 cambios a tu página</li><li>Reporte de visitas</li></ul>
           <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li>Página a la medida con animaciones 2D</li><li>Con lo que tu negocio necesite: citas, pedidos, cotizaciones o catálogo</li><li>Dominio .com y correo propio por 1 año</li><li>1 herramienta digital</li><li>Logo y guía de marca</li><li>20 fotos publicitarias</li><li>1 video largo y 3 videos cortos publicitarios</li><li>SEO local para salir en Google</li><li>Google Maps y QR de reseñas</li><li>Menú en PDF</li><li>Tarjeta digital</li><li>2 rondas de ajustes</li></ul></div></details></div>
@@ -1582,7 +1584,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
         <div class="es-plan-cab"><span class="es-etq">Más vendido</span><div class="es-plan-nom">PRO</div><div class="es-plan-frase">Para vender más en internet</div>
           <div class="es-precio"><b>$115</b><span>USD<br>pago de inicio</span></div>
           <div class="es-mes"><b>2 meses incluidos</b>, luego $20 al mes</div>
-          <a class="es-quiero" data-plan="PRO" target="_blank" rel="noopener">Quiero el PRO</a></div>
+          <a class="es-quiero" data-plan="PRO" href="pagar/index.html?plan=pro" target="_blank" rel="noopener">Pagar con PayPal o tarjeta</a><a class="es-dudas" data-plan="PRO" target="_blank" rel="noopener">¿Tienes dudas? Escríbenos por WhatsApp</a></div>
         <div class="es-clave"><div class="es-t">Página con modelos 3D en 5 días</div><ul><li>Asistente de WhatsApp personalizado</li><li>30 fotos y 13 videos publicitarios</li></ul></div>
         <div class="es-lista"><h4>Cada mes recibes</h4><ul><li class="m">8 imágenes y 2 videos publicitarios</li><li class="m">Asistente de WhatsApp personalizado, las 24 horas</li><li class="m">5 cambios a tu página</li><li>Reporte de visitas</li><li class="m">1 herramienta digital más a los 4 meses</li></ul>
           <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li class="m">Página a la medida con modelos 3D</li><li>Con lo que tu negocio necesite: citas, pedidos, cotizaciones o catálogo</li><li>Dominio .com y correo propio por 1 año</li><li>1 herramienta digital</li><li>Logo y guía de marca</li><li class="m">30 fotos publicitarias</li><li class="m">3 videos largos y 10 videos cortos publicitarios</li><li class="m">Asistente de WhatsApp personalizado: contesta a tus clientes las 24 horas, con la información de tu negocio</li><li>SEO local para salir en Google</li><li>Google Maps y QR de reseñas</li><li>Menú en PDF</li><li>Tarjeta digital</li><li class="m">3 rondas de ajustes</li></ul></div></details></div>
@@ -1591,7 +1593,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
         <div class="es-plan-cab"><span class="es-etq">Todo incluido</span><div class="es-plan-nom">Élite</div><div class="es-plan-frase">Todo lo que necesitas</div>
           <div class="es-precio"><b>$199</b><span>USD<br>pago de inicio</span></div>
           <div class="es-mes"><b>3 meses incluidos</b>, luego $30 al mes</div>
-          <a class="es-quiero" data-plan="Élite" target="_blank" rel="noopener">Quiero el Élite</a></div>
+          <a class="es-quiero" data-plan="Élite" href="pagar/index.html?plan=elite" target="_blank" rel="noopener">Pagar con PayPal o tarjeta</a><a class="es-dudas" data-plan="Élite" target="_blank" rel="noopener">¿Tienes dudas? Escríbenos por WhatsApp</a></div>
         <div class="es-ilim"><div class="es-ilim-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 12c-2-2.7-3.6-4-5.3-4a4 4 0 0 0 0 8c1.7 0 3.3-1.3 5.3-4zm0 0c2 2.7 3.6 4 5.3 4a4 4 0 0 0 0-8c-1.7 0-3.3 1.3-5.3 4z"/></svg>Todo esto, ilimitado</div><ul><li><b>Fotos publicitarias</b> durante la producción de tu página</li><li><b>Ajustes:</b> tu página no se entrega hasta que tú lo decidas</li><li><b>Cambios a tu página</b> cada mes</li><li><b>Asistente de WhatsApp:</b> mensajes sin límite, las 24 horas</li></ul></div>
         <div class="es-clave"><div class="es-t">Página profesional desde cero</div><ul><li>Video de marca tipo comercial</li><li>Asistente de WhatsApp avanzado</li></ul></div>
         <div class="es-lista"><h4>Cada mes recibes</h4><ul><li class="m">10 imágenes y 3 videos publicitarios</li><li class="m">Asistente de WhatsApp avanzado: agenda citas y toma pedidos</li><li class="m">Cambios ilimitados y soporte en 24 horas</li><li>Reporte de visitas</li><li class="m">1 herramienta digital más cada 4 meses, durante un año</li></ul>
@@ -2461,7 +2463,7 @@ escaparate.addEventListener('click', (e) => {
   if (ir.dataset.ir === 'portafolio') cargarCuaderno();
   esSubir(() => verDetalle(ir.dataset.ir));
 });
-escaparate.querySelectorAll('.es-quiero').forEach((a) => { a.href = wa(`Hola, quiero el plan ${a.dataset.plan}`); });
+escaparate.querySelectorAll('.es-dudas').forEach((a) => { a.href = wa(`Hola, tengo dudas sobre el plan ${a.dataset.plan}`); });
 document.getElementById('es-renovar').href = wa('Hola, quiero renovar mi dominio');
 document.getElementById('es-wa').href = wa('Hola, vi la página de Alewox y quiero información');
 // banner: pasa entre las fotos cada 5 segundos, o con los puntos
