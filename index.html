@@ -104,14 +104,14 @@ video::-webkit-media-controls, video::-webkit-media-controls-start-playback-butt
 /* ---------- los servicios alrededor de la laptop ---------- */
 .anillo { position: fixed; inset: 0; z-index: 8; pointer-events: none; } /* encima del degradado del escaparate, para que la tarjeta de abajo no se vea nublada */
 /* tarjetas de vidrio: salen volando desde la pantalla de la laptop (--dx, --dy) y llegan con un pequeño rebote */
-.bloque { position: absolute; width: clamp(240px, 24vw, 400px); transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(.2); opacity: 0; transition: opacity .45s, transform .85s cubic-bezier(.2, 1.35, .4, 1), border-color .3s, box-shadow .3s; text-align: left; padding: 14px 16px; border-radius: 18px; color: var(--crema); font: inherit; cursor: pointer; background: rgba(14, 12, 10, .4); border: 1px solid rgba(244, 239, 232, .13); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); overflow: hidden; }
+.bloque { position: absolute; width: clamp(220px, 17vw, 260px); transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(.2); opacity: 0; transition: opacity .45s, transform .85s cubic-bezier(.2, 1.35, .4, 1), border-color .3s, box-shadow .3s; text-align: left; padding: 14px 16px; border-radius: 18px; color: var(--crema); font: inherit; cursor: pointer; background: rgba(14, 12, 10, .4); border: 1px solid rgba(244, 239, 232, .13); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); overflow: hidden; }
 .abierto .bloque { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
 /* luz que sigue al mouse dentro de la tarjeta */
 .bloque::before { content: ""; position: absolute; inset: 0; background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 150, 90, .2), transparent 65%); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .bloque:hover::before, .bloque.activo::before { opacity: 1; }
 .bloque:hover, .bloque.activo { border-color: rgba(255, 150, 90, .55); box-shadow: 0 18px 50px rgba(0, 0, 0, .4), 0 0 30px rgba(255, 122, 61, .18); }
-.bloque .dato { display: block; font: italic 400 38px/1 var(--serif); color: var(--naranja-2); margin-bottom: 6px; letter-spacing: -.01em; }
-.bloque b { display: block; font-size: 23px; line-height: 1.1; letter-spacing: -.02em; }
+.bloque .dato { display: block; white-space: nowrap; font: italic 400 28px/1 var(--serif); color: var(--naranja-2); margin-bottom: 6px; letter-spacing: -.01em; }
+.bloque b { display: block; font-size: 20px; line-height: 1.1; letter-spacing: -.02em; }
 .bloque span { display: block; margin-top: 6px; font-size: 16px; color: #e6ded4; }
 .bloque small { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 14px; color: var(--naranja-2); letter-spacing: .01em; }
 .bloque.centro { text-align: center; }
@@ -285,10 +285,10 @@ video::-webkit-media-controls, video::-webkit-media-controls-start-playback-butt
 @media (max-width: 720px) {
   /* la orilla de abajo del video se funde con el cuarto desenfocado, sin línea */
   .cuadro { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent); }
-  .bloque { width: 40vw; max-width: 190px; padding: 10px 11px; border-radius: 14px; }
-  .bloque .dato { font-size: 22px; margin-bottom: 4px; }
+  .bloque { width: 36vw; max-width: 160px; padding: 9px 10px; border-radius: 14px; }
+  .bloque .dato { font-size: 18px; margin-bottom: 3px; }
   .bloque span { display: none; }
-  .bloque b { font-size: 17px; }
+  .bloque b { font-size: 15px; }
   .bloque { background: rgba(14, 12, 10, .78); }
   .bloque small { font-size: 11.5px; margin-top: 5px; }
   .logo { transition: opacity .4s; }
@@ -1242,41 +1242,37 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
 .sw.b .sw-img { left: 50%; rotate: 2.5deg; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .1), 0 0 120px -30px rgba(255, 122, 61, .55); }
 .escaparate .sw.b .sw-img img.sw-b { opacity: 1; filter: none; scale: 1; }
 .escaparate .sw.b .sw-img img.sw-a { filter: blur(10px) brightness(1.3); scale: 1.06; }
-.sw-luz { position: absolute; inset: -10% auto -10% -40%; width: 35%; background: linear-gradient(100deg, transparent, rgba(255, 220, 190, .55), transparent); filter: blur(6px); opacity: 0; pointer-events: none; }
-.sw.cruza .sw-luz { animation: sw-luz 1.5s cubic-bezier(.6, 0, .3, 1) .15s; }
-@keyframes sw-luz { 0% { left: -40%; opacity: 0; } 25% { opacity: 1; } 100% { left: 110%; opacity: 0; } }
 .sw-chip { position: absolute; left: 16px; bottom: 16px; display: grid; padding: 7px 13px; border-radius: 99px; background: rgba(20, 14, 12, .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .14); font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #f4efe8; }
 .sw-chip b { grid-area: 1 / 1; transition: opacity .5s .7s; } .sw-chip b + b { opacity: 0; color: #ffb48a; }
 .sw.b .sw-chip b { opacity: 0; } .sw.b .sw-chip b + b { opacity: 1; }
 .sw-t { position: absolute; z-index: 1; top: 50%; width: 42%; translate: 0 -50%; transition: opacity .8s, transform 1.5s cubic-bezier(.75, 0, .2, 1); }
 .sw-t p { margin: 14px 0 0; color: var(--es-gris); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.6; max-width: 38ch; }
 .sw-t1 { left: 56%; }
-.sw-t2 { left: 0; opacity: 0; transform: translateX(110%); pointer-events: none; }
-.sw.b .sw-t1 { opacity: 0; transform: translateX(-110%); pointer-events: none; }
+.sw-t2 { left: 0; opacity: 0; pointer-events: none; }
+.sw.b .sw-t1 { opacity: 0; pointer-events: none; }
 .sw.b .sw-t2 { opacity: 1; transform: none; pointer-events: auto; }
-.sw.b .sw-t1, .sw:not(.b) .sw-t2 { transition: opacity .6s, transform 1.5s cubic-bezier(.75, 0, .2, 1); }
-.sw:not(.listo) .sw-img { opacity: 0; translate: -40px -50%; }
+.sw.b .sw-t1, .sw:not(.b) .sw-t2 { transition: opacity .6s; }
+.sw:not(.listo) .sw-img { opacity: 0; }
 .sw.listo .sw-img { transition: left 1.7s cubic-bezier(.75, 0, .2, 1), rotate 1.7s cubic-bezier(.75, 0, .2, 1), box-shadow 1.7s, opacity 1s, translate 1.2s cubic-bezier(.16, 1, .3, 1); }
 @media (max-width: 760px) {
   .sw { height: auto; display: grid; gap: 22px; }
   .sw-img { position: relative; top: auto; width: 88%; translate: 0 0; left: 0; }
   .sw.b .sw-img { left: 12%; }
-  .sw:not(.listo) .sw-img { translate: -30px 0; }
   .sw-t { position: relative; top: auto; left: 0; width: 100%; translate: none; grid-area: 2 / 1; }
-  .sw-t1 { left: 0; } .sw-t2 { transform: translateX(40%); } .sw.b .sw-t1 { transform: translateX(-40%); }
+  .sw-t1 { left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .sw-img, .sw-t, .escaparate .sw-img img { transition: none !important; } }
 /* flechita blanca para repetir la transformación: abajo de la imagen, en la esquina derecha, casi no se nota */
 .sw { container-type: inline-size; --r: .75; }
 .sw-web { --r: .695; }
-.sw-otra { position: absolute; z-index: 3; left: calc(50cqw - 26px); top: calc(50% + 25cqw * var(--r) + 12px); width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: 0; pointer-events: none; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); transition: opacity .6s, left 1.7s cubic-bezier(.75, 0, .2, 1); }
-.sw-otra svg { width: 20px; height: 20px; }
-.sw.b .sw-otra { left: calc(100cqw - 26px); }
+.sw-otra { position: absolute; z-index: 3; left: calc(50cqw - 52px); top: calc(50% + 25cqw * var(--r) + 10px); width: 52px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: 0; pointer-events: none; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); transition: opacity .6s, left 1.7s cubic-bezier(.75, 0, .2, 1); }
+.sw-otra svg { width: 46px; height: 16px; }
+.sw.b .sw-otra { left: calc(100cqw - 52px); }
 .sw.fin .sw-otra { opacity: .6; pointer-events: auto; }
 .sw.fin .sw-otra:hover, .sw-otra:focus-visible { opacity: 1; }
 @media (max-width: 760px) {
-  .sw-otra { left: calc(88cqw - 26px); top: calc(88cqw * var(--r) + 8px); }
-  .sw.b .sw-otra { left: calc(100cqw - 26px); }
+  .sw-otra { left: calc(88cqw - 52px); top: calc(88cqw * var(--r) + 6px); }
+  .sw.b .sw-otra { left: calc(100cqw - 52px); }
 }
 /* 04: la libreta se vuelve una herramienta (pantalla hecha con código) */
 .sw-herr .sw-img { aspect-ratio: 4 / 3; }
@@ -1512,17 +1508,17 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
 
   <section class="es-sec cap" id="es-pagina"><i class="cap-num" aria-hidden="true">01</i><div class="cap-capa" aria-hidden="true"><img class="cap-fondo cf-a" src="img/real/muestras.webp" alt="" loading="lazy" decoding="async"><img class="cap-fondo cf-b" src="img/real/pin.webp" alt="" loading="lazy" decoding="async"></div><div class="es-ancho">
     <div class="sw sw-web" role="group" aria-label="Una foto de una casa en el desierto que se transforma en la página web de Duna Norte Arquitectura">
-      <div class="sw-img"><img class="sw-a" src="img/real/casa-foto.webp" alt="" loading="lazy" decoding="async"><img class="sw-b" src="img/real/casa-pagina.webp" alt="" loading="lazy" decoding="async"><i class="sw-luz"></i><span class="sw-chip"><b>Tu foto</b><b>Tu página</b></span></div>
-      <div class="sw-t sw-t1"><div class="es-eti">01 · Página web</div><h3 class="ad-h">De una foto <em>de tu trabajo</em>…</h3><p>Así nos llega: la foto de tu casa, tu local o tu producto, tal como la tomaste.</p></div>
-      <div class="sw-t sw-t2"><div class="es-eti">01 · Página web</div><h3 class="ad-h">…a una <em>página profesional</em></h3><p>Con tu dominio .com, tu botón de WhatsApp y lista para que te encuentren.</p><div class="ad-ligas"><a class="es-btn borde" href="ejemplos/arquitectura/" target="_blank" rel="noopener">Ver esta página en vivo</a><button class="es-btn borde" type="button" data-ir="portafolio">Más trabajos</button></div></div>
+      <div class="sw-img"><img class="sw-a" src="img/real/casa-foto.webp" alt="" loading="lazy" decoding="async"><img class="sw-b" src="img/real/casa-pagina.webp" alt="" loading="lazy" decoding="async"><span class="sw-chip"><b>Tu foto</b><b>Tu página</b></span></div>
+      <div class="sw-t sw-t1"><div class="es-eti">01 · Página web</div><h3 class="ad-h">De una foto <em>de tu trabajo</em>…</h3></div>
+      <div class="sw-t sw-t2"><div class="es-eti">01 · Página web</div><h3 class="ad-h">…a una <em>página profesional</em></h3><div class="ad-ligas"><a class="es-btn borde" href="ejemplos/arquitectura/" target="_blank" rel="noopener">Ver esta página en vivo</a><button class="es-btn borde" type="button" data-ir="portafolio">Más trabajos</button></div></div>
     </div>
   </div></section>
 
   <section class="es-sec cap" id="es-fotos"><i class="cap-num" aria-hidden="true">02</i><div class="cap-capa" aria-hidden="true"><img class="cap-fondo cf-a" src="img/real/claqueta.webp" alt="" loading="lazy" decoding="async"><img class="cap-fondo cf-b" src="img/real/aro.webp" alt="" loading="lazy" decoding="async"></div><div class="es-ancho">
     <div class="sw sw-foto" role="group" aria-label="Una foto de tacos tomada con celular en el local que se transforma en foto publicitaria">
-      <div class="sw-img"><img class="sw-a" src="img/real/antes-tacos.webp" alt="" loading="lazy" decoding="async"><img class="sw-b" src="img/real/despues-tacos.webp" alt="" loading="lazy" decoding="async"><i class="sw-luz"></i><span class="sw-chip"><b>Tu foto</b><b>Foto Alewox</b></span></div>
-      <div class="sw-t sw-t1"><div class="es-eti">02 · Fotos y videos</div><h3 class="ad-h">De una foto <em>de celular</em>…</h3><p>Nos mandas la foto como te salga, aunque sea en el local y con prisa.</p></div>
-      <div class="sw-t sw-t2"><div class="es-eti">02 · Fotos y videos</div><h3 class="ad-h">…a una <em>foto que vende</em></h3><p>La convertimos en imagen publicitaria para tu página y tus redes.</p></div>
+      <div class="sw-img"><img class="sw-a" src="img/real/antes-tacos.webp" alt="" loading="lazy" decoding="async"><img class="sw-b" src="img/real/despues-tacos.webp" alt="" loading="lazy" decoding="async"><span class="sw-chip"><b>Tu foto</b><b>Foto Alewox</b></span></div>
+      <div class="sw-t sw-t1"><div class="es-eti">02 · Fotos y videos</div><h3 class="ad-h">De una foto <em>de celular</em>…</h3></div>
+      <div class="sw-t sw-t2"><div class="es-eti">02 · Fotos y videos</div><h3 class="ad-h">…a una <em>foto que vende</em></h3></div>
     </div>
   </div></section>
 
@@ -1559,9 +1555,9 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
             <li><em>0199</em><span>Brangus · 380 kg</span><i class="ap-tag verde">Al día</i></li>
           </ul>
           <div class="ap-aviso"><i></i><div><b>Mañana: vacuna a 5 vacas</b><span>Te avisamos por WhatsApp</span></div></div>
-        </div><i class="sw-luz"></i><span class="sw-chip"><b>Tu libreta</b><b>Tu herramienta</b></span></div>
-      <div class="sw-t sw-t1"><div class="es-eti">04 · Herramientas digitales</div><h3 class="ad-h">De lo que hoy <em>anotas a mano</em>…</h3><p>Nos cuentas qué se te olvida, qué llevas en libreta o qué te quita tiempo.</p><p class="ap-nec"><span>Citas</span><span>Inventario</span><span>Ganado</span><span>Ventas</span><span>Lo que necesites</span></p></div>
-      <div class="sw-t sw-t2"><div class="es-eti">04 · Herramientas digitales</div><h3 class="ad-h">…a una herramienta <em>hecha para tu negocio</em></h3><p>La usas desde tu celular, se actualiza sola y te avisa lo importante. Sin depender de nadie.</p></div>
+        </div><span class="sw-chip"><b>Tu libreta</b><b>Tu herramienta</b></span></div>
+      <div class="sw-t sw-t1"><div class="es-eti">04 · Herramientas digitales</div><h3 class="ad-h">De lo que hoy <em>anotas a mano</em>…</h3><p class="ap-nec"><span>Citas</span><span>Inventario</span><span>Ganado</span><span>Ventas</span><span>Lo que necesites</span></p></div>
+      <div class="sw-t sw-t2"><div class="es-eti">04 · Herramientas digitales</div><h3 class="ad-h">…a una herramienta <em>hecha para tu negocio</em></h3></div>
     </div>
     <div class="cap-mas es-aparece"><h3 class="ad-h cap-mas-h">Y mucho <em>más…</em></h3>
       <div class="fx-cinta"><div><span>Dominio .com</span><span>Correo con tu nombre</span><span>Logo y colores</span><span>Perfil en Google Maps</span><span>QR de reseñas</span><span>Videos para redes</span><span>Cambios cada mes</span><span>Reporte de visitas</span><span>Botón de WhatsApp</span><span>Imágenes nuevas cada mes</span></div></div>
@@ -1785,18 +1781,19 @@ function acomodar() {
 addEventListener('resize', acomodar);
 
 // ---------- al abrir: la cámara centra la laptop y los servicios salen alrededor ----------
-// en el menú van 4 tarjetas en diamante (arriba, izquierda, derecha y abajo); "oculto" se abre solo desde la parte de abajo
+// en el menú van 5 tarjetas cortas en pentágono (arriba Planes, dos a los lados y dos abajo); "oculto" se abre solo desde la parte de abajo
 const SERVICIOS_TODOS = [
-  { id: 'planes', dato: 'Desde $75 USD', titulo: 'Planes', texto: 'Tu página y todo lo que la hace crecer, con muestra gratis.', precio: 'Esencial $75 · PRO $115 · Élite $199', lugar: 'arriba', cel: 'cel-a', destacado: true },
-  { id: 'portafolio', dato: 'Trabajos', titulo: 'Portafolio', texto: 'Páginas que ya hicimos para distintos negocios.', precio: 'Ver trabajos', lugar: 'izq', cel: 'cel-b1' },
-  { id: 'asistente', dato: 'Pregúntale', titulo: 'Asistente Alewox', texto: 'Resuelve tus dudas aquí mismo, sin salir de la página.', precio: 'Abrir chat', lugar: 'der', cel: 'cel-b2' },
-  { id: 'formulario', dato: 'Formulario', titulo: '¿Ya tienes un plan?', texto: 'Llena tu formulario y recibe tu página.', precio: 'Llenar formulario', lugar: 'abajo', cel: 'cel-d' },
+  { id: 'planes', dato: 'Desde $75 USD', titulo: 'Planes', texto: '', precio: '', lugar: 'arriba', cel: 'arriba', destacado: true },
+  { id: 'asistente', dato: 'Pregúntale', titulo: 'Asistente Alewox', texto: '', precio: '', lugar: 'der', cel: 'der' },
+  { id: 'formulario', dato: '¿Ya tienes plan?', titulo: 'Formulario', texto: '', precio: '', lugar: 'abajo-der', cel: 'abajo-der' },
+  { id: 'portafolio', dato: 'Trabajos', titulo: 'Portafolio', texto: '', precio: '', lugar: 'abajo-izq', cel: 'abajo-izq' },
+  { id: 'whatsapp', dato: 'Escríbenos', titulo: 'WhatsApp', texto: '', precio: '', lugar: 'izq', cel: 'izq' },
   { id: 'nosotros', dato: 'Alewox', titulo: 'Todo sobre nosotros', texto: '', precio: '', oculto: true },
   { id: 'hablemos', dato: 'Te contesto yo', titulo: 'Hablemos', texto: '', precio: '', oculto: true },
 ];
 const SERVICIOS = SERVICIOS_TODOS.filter((s) => !s.oculto);
 const anillo = document.getElementById('anillo');
-anillo.innerHTML = SERVICIOS.map((s, i) => `<button class="bloque${s.destacado ? ' destacado' : ''}${['arriba', 'abajo', 'abajo-izq', 'abajo-der'].includes(s.lugar) ? ' centro' : ''}" data-id="${s.id}" style="transition-delay:${reducir ? 0 : 0.5 + i * 0.09}s"><i class="dato">${esc(s.dato)}</i><b>${esc(s.titulo)}</b><span>${esc(s.texto)}</span><small>${esc(s.precio)}</small></button>`).join('');
+anillo.innerHTML = SERVICIOS.map((s, i) => `<button class="bloque${s.destacado ? ' destacado' : ''}${' centro'}" data-id="${s.id}" style="transition-delay:${reducir ? 0 : 0.5 + i * 0.09}s"><i class="dato">${esc(s.dato)}</i><b>${esc(s.titulo)}</b></button>`).join('');
 const bloques = [...anillo.children];
 
 // luz de la tarjeta que sigue al mouse
@@ -1953,7 +1950,9 @@ function enfocar() {
       // los lados quedan a media pantalla; arriba y abajo se separan lo suficiente para no encimarse
       const ladoY = Math.max(arriba + 2 * mitad + 34, Math.min(abajo - 2 * mitad - 34, medio + 20));
       const arribaY = Math.max(arriba, ladoY - 2 * mitad - 34), abajoY = Math.min(abajo, ladoY + 2 * mitad + 34);
-      return { 'cel-a': [W / 2, arribaY], 'cel-b1': [10 + anchoB / 2, ladoY], 'cel-b2': [W - 10 - anchoB / 2, ladoY], 'cel-d': [W / 2, abajoY] };
+      // pentágono: Planes arriba en medio, una a cada lado y dos abajo
+      const bx = Math.min(anchoB / 2 + 6, W / 2 - 10 - anchoB / 2);
+      return { 'arriba': [W / 2, arribaY], 'izq': [10 + anchoB / 2, ladoY], 'der': [W - 10 - anchoB / 2, ladoY], 'abajo-izq': [W / 2 - bx, abajoY], 'abajo-der': [W / 2 + bx, abajoY] };
     })()
     // compu: en óvalo alrededor de la laptop, una arriba al centro y las demás en pares simétricos
     : (() => {
@@ -1967,14 +1966,16 @@ function enfocar() {
       const libre = Math.max((Math.max(...pantX) + 14 + mw - lx) / c28, (lx - Math.min(...pantX) + 14 + mw) / c28);
       const rx = Math.min(Math.max((Math.min(lx, W - lx) - mw - 40) * 0.88, libre), (Math.min(lx, W - lx) - mw - 12) / c28);
       const en = (grados) => { const a = (grados * Math.PI) / 180; return [lx + rx * Math.cos(a), ly + ry * Math.sin(a)]; };
-      // diamante pegado a la pantalla de la laptop: arriba, a los lados y abajo
+      // pentágono pegado a la pantalla de la laptop: arriba, a los lados y dos abajo
       const pantY = T.pantalla.map(([, py]) => arr + ty + py * k);
       const sx = (Math.min(...pantX) + Math.max(...pantX)) / 2, sy = (Math.min(...pantY) + Math.max(...pantY)) / 2;
       const ladoX = Math.max(...pantX) - sx + 16 + mw;
       const arribaY = Math.max(16 + mh, Math.min(...pantY) - 14 - mh), abajoY = Math.min(H - 16 - mh, Math.max(...pantY) + 14 + mh);
       // todo el diamante se centra a lo alto de la ventana (sin salirse arriba ni abajo)
       const mover = Math.max(16 + mh - arribaY, Math.min(H - 16 - mh - abajoY, H / 2 - (arribaY + abajoY) / 2));
-      return { 'arriba': [sx, arribaY + mover], 'izq': [sx - ladoX, sy + mover], 'der': [sx + ladoX, sy + mover], 'abajo': [sx, abajoY + mover] };
+      // pentágono: Planes arriba en medio, dos a los lados (un poco arriba de media pantalla) y dos abajo
+      const altoP = Math.max(...pantY) - Math.min(...pantY), abX = Math.max(mw + 10, ladoX * 0.62);
+      return { 'arriba': [sx, arribaY + mover], 'izq': [sx - ladoX, sy - altoP * 0.12 + mover], 'der': [sx + ladoX, sy - altoP * 0.12 + mover], 'abajo-izq': [sx - abX, abajoY + mover], 'abajo-der': [sx + abX, abajoY + mover] };
     })();
   // centro de la pantalla de la laptop: de ahí salen las tarjetas y los hilos de luz
   const S = [izq + tx + centroPantalla[0] * k, arr + ty + centroPantalla[1] * k];
@@ -2252,7 +2253,7 @@ function cargarCuaderno() {
   cuaderno.src = 'https://alejandron.github.io/portafolio/cuaderno/?en-alewox';
 }
 anillo.addEventListener('pointerover', (e) => { if (e.target.closest('.bloque[data-id="portafolio"]')) cargarCuaderno(); });
-anillo.addEventListener('click', (e) => { const b = e.target.closest('.bloque'); if (b) verDetalle(b.dataset.id); });
+anillo.addEventListener('click', (e) => { const b = e.target.closest('.bloque'); if (!b) return; if (b.dataset.id === 'whatsapp') { open(wa('Hola, quiero información de Alewox'), '_blank', 'noopener'); return; } verDetalle(b.dataset.id); });
 document.getElementById('volver').addEventListener('click', volver);
 addEventListener('resize', () => { if (document.body.classList.contains('viendo')) escalarGrande(); });
 
@@ -2937,26 +2938,27 @@ document.querySelectorAll('.ad-marco').forEach((m) => {
 })();
 
 // 01, 02 y 04: la foto espera unos segundos, cruza al otro lado y se transforma; ya no regresa sola.
-// Una flechita discreta deja repetir la animación.
+// Una flecha larga hacia atrás deja repetir la animación con la misma espera.
+const ESPERA = 2500; // lo que espera la foto antes de transformarse, igual al entrar y al picar la flecha
 document.querySelectorAll('.sw').forEach((sw) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sw.classList.add('listo', 'b'); return; }
   const img = sw.querySelector('.sw-img');
   const otra = document.createElement('button');
   otra.type = 'button'; otra.className = 'sw-otra'; otra.setAttribute('aria-label', 'Ver otra vez la transformación');
-  otra.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+  otra.innerHTML = '<svg viewBox="0 0 46 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 8H3"/><path d="M9 2 3 8l6 6"/></svg>';
   sw.appendChild(otra);
   let t = 0, hecho = false;
   const cruzar = (ms) => { t = setTimeout(() => { sw.classList.add('b', 'cruza'); hecho = true; setTimeout(() => sw.classList.add('fin'), 1900); }, ms); };
   const o = new IntersectionObserver((es) => {
     const e = es[0];
     if (hecho) return;
-    if (e.isIntersecting && e.intersectionRatio >= .4) { sw.classList.add('listo'); if (!t) cruzar(5200); }
+    if (e.isIntersecting && e.intersectionRatio >= .4) { sw.classList.add('listo'); if (!t) cruzar(ESPERA); }
     else if (!e.isIntersecting && t) { clearTimeout(t); t = 0; }
   }, { threshold: [0, .4] });
   o.observe(sw);
   otra.addEventListener('click', () => {
     clearTimeout(t); sw.classList.remove('b', 'cruza', 'fin');
-    cruzar(1500);
+    cruzar(ESPERA);
   });
 });
 </script>
