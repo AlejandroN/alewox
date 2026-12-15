@@ -1189,9 +1189,9 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
 .as-aviso small { align-self: flex-start; color: #a79c96; font-size: 11.5px; }
 .as-aviso-ico { flex: none; width: 38px; height: 38px; border-radius: 10px; background: #25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4'/%3E%3C/svg%3E") center / 22px no-repeat; }
 @media (max-width: 860px) {
-  .as-escena { height: 80svh; margin-top: 10px; }
-  .as-tel { height: 112%; top: 9%; translate: -50% 0; }
-  .as-pantalla { font-size: 12.5px; } .as-m { font-size: 12.5px; }
+  .as-escena { height: 58svh; margin-top: 10px; }
+  .as-tel { height: 104%; top: 9%; translate: -50% 0; }
+  .as-pantalla { font-size: 11px; } .as-m { font-size: 11px; }
   .as-hora { left: 0; top: 0; font-size: 13px; padding: 7px 12px; }
   .as-aviso { right: 0; top: auto; bottom: 26%; }
 }
@@ -1231,6 +1231,11 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
   .ini-c1 { width: 86%; right: -8%; } .ini-c2 { width: 62%; }
   .cap-num { top: 0; font-size: 46vw; translate: 0 60px; } .cap-num.visto { translate: 0 0; }
   .escaparate img.cap-fondo { width: 80px; } .escaparate img.cap-fondo.cf-b { width: 56px; }
+  /* celular: cada sección bien separada; sin objetos flotando atrás y el número arriba de su sección, no gigante encimado */
+  .escaparate .cap-capa { display: none; }
+  .cap { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--es-linea); }
+  .cap-num { position: relative; z-index: 0; display: block; top: auto; left: auto !important; right: auto !important; width: fit-content; margin: 0 0 6px; padding: 0 clamp(18px, 3.5vw, 40px); font-size: 64px; line-height: 1; -webkit-text-stroke: 0; background: linear-gradient(90deg, #ff7a3d, #e08aa1 70%); -webkit-background-clip: text; background-clip: text; translate: 0 20px; }
+  .cap-num.visto { translate: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ini-c, .ini-aviso, .escaparate img.ini-obj, .cap-num { opacity: 1; translate: none; transition: none; animation: none; } .cap-num { translate: 0 -50%; } .escaparate img.cap-fondo { animation: none; } }
 /* 01 y 02: la foto cruza de un lado al otro y en el camino se vuelve la página (o la foto profesional); el texto se pasa al lado contrario */
@@ -1523,7 +1528,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
   </div></section>
 
   <section class="es-sec cap" id="es-asistente"><i class="cap-num" aria-hidden="true">03</i><div class="cap-capa" aria-hidden="true"><img class="cap-fondo cf-a" src="img/real/neon.webp" alt="" loading="lazy" decoding="async"><img class="cap-fondo cf-b" src="img/real/microfono.webp" alt="" loading="lazy" decoding="async"></div><div class="es-ancho"><div class="cap-dos">
-    <div class="cap-texto es-aparece"><div class="es-eti">03 · Asistente de WhatsApp</div><h3 class="ad-h">Tu negocio contesta <em>aunque estés dormido</em></h3><p>Son las 11:48 de la noche y un cliente pregunta. El asistente le contesta al momento, le aparta su cita y te avisa. Tú solo lo ves en la mañana.</p></div>
+    <div class="cap-texto es-aparece"><div class="es-eti">03 · Asistente de WhatsApp</div><h3 class="ad-h">Tu negocio contesta <em>aunque estés dormido</em></h3></div>
     <div class="as-escena" role="img" aria-label="Chat de WhatsApp de noche: un cliente pide cita a las 11:48 p.m., el asistente le ofrece horarios, le aparta la cita, le manda la ubicación y al dueño le llega el aviso de la cita agendada">
       <div class="as-hora" aria-hidden="true"><i></i>11:48 p.m.</div>
       <div class="as-tel" aria-hidden="true"><div class="as-pantalla">
