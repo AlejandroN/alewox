@@ -7,6 +7,9 @@
 <meta name="description" content="Alewox hace que tu negocio venda más en internet: páginas web para negocios en Hermosillo, Sonora, y en cualquier parte del mundo. Conectadas a tu WhatsApp, listas desde 3 días, desde $75 USD y con muestra gratis.">
 <link rel="canonical" href="https://alewox.com/">
 <link rel="stylesheet" href="media/fuentes/fuentes.css">
+<!-- la letra de los títulos se pide desde el principio, para que el título de inicio no brinque al cambiar de letra -->
+<link rel="preload" href="media/fuentes/InterTight-normal-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/fuentes/InterTight-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#0c0b0a" id="color-tema">
 <meta property="og:title" content="Alewox | Hacemos que tu negocio venda más en internet">
 <meta property="og:description" content="Páginas web que te traen más clientes, conectadas a tu WhatsApp. Listas desde 3 días. Con muestra gratis.">
@@ -997,7 +1000,7 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
 
 /* título: la palabra de color cambia sola */
 .es-h2 em.fx-gira-em { background: none; }
-.fx-gira { display: inline-grid; justify-items: start; vertical-align: bottom; overflow: hidden; clip-path: inset(0 -.3em); white-space: nowrap; transition: width .6s cubic-bezier(.2, .85, .2, 1); padding: 0 .06em .14em; margin: 0 -.06em -.14em; }
+.fx-gira { display: inline-grid; justify-items: start; vertical-align: bottom; overflow: hidden; clip-path: inset(0 -.3em); white-space: nowrap; padding: 0 .06em .14em; margin: 0 -.06em -.14em; }
 .fx-gira > b { grid-area: 1 / 1; font: inherit; white-space: nowrap; background: var(--es-grad); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; transform: translateY(100%); transition: transform .75s cubic-bezier(.2, .85, .2, 1), opacity .45s; }
 .fx-gira > b.on { opacity: 1; transform: none; }
 .fx-gira > b.sale { opacity: 0; transform: translateY(-100%); }
@@ -1326,6 +1329,8 @@ i.hs-g-pin::after { content: ""; position: absolute; inset: 13px; border-radius:
 .ini-h { font-size: clamp(44px, 7.4vw, 108px); line-height: .98; max-width: 13ch; }
 .ini-h em { display: block; }
 .ini-h .ini-en { display: block; white-space: nowrap; }
+/* la palabra de color y "en internet" siempre en su propio renglón, desde el primer momento (sin saltos al cargar) */
+.ini-h .fx-p:has(em, .ini-en) { display: block; width: fit-content; }
 .ini-p { margin: 22px 0 0; max-width: 46ch; color: var(--es-gris); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; }
 .ini-mas { color: #ffb48a; font-weight: 600; }
 .ini-cab .es-botones { margin-top: 28px; justify-content: flex-start; }
@@ -2837,11 +2842,9 @@ function abrirChat() {
     em.classList.add('fx-gira-em');
     em.innerHTML = '<span class="fx-gira">' + P.map((w, i) => i ? `<b aria-hidden="true">${w}</b>` : `<b class="on">${w}</b>`).join('') + '</span>';
     if (!quieto) {
-      const bs = [...em.querySelectorAll('b')], gira = em.querySelector('.fx-gira');
-      const ancho = () => { gira.style.width = (bs[k].scrollWidth + 4) + 'px'; };
+      // la palabra va sola en su renglón: el espacio ya mide lo de la palabra más larga y no se mueve nada al cambiar
+      const bs = [...em.querySelectorAll('b')];
       let k = 0;
-      requestAnimationFrame(ancho);
-      addEventListener('resize', ancho);
       setInterval(() => {
         if (document.hidden) return;
         const a = bs[k];
@@ -2849,7 +2852,6 @@ function abrirChat() {
         a.classList.replace('on', 'sale');
         bs[k].classList.remove('sale');
         bs[k].classList.add('on');
-        ancho();
         setTimeout(() => a.classList.remove('sale'), 800);
       }, 2600);
     }
