@@ -287,8 +287,13 @@ details[open] > summary::after { transform: rotate(45deg); }
 .tel .asis input { height: 48px; } .tel .asis form button { margin: 4px; border-radius: 99px; padding: 0 16px; font-size: 14px; }
 .tel .asis form::after { content: ""; position: absolute; left: 32%; right: 32%; bottom: 9px; height: 4px; border-radius: 9px; background: rgba(245, 239, 230, .55); }
 
-#panel { position: fixed; z-index: 40; right: 20px; bottom: 20px; width: min(400px, calc(100vw - 24px)); height: min(620px, calc(100dvh - 40px)); box-shadow: 0 30px 90px rgba(0, 0, 0, .6); transform-origin: 100% 100%; transition: opacity .2s, transform .28s var(--sale), visibility 0s; }
-#panel[hidden] { display: flex; opacity: 0; visibility: hidden; transform: scale(.96) translateY(10px); transition: opacity .16s, transform .16s, visibility 0s .16s; }
+/* el asistente flotante es el mismo celular, un poco más grande */
+#panel { --w: min(440px, calc(100vw - 24px), calc((100dvh - 24px) * .489)); position: fixed; z-index: 40; right: 20px; bottom: 12px; transform-origin: 100% 100%; transition: opacity .2s, transform .28s var(--sale), visibility 0s; }
+#panel[hidden] { display: block; opacity: 0; visibility: hidden; transform: scale(.96) translateY(10px); transition: opacity .16s, transform .16s, visibility 0s .16s; }
+
+.tel .asis input:focus-visible { outline: none; } .tel .asis form:focus-within { border-color: var(--naranja); }
+/* pantalla muy bajita (celular acostado): sin marco, para que se pueda leer */
+@media (max-height: 560px) { #panel { --w: min(400px, calc(100vw - 24px)); aspect-ratio: auto; height: calc(100dvh - 24px); } #panel > img, #panel::after { display: none; } #panel .asis { inset: 0; padding-top: 6px; border-radius: 22px; border: 1px solid var(--linea); } }
 
 .acento-l { color: var(--naranja); border-bottom: 1px solid; }
 /* Cierre: vuelve la aurora */
@@ -337,7 +342,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   .botones { left: 20px; right: 20px; top: calc(var(--lap) - 3svh); translate: 0 -100%; grid-template-columns: auto 1fr; gap: 8px; }
   .botones .btn { padding: 0 16px; font-size: 14px; min-height: 50px; }
   .flota { right: 12px; bottom: 12px; }
-  #panel { right: 12px; bottom: 12px; height: min(620px, calc(100dvh - 24px)); }
+  #panel { right: 12px; }
   .fondo div { height: 152%; width: 180%; }
 }
 /* Celular: letra más chica y todo más junto, para bajar menos */
@@ -389,11 +394,11 @@ details[open] > summary::after { transform: rotate(45deg); }
   .es-nota { margin-top: 14px; font-size: 12.5px; }
   .dudas { gap: 28px; } .preguntas { margin-top: 18px; }
   .preguntas summary { padding: 14px 0; font-size: 16.5px; } .preguntas p { padding: 0 24px 16px 0; font-size: 14.5px; }
-  .tel { --w: min(272px, 100%); }
-  .tel .asis header { padding: 4px 16px 9px; } .tel .asis header b { font-size: 14px; } .tel .asis header small { font-size: 12px; }
-  .tel .asis .msgs { padding: 11px 10px; gap: 7px; } .tel .asis .m { font-size: 13px; padding: 8px 11px; border-radius: 14px 14px 14px 4px; } .tel .asis .m.yo { border-radius: 14px 14px 4px 14px; }
-  .tel .asis .chips { padding: 0 10px 8px; } .tel .asis .chips button { min-height: 38px; padding: 0 12px; font-size: 12.5px; }
-  .tel .asis form { margin: 0 9px 21px; } .tel .asis input { height: 42px; padding: 0 0 0 14px; } .tel .asis form button { padding: 0 12px; font-size: 13px; } .tel .asis form::after { bottom: 7px; height: 3px; }
+  .tel:not(#panel) { --w: min(272px, 100%); }
+  .tel:not(#panel) .asis header { padding: 4px 16px 9px; } .tel:not(#panel) .asis header b { font-size: 14px; } .tel:not(#panel) .asis header small { font-size: 12px; }
+  .tel:not(#panel) .asis .msgs { padding: 11px 10px; gap: 7px; } .tel:not(#panel) .asis .m { font-size: 13px; padding: 8px 11px; border-radius: 14px 14px 14px 4px; } .tel:not(#panel) .asis .m.yo { border-radius: 14px 14px 4px 14px; }
+  .tel:not(#panel) .asis .chips { padding: 0 10px 8px; } .tel:not(#panel) .asis .chips button { min-height: 38px; padding: 0 12px; font-size: 12.5px; }
+  .tel:not(#panel) .asis form { margin: 0 9px 21px; } .tel:not(#panel) .asis input { height: 42px; padding: 0 0 0 14px; } .tel:not(#panel) .asis form button { padding: 0 12px; font-size: 13px; } .tel:not(#panel) .asis form::after { bottom: 7px; height: 3px; }
   .cierre { min-height: 0; padding: 64px 20px 76px; } .cierre p { margin: 12px 0 20px; font-size: 15px; } .cierre .btn { min-height: 48px; padding: 0 24px; font-size: 15px; }
   .pie { padding: 24px 16px 84px; gap: 8px; font-size: 14px; } .pie nav { gap: 0 20px; }
   .flota a, .flota button { height: 46px; font-size: 14px; padding: 0 14px; } .flota a { display: none; }
@@ -464,7 +469,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 
   <section class="sec" id="hacemos">
     <h2>Todo lo digital, <span class="acento">resuelto.</span></h2>
-    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Haz clic y mira cómo cambia.</span></p>
+    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Empieza con un clic.</span></p>
     <div class="mosaico">
       <figure class="pieza p-web" style="margin:0">
         <img src="img/casa-foto.webp" alt="Foto de una casa en el desierto" loading="lazy"><img class="capa" src="img/casa-pagina.webp" alt="La misma casa convertida en página web" loading="lazy">
@@ -543,7 +548,7 @@ details[open] > summary::after { transform: rotate(45deg); }
     <a href="mailto:hola@alewox.com">hola@alewox.com</a><a href="https://www.instagram.com/alewox.web/" target="_blank" rel="noopener">Instagram</a><a href="https://alewox.com/formulario/">Formulario</a><a href="https://alewox.com/muestra/">Muestra gratis</a><a href="https://alewox.com/privacidad/">Privacidad</a><a href="https://alewox.com/condiciones/">Condiciones</a>
   </nav>
 </footer>
-<div class="asis" id="panel" role="dialog" aria-label="Asistente de Alewox" hidden></div>
+<div class="tel" id="panel" role="dialog" aria-label="Asistente de Alewox" hidden><img src="img/celular.webp" width="641" height="1310" alt=""><div class="asis"></div></div>
 
 
 <div class="flota">
@@ -861,7 +866,7 @@ const panel = $("#panel"), boton = $("#asistente"), flota = $(".flota");
 let enDudas = false;
 const acomoda = () => flota.classList.toggle("fuera", enDudas || !panel.hidden);
 const cierraPanel = () => { panel.hidden = true; boton.setAttribute("aria-expanded", "false"); acomoda(); boton.focus({ preventScroll: true }); };
-monta($("#enlinea")); monta(panel, cierraPanel);
+monta($("#enlinea")); monta($(".asis", panel), cierraPanel);
 boton.onclick = () => { panel.hidden = false; boton.setAttribute("aria-expanded", "true"); acomoda(); if (matchMedia("(hover: hover)").matches) $("input", panel).focus({ preventScroll: true }); };
 addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!panel.hidden) cierraPanel(); if (!hoja.hidden) ponHoja(false); });
 new IntersectionObserver(([x]) => { enDudas = x.isIntersecting; acomoda(); }, { threshold: .3 }).observe($("#enlinea"));
