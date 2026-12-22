@@ -44,6 +44,8 @@ p { margin: 0; } .pista { margin-bottom: 14px; font-size: 19px; }
 .firma { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 10px; font-size: 14px; color: var(--gris); } .firma a { color: inherit; padding: 12px 4px; }
 .tiempo { font: 700 clamp(54px, 18.5vw, 92px)/1 "Unbounded", system-ui, sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; } .tiempo small { font-size: .4em; font-weight: 500; letter-spacing: 0; margin-left: .12em; }
 .fin h2 { margin-top: 10px; } .fin .dice { margin: 8px auto 0; max-width: 30ch; font-size: 18px; color: #E4DAD0; text-wrap: balance; }
+#intro { transition-duration: .5s; } #intro h2 { max-width: 9em; margin-inline: auto; } .firma { text-wrap: balance; } #intro .dice { margin: 10px auto 0; max-width: 22ch; font-size: 20px; color: #E4DAD0; text-wrap: balance; } #intro b { color: var(--naranja); }
+#reloj { animation: none; }
 .gana .tiempo { color: var(--naranja); }
 .ve .tiempo { animation: cae .5s var(--sale) both; } .ve h2 { animation: cae .5s .08s var(--sale) both; } .ve .dice { animation: cae .5s .16s var(--sale) both; }
 @keyframes cae { from { opacity: 0; transform: translateY(16px); } }
@@ -78,13 +80,14 @@ p { margin: 0; } .pista { margin-bottom: 14px; font-size: 19px; }
   <section class="pant ve" id="inicio">
     <div><p class="puesto"></p><h1>El hotcake <em>perfecto</em></h1></div>
     <div>
-      <p class="pista">Voltéalo en el momento perfecto</p>
+      <p class="pista">Voltéalo a los 10 segundos</p>
       <button class="btn" id="empezar" type="button" disabled>Calentando el sartén</button>
       <button class="liga" id="verPremio" type="button" hidden>Ver mi premio de hoy</button>
       <p class="firma"><a href="https://alewox.com/">Hecho por Alewox</a></p>
     </div>
   </section>
-  <section class="pant" id="juego" aria-label="Jugando"><div></div><button class="btn grande" id="vuelta" type="button">Dar vuelta</button></section>
+  <section class="pant" id="intro" aria-live="polite"><div><h2>Voltea el hotcake perfecto</h2><p class="dice">Pícale al botón cuando lleve <b>10 segundos</b> en el comal</p></div></section>
+  <section class="pant" id="juego" aria-label="Jugando"><div><p class="tiempo" id="reloj" aria-hidden="true"><span></span><small>s</small></p></div><button class="btn grande" id="vuelta" type="button">Dar vuelta</button></section>
   <section class="pant fin" id="fin" aria-live="polite">
     <div><p class="tiempo"><span id="seg"></span><small>s</small></p><h2 id="titulo"></h2><p class="dice" id="dice"></p></div>
     <div>
@@ -93,7 +96,7 @@ p { margin: 0; } .pista { margin-bottom: 14px; font-size: 19px; }
         <button class="entrega" id="entrega" type="button"><span>Puesto: mantén presionado al entregar</span></button>
       </div>
       <button class="btn" id="otra" type="button">Intenta otra vez</button>
-      <p class="firma"><a href="https://alewox.com/muestra/">¿Quieres un juego para tu negocio?</a><a href="https://alewox.com/">Hecho por Alewox</a></p>
+      <p class="firma"><a href="https://alewox.com/">¿Quieres una herramienta profesional hecha por Alewox?</a></p>
     </div>
   </section>
 </main>
@@ -109,7 +112,7 @@ const CORTE = 5;          /* el "día" del premio cambia a las 5 am, por si el p
 /* --------------------------------- */
 
 const $ = (s) => document.querySelector(s), mezcla = (a, b, t) => a + (b - a) * t, tope = (x) => Math.max(0, Math.min(1, x)), suave = (x) => { x = tope(x); return x * x * (3 - 2 * x); };
-const VIERTE = 2300, INCLINA = 1300, VOLTEA = 950, LADO = .66;
+const VIERTE = 3200, INCLINA = 1300, VOLTEA = 950, LADO = .66;
 const guarda = { lee(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, pon(k, x) { try { localStorage.setItem(k, JSON.stringify(x)); } catch {} } };
 $(".puesto").textContent = PUESTO;
 
@@ -156,6 +159,7 @@ const empieza = () => {
   prende(); esc.despierta?.(); estado = "corte"; pantalla(""); $("#lienzo").classList.add("corte");
   setTimeout(() => {
     Object.assign(v, { uCam: 0, uCook: 0, uBot: 0, uR: 0, uPour: 0, uLad: 0, uLift: 0, uPhi: 0, uGana: 0, uHumo: 0, uCy: ALTO.vierte });
+    rnum.textContent = "0.00"; cuenta.style.opacity = 1; if (conIntro) { conIntro = false; pantalla("intro"); }
     esc.vierte?.(); estado = "vierte"; tv = performance.now(); $("#lienzo").classList.remove("corte");
   }, 290);
 };
@@ -219,6 +223,8 @@ document.addEventListener("visibilitychange", () => {
 });
 
 const TONOS = [[0, 240, 208, 146], [5, 235, 184, 105], [10, 190, 104, 38], [13, 92, 44, 18], [16, 24, 16, 13]];
+/* el reloj se ve segundo y medio y se desvanece despacio; de ahí en adelante se cuenta de memoria */
+const RELOJ = 1.5, SEVA = 1.6, cuenta = $("#reloj"), rnum = $("#reloj span"); let conIntro = true;
 const tono = (s) => { let i = 0; while (i < 3 && s > TONOS[i + 1][0]) i++; const a = TONOS[i], b = TONOS[i + 1], t = tope((s - a[0]) / (b[0] - a[0])); return `rgb(${[1, 2, 3].map((k) => Math.round(mezcla(a[k], b[k], t)))})`; };
 const cuadro = (marca) => {
   requestAnimationFrame(cuadro);
@@ -233,6 +239,7 @@ const cuadro = (marca) => {
   if (estado === "cocina") {
     const s = (ya - t0) / 1000, k = suave((ya - t0) / INCLINA);
     v.uCam = LADO * k; v.uLad = tope(s / .75); v.uCy = mezcla(ALTO.vierte, ALTO.cocina, k); v.uCook = v.uBot = Math.min(s, 18); v.uHumo = tope(s / 2.5); esc.cocina?.(s);
+    if (s < RELOJ + SEVA + .3) { rnum.textContent = s.toFixed(2); cuenta.style.opacity = 1 - suave((s - RELOJ) / SEVA); }
     if (s > 25) voltea(ya);
   }
   if (estado === "voltea") {
