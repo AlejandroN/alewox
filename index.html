@@ -113,14 +113,14 @@ h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em
 .pieza figcaption { position: relative; z-index: 3; height: 100%; padding: 22px 26px 26px; background: var(--tarjeta); }
 .pieza h3 { font-size: clamp(26px, 2.2vw, 32px); }
 .pieza figcaption p { margin: 10px 0 0; color: var(--crema); font-size: clamp(18px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; max-width: 46ch; text-wrap: balance; }
-.pieza .capa { --x: 50%; --y: 50%; clip-path: circle(0% at var(--x) var(--y)); transition: clip-path .8s cubic-bezier(.4, 0, .2, 1); }
+.pieza .capa { --x: 50%; --y: 50%; clip-path: circle(0% at var(--x) var(--y)); transition: clip-path 1.8s cubic-bezier(.45, 0, .3, 1); }
 .pieza.activa .capa { clip-path: circle(150% at var(--x) var(--y)); transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1); }
 /* acercamiento suave hacia donde está el cursor: no tapa nada */
 .pieza > img { transform-origin: var(--x, 50%) var(--y, 50%); }
 .pieza > img:first-child { transition: scale 3s var(--sale); }
 .pieza { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pieza.salto > * { transition: none !important; }
-.pieza > img.capa { transition: clip-path .8s cubic-bezier(.4, 0, .2, 1), scale 1.8s var(--sale); }
+.pieza > img.capa { transition: clip-path 1.8s cubic-bezier(.45, 0, .3, 1), scale 2.2s var(--sale); }
 .pieza.activa > img.capa { transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1), scale 4.2s var(--sale); }
 .pieza.activa > img { scale: 1.07; }
 /* la página de ejemplo entra de cerca y se acomoda completa, para no cortarle la orilla */
@@ -130,6 +130,20 @@ h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em
 .pieza.elegida::after, .pieza.activa::after { opacity: 1; }
 .pista { display: none; color: var(--crema); }
 @media (hover: hover) { .pista { display: inline; } }
+
+/* compu: el recuadro completo se pone naranja para avisar que se puede dar clic, y se hunde apenas al presionarlo */
+@media (hover: hover) {
+  .pieza { transition: scale .35s var(--sale), box-shadow .35s; }
+  .pieza::after { -webkit-mask: none; mask: none; transition: opacity .25s; }
+  .pieza.activa:not(.elegida)::after { opacity: 0; }
+  .pieza h3 { transition: color .25s; }
+  .pieza.elegida { box-shadow: 0 18px 60px -22px rgba(255, 122, 61, .55); } .pieza.elegida h3 { color: var(--naranja); }
+  .pieza:active { scale: .985; transition-duration: .12s; }
+}
+
+/* al dar clic, la parte negra se pone naranja mientras el cuadro está abierto */
+.pieza figcaption { transition: background-color .4s; } .pieza figcaption p { transition: color .4s; }
+.pieza.tocada figcaption { background: var(--naranja); } .pieza.tocada h3, .pieza.tocada.elegida h3, .pieza.tocada figcaption p { color: #14110f; }
 
 /* conversación que se escribe sola */
 .p-chat { background: linear-gradient(200deg, #4a1a31, var(--vino)); }
@@ -450,7 +464,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 
   <section class="sec" id="hacemos">
     <h2>Todo lo digital, <span class="acento">resuelto.</span></h2>
-    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Pasa el cursor o haz clic y mira cómo cambia.</span></p>
+    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Haz clic y mira cómo cambia.</span></p>
     <div class="mosaico">
       <figure class="pieza p-web" style="margin:0">
         <img src="img/casa-foto.webp" alt="Foto de una casa en el desierto" loading="lazy"><img class="capa" src="img/casa-pagina.webp" alt="La misma casa convertida en página web" loading="lazy">
@@ -678,57 +692,71 @@ abre.onclick = () => ponHoja(hoja.hidden);
 hoja.onclick = (e) => { if (e.target.closest("a")) ponHoja(false); };
 matchMedia("(min-width: 861px)").addEventListener("change", (e) => e.matches && ponHoja(false));
 
-/* mosaico: al poner el cursor solo se enciende la orilla; tras la ESPERA, el cambio nace donde está el cursor. En celular se activa el que está en medio de la pantalla */
+/* mosaico: en compu el cursor solo enciende la orilla y nada pasa sin clic; el cambio nace donde se da el clic */
 const PLATICA = [["yo", "Hola, ¿tienen cita mañana?"], ["", "¡Hola! Sí. ¿Qué te vas a hacer?"], ["yo", "Corte y peinado"], ["", "Tengo mañana a las 12:30 o a las 4:00"], ["yo", "12:30"], ["", "Listo, quedaste mañana a las 12:30. Te aviso un día antes."]];
 const platica = $(".platica"), PASO = 800;
 const burbuja = ([q, t], nuevo) => { const b = document.createElement("span"); b.className = q + (nuevo ? " nuevo" : ""); b.textContent = t; platica.append(b); };
 let reloj;
-const sigue = (n) => { if (n < PLATICA.length) { burbuja(PLATICA[n], !quieto); reloj = setTimeout(sigue, PASO, n + 1); } };
+const sigue = (n) => { if (n < PLATICA.length) { burbuja(PLATICA[n], !quieto); reloj = setTimeout(sigue, PASO, n + 1); } else platica.closest(".pieza").classList.remove("tocada"); /* al acabar la plática, el recuadro vuelve a negro */ };
 const reposo = () => { platica.replaceChildren(); burbuja(PLATICA[0]); const b = document.createElement("span"); b.className = "puntos"; b.innerHTML = "<i></i><i></i><i></i>"; platica.append(b); };
 reposo();
 const donde = (p, e) => { const c = p.getBoundingClientRect(); return [e.clientX - c.left + "px", e.clientY - c.top + "px"]; };
 let presenta;
-const ESPERA = 2000, DURA = quieto ? 0 : TACTIL ? 2200 : 3500, estado = new Map();
+const PAUSA = 1500, estado = new Map();
+/* un clic abre y el siguiente cierra; entre uno y otro hay que esperar la PAUSA */
+const pausa = (x) => { clearTimeout(x.fin); x.corre = true; x.fin = setTimeout(() => { x.corre = false; }, PAUSA); };
 const activa = (p, e) => {
-  const capa = $(".capa", p), x = estado.get(p);
-  clearTimeout(x.espera); clearTimeout(x.fin);
-  if (capa) {
-    /* se cierra de golpe, se coloca el punto de inicio y de ahí abre */
-    p.classList.add("salto"); p.classList.remove("activa");
-    if (e) { const [a, b] = donde(p, e); for (const c of [capa, p]) { c.style.setProperty("--x", a); c.style.setProperty("--y", b); } }
+  const capa = $(".capa", p), x = estado.get(p), chat = p.matches(".p-chat");
+  clearTimeout(x.espera); x.abierta = true; pausa(x);
+  /* el punto de inicio solo se mueve si el círculo ya está cerrado; si no, sigue desde donde va */
+  if (capa && parseFloat(getComputedStyle(capa).clipPath.slice(7)) < .5) {
+    const [a, b] = e ? donde(p, e) : ["50%", "50%"];
+    p.classList.add("salto"); for (const c of [capa, p]) { c.style.setProperty("--x", a); c.style.setProperty("--y", b); }
     getComputedStyle(capa).clipPath; p.classList.remove("salto"); getComputedStyle(capa).clipPath;
-    x.corre = true; x.fin = setTimeout(() => { x.corre = false; }, DURA);
   }
   p.classList.add("activa");
-  if (p.matches(".p-chat")) { clearTimeout(reloj); platica.replaceChildren(); sigue(0); }
+  if (chat) { clearTimeout(reloj); platica.getAnimations().forEach((a) => a.cancel()); platica.replaceChildren(); sigue(0); }
 };
-const apaga = (p) => {
-  const x = estado.get(p); clearTimeout(x.espera); clearTimeout(x.fin); x.corre = false;
-  p.classList.remove("activa", "elegida");
-  if (p.matches(".p-chat")) { clearTimeout(reloj); reposo(); }
+const cierra = (p) => {
+  const x = estado.get(p); clearTimeout(x.espera);
+  if (!x.abierta) return;
+  x.abierta = false; pausa(x); p.classList.remove("activa", "tocada");
+  if (p.matches(".p-chat")) {
+    clearTimeout(reloj); if (quieto) return reposo();
+    platica.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], 800); reloj = setTimeout(reposo, 400);
+  }
 };
+const apaga = (p) => { const x = estado.get(p); cierra(p); clearTimeout(x.fin); x.corre = false; p.classList.remove("elegida"); };
 $$(".pieza").forEach((p, n) => {
-  const x = { corre: false }; estado.set(p, x);
-  const sigueCursor = (e) => { x.cursor = { clientX: e.clientX, clientY: e.clientY }; const [a, b] = donde(p, e); p.style.setProperty("--mx", a); p.style.setProperty("--my", b); };
+  const x = { corre: false, abierta: false }; estado.set(p, x);
+  const sigueCursor = (e) => { const [a, b] = donde(p, e); p.style.setProperty("--mx", a); p.style.setProperty("--my", b); };
   p.addEventListener("pointerenter", (e) => {
     if (TACTIL || e.pointerType === "touch") return;
     sigueCursor(e); p.classList.add("elegida");
-    clearTimeout(x.espera); x.espera = setTimeout(() => activa(p, x.cursor), ESPERA);
   });
   p.addEventListener("pointermove", (e) => { if (!TACTIL && e.pointerType !== "touch") sigueCursor(e); });
-  p.addEventListener("pointerleave", (e) => { if (!TACTIL && e.pointerType !== "touch") apaga(p); });
-  /* a media animación el clic no hace nada; ya que terminó, la repite */
-  p.addEventListener("click", (e) => { if (x.corre) return; if (presenta) presenta(n, e.detail ? e : undefined); else activa(p, e); });
+  p.addEventListener("pointerleave", (e) => {
+    if (!TACTIL && e.pointerType !== "touch") p.classList.remove("elegida");
+  });
+  p.addEventListener("click", (e) => { if (x.corre) return;
+    if (!quieto) p.animate([{ boxShadow: "0 0 0 0 rgba(255, 122, 61, .6)" }, { boxShadow: "0 0 0 16px rgba(255, 122, 61, 0)" }], { duration: 650, easing: "ease-out" });
+    const abierta = x.abierta;
+    if (presenta) presenta(n, e, abierta); else if (abierta) cierra(p); else activa(p, e.detail ? e : undefined);
+    if (!abierta) p.classList.add("tocada"); });
 });
 /* celular: sin cursor, los cuadros se presentan solos, uno a la vez, mientras están en pantalla; al tocar uno, le toca a ese */
 if (TACTIL && !quieto) {
   const fila = $$(".pieza"); let turno = 0, reloj2;
-  presenta = (n, e) => {
-    clearTimeout(reloj2); fila.forEach((p) => p.matches(".elegida, .activa") && apaga(p));
+  presenta = (n, e, cerrar) => {
+    clearTimeout(reloj2);
+    /* tocar el que ya está abierto lo cierra; un momento después sigue el próximo */
+    if (cerrar) { cierra(fila[n]); fila[n].classList.remove("elegida"); reloj2 = setTimeout(presenta, 3500, n + 1); return; }
+    fila.forEach((p) => p.matches(".elegida, .activa") && apaga(p));
     turno = n % fila.length;
-    const p = fila[turno], ms = p.matches(".p-chat") ? 6600 : 5000;
-    if (!e) for (const c of [p, $(".capa", p)]) { c?.style.setProperty("--x", "50%"); c?.style.setProperty("--y", "50%"); }
-    p.style.setProperty("--dur", ms + "ms"); p.getBoundingClientRect(); p.classList.add("elegida"); activa(p, e);
+    const p = fila[turno], chat = p.matches(".p-chat"), ms = chat ? 6600 : e ? 5000 : 8000, antes = chat || e ? 0 : ms / 2;
+    p.style.setProperty("--dur", ms + "ms"); p.getBoundingClientRect(); p.classList.add("elegida");
+    /* las fotos cambian a la mitad de la línea naranja; si la tocas, empieza de una vez */
+    if (antes) estado.get(p).espera = setTimeout(activa, antes, p); else activa(p, e?.detail ? e : undefined);
     reloj2 = setTimeout(presenta, ms, turno + 1);
   };
   new IntersectionObserver(([x]) => { if (x.isIntersecting) presenta(turno); else { clearTimeout(reloj2); fila.forEach(apaga); } }, { threshold: .3 }).observe($(".mosaico"));
