@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://alewox.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alewox.com/">
-<meta property="og:title" content="Alewox | Que te elijan a ti.">
+<meta property="og:title" content="Alewox | La era digital ya está aquí.">
 <meta property="og:description" content="Página web, fotos, videos, asistente de WhatsApp y herramientas digitales. Todo para digitalizarte.">
 <meta property="og:image" content="https://alewox.com/media/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -78,7 +78,7 @@ video.aurora { opacity: 0; transition: opacity .8s; } video.aurora.lista { opaci
 .dicho::before { content: ""; position: absolute; z-index: -1; inset: 0 -24px -6svh; background: radial-gradient(56% 62% at 50% 52%, rgba(2, 2, 2, .74), rgba(2, 2, 2, .5) 55%, transparent); }
 .portada { -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); }
 .dicho { position: absolute; inset: 0 24px auto; height: var(--lap); padding: 84px 0 2svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.portada h1 { position: relative; margin: 0; font: 600 min(9vw, 26svh, 190px)/1.1 "Unbounded", "Arial Black", system-ui, sans-serif; letter-spacing: -.03em; white-space: nowrap; color: rgba(245, 239, 230, .3); -webkit-text-stroke: 1.5px rgba(245, 239, 230, .85); }
+.portada h1 { position: relative; margin: 0; font: 600 min(9.6vw, 15.5svh, 190px)/1.08 "Unbounded", "Arial Black", system-ui, sans-serif; letter-spacing: -.03em; white-space: nowrap; color: rgba(245, 239, 230, .3); -webkit-text-stroke: 1.5px rgba(245, 239, 230, .85); }
 /* letras de cristal: el lienzo dibuja el vidrio encima y el texto real queda debajo, invisible */
 .portada h1.vidrio { color: transparent; -webkit-text-stroke: 0; }
 .portada h1 canvas { position: absolute; pointer-events: none; }
@@ -152,11 +152,13 @@ h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em
 .cinta { margin: clamp(28px, 3.4vw, 52px) calc(clamp(20px, 3.4vw, 56px) * -1) 0; overflow: hidden; }
 .cinta ul { margin: 0; padding: 0; list-style: none; display: flex; width: max-content; animation: corre 48s linear infinite; }
 @keyframes corre { from { transform: translateX(-50%); } }
-.cinta li { margin-right: 8px; padding: 20px 28px; font: 700 clamp(19px, 1.7vw, 27px)/1.1 var(--t); letter-spacing: -.02em; white-space: nowrap; background: #4a1a2e; color: var(--crema); }
-.cinta li:nth-child(5n + 1) { background: var(--naranja); color: #1a0d08; }
-.cinta li:nth-child(5n + 3) { background: #e08aa1; color: #2a0e18; }
-.cinta li:nth-child(5n + 4) { background: #7a2040; }
-.cinta li:nth-child(5n) { background: var(--crema); color: #2a0e18; }
+/* letra translúcida; al cruzar el centro, una luz cálida llena cada palabra */
+.cinta { position: relative; border-block: 1px solid rgba(245, 239, 230, .12); padding: clamp(20px, 2.3vw, 36px) 0; -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.cinta li { position: relative; padding: 0 clamp(26px, 3.2vw, 54px); font: 500 clamp(27px, 3.5vw, 58px)/1.25 "Unbounded", var(--t); letter-spacing: -.035em; white-space: nowrap; color: rgba(245, 239, 230, .24); }
+.cinta li::after { content: ""; position: absolute; right: 0; top: 22%; bottom: 22%; width: 1px; background: rgba(245, 239, 230, .24); transform: rotate(16deg); }
+.cinta .luz { position: absolute; inset: 0; padding: inherit; -webkit-mask: linear-gradient(90deg, transparent 26%, #000 46%, #000 54%, transparent 74%); mask: linear-gradient(90deg, transparent 26%, #000 46%, #000 54%, transparent 74%); }
+.cinta .luz li { color: transparent; background: linear-gradient(180deg, #fffaf3 25%, #ffc9a0 62%, #e08aa1 95%); -webkit-background-clip: text; background-clip: text; }
+.cinta .luz li::after { display: none; }
 
 /* Planes: iguales a los de alewox.com */
 #planes { --es-fondo: #0c0b0a; --es-tarjeta: #141011; --es-texto: #f4efe8; --es-gris: #a79c96; --es-linea: rgba(244, 239, 232, .1); --vino-2: #e08aa1; --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -316,7 +318,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   .portada { --alto: max(100svh, 177.8vw); --lap: 63svh; }
   .escena { top: calc(var(--lap) - var(--alto) * .66); aspect-ratio: 9 / 16; }
   .dicho { inset-inline: 20px; padding: 84px 0 11svh; justify-content: center; }
-  .portada h1 { font-size: min(21vw, 13svh); line-height: 1.06; white-space: normal; } .portada h1 .junta { display: block; }
+  .portada h1 { font-size: min(18vw, 8.6svh); line-height: 1.1; } .portada h1 .junta { display: block; } .portada h1 br { display: none; } .portada h1 .junta { display: block; }
   .botones { left: 20px; right: 20px; top: calc(var(--lap) - 3svh); translate: 0 -100%; grid-template-columns: auto 1fr; gap: 8px; }
   .botones .btn { padding: 0 16px; font-size: 14px; min-height: 50px; }
   .flota { right: 12px; bottom: 12px; }
@@ -360,7 +362,7 @@ details[open] > summary::after { transform: rotate(45deg); }
       <video class="aurora" muted loop playsinline preload="none" tabindex="-1"></video>
     </div>
     <div class="dicho">
-      <h1><span class="junta">Que te</span> <span class="junta">elijan</span> <span class="junta">a ti.</span></h1>
+      <h1><span class="junta">La era</span> <span class="junta">digital</span><br> <span class="junta">ya está</span> <span class="junta">aquí.</span></h1>
     </div>
     <div class="botones entra">
       <a class="btn claro" data-wa="Hola, quiero digitalizarme con Alewox" href="#">Platiquemos por WhatsApp</a>
@@ -497,7 +499,7 @@ if (!quieto) document.fonts.load('600 100px "Unbounded"').then(() => {
   lienzo.setAttribute("aria-hidden", "true");
   const pieza = (tipo, src) => { const x = gl.createShader(tipo); gl.shaderSource(x, src); gl.compileShader(x); gl.attachShader(prog, x); };
   /* en celular la aurora queda más abajo y el cielo es más negro: el vidrio se aclara */
-  const cel = matchMedia("(max-width: 699px)").matches, alto = cel ? ".64" : ".37", base = cel ? ".2" : ".1";
+  const cel = matchMedia("(max-width: 699px)").matches, alto = cel ? ".64" : ".37", base = cel ? ".36" : ".1";
   const prog = gl.createProgram();
   pieza(gl.VERTEX_SHADER, "attribute vec2 p; varying vec2 u; void main(){ u = vec2(p.x, 1. - p.y); gl_Position = vec4(p * 2. - 1., 0, 1); }");
   pieza(gl.FRAGMENT_SHADER, `precision highp float;
@@ -650,6 +652,12 @@ if (matchMedia("(max-width: 860px)").matches) {
 /* cinta: se repite para que nunca se corte */
 const tira = $(".cinta ul");
 [...tira.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); tira.append(c); });
+/* la capa de luz es la misma cinta encima, y las dos caminan exactamente juntas */
+if (!quieto) {
+  const luz = document.createElement("div"); luz.className = "luz"; luz.setAttribute("aria-hidden", "true"); luz.append(tira.cloneNode(true)); $(".cinta").append(luz);
+  const [a] = tira.getAnimations(), [b] = luz.firstChild.getAnimations();
+  if (a && b) a.startTime = b.startTime = document.timeline.currentTime;
+}
 
 /* asistente: contesta con la información de los planes. Si hay bot de n8n, su dirección va en BOT_URL */
 const BOT_URL = "";
