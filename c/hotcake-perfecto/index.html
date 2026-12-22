@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El hotcake perfecto</title>
+<meta name="description" content="Voltea el hotcake en el momento perfecto.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0B0A">
+<link rel="icon" href="../../img/logo.svg">
+<link rel="preload" href="../../fuentes/cabinet-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/entrada.webp" as="image">
+<script>try { if (sessionStorage.getItem("hc-entro")) document.documentElement.classList.add("ya"); sessionStorage.setItem("hc-entro", "1"); } catch {}</script>
+<style>
+@font-face { font-family: "Cabinet"; src: url(../../fuentes/cabinet-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url(../../fuentes/satoshi-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url(../../fuentes/satoshi-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Gambetta"; src: url(../../fuentes/gambetta-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Unbounded"; src: url(../../fuentes/unbounded.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root { --naranja: #FF7A3D; --crema: #F5EFE6; --vino: #2A0E18; --gris: #C9BDB2; --sale: cubic-bezier(.2, .8, .2, 1); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0C0B0A; color: var(--crema); font: 500 17px/1.4 "Satoshi", system-ui, sans-serif; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#lienzo { position: fixed; inset: 0; width: 100%; height: 100%; transition: opacity .28s; }
+#lienzo.corte { opacity: 0; }
+@media (min-aspect-ratio: 3/4) { #lienzo { left: 50%; right: auto; width: 75vh; translate: -50% 0; -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); } }
+/* respaldo si el celular no puede con el 3D */
+#plano { display: none; position: fixed; left: 50%; top: 48%; width: min(62vw, 290px); aspect-ratio: 1 / .8; translate: -50% -50%; border-radius: 50%; background: var(--c, #C27A33); box-shadow: inset 0 -14px 24px rgba(0, 0, 0, .3), 0 0 0 46px #1b1716, 0 0 0 54px #2c2523; transition: scale .4s; }
+.sin3d #plano { display: block; } .sin3d #lienzo { display: none; }
+body::before, body::after { content: ""; position: fixed; z-index: 1; inset: 0 0 auto; height: 42%; pointer-events: none; background: linear-gradient(rgba(12, 11, 10, .88), rgba(12, 11, 10, .55) 45%, transparent); }
+body::after { inset: auto 0 0; height: 44%; background: linear-gradient(transparent, rgba(16, 9, 10, .72) 50%, rgba(12, 11, 10, .94)); }
+.pant { position: fixed; z-index: 2; inset: 0; max-width: 520px; margin: auto; padding: max(34px, env(safe-area-inset-top)) 22px max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; text-align: center; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.pant.ve { opacity: 1; visibility: visible; transition: opacity .35s .05s; }
+.puesto { margin: 0 0 6px; color: var(--gris); font-weight: 700; } .puesto:empty { display: none; }
+h1, h2 { margin: 0; font-family: "Cabinet", system-ui, sans-serif; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 14.5vw, 68px); line-height: .94; }
+h1 em { display: block; font: italic 400 1.08em/.95 "Gambetta", Georgia, serif; letter-spacing: -.02em; color: var(--naranja); }
+h2 { font-size: clamp(28px, 8.4vw, 38px); line-height: 1.04; }
+p { margin: 0; } .pista { margin-bottom: 14px; font-size: 19px; }
+.btn { display: block; width: 100%; min-height: 64px; padding: 0 22px; border: 0; border-radius: 0; background: var(--naranja); color: #1a0d08; font: 700 20px "Satoshi", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; transition: transform .12s var(--sale), background .2s; }
+.btn:disabled { background: rgba(245, 239, 230, .16); color: var(--crema); cursor: default; }
+.btn:active:enabled { transform: scale(.975); background: #ff8f5a; }
+.btn.grande { min-height: 104px; font: 800 34px "Cabinet", system-ui, sans-serif; letter-spacing: -.03em; }
+.liga { background: none; border: 0; padding: 12px 8px; color: var(--crema); font: 500 15px "Satoshi", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(245, 239, 230, .4); cursor: pointer; }
+.firma { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 10px; font-size: 14px; color: var(--gris); } .firma a { color: inherit; padding: 12px 4px; }
+.tiempo { font: 700 clamp(54px, 18.5vw, 92px)/1 "Unbounded", system-ui, sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; } .tiempo small { font-size: .4em; font-weight: 500; letter-spacing: 0; margin-left: .12em; }
+.fin h2 { margin-top: 10px; } .fin .dice { margin: 8px auto 0; max-width: 30ch; font-size: 18px; color: #E4DAD0; text-wrap: balance; }
+.gana .tiempo { color: var(--naranja); }
+.ve .tiempo { animation: cae .5s var(--sale) both; } .ve h2 { animation: cae .5s .08s var(--sale) both; } .ve .dice { animation: cae .5s .16s var(--sale) both; }
+@keyframes cae { from { opacity: 0; transform: translateY(16px); } }
+/* boleto del premio: la hora corre y el brillo se mueve, así una captura vieja no pasa */
+.boleto { position: relative; overflow: hidden; margin-bottom: 10px; padding: 13px 16px 12px; background: var(--crema); color: #1d0f12; }
+.boleto::after { content: ""; position: absolute; inset: -40% auto -40% -30%; width: 34%; rotate: 18deg; background: linear-gradient(90deg, transparent, rgba(255, 122, 61, .6), rgba(255, 214, 170, .8), transparent); mix-blend-mode: multiply; animation: brilla 2.2s linear infinite; pointer-events: none; }
+@keyframes brilla { to { left: 125%; } }
+.boleto b { display: block; font: 700 clamp(24px, 7.6vw, 32px)/1.1 "Unbounded", system-ui, sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .boleto span { font-size: 15px; }
+.boleto strong { display: block; margin-bottom: 4px; font-size: 17px; }
+.boleto.listo { opacity: .55; } .boleto.listo::after { display: none; }
+.entrega { position: relative; overflow: hidden; width: 100%; min-height: 52px; border: 1px solid rgba(245, 239, 230, .45); background: rgba(12, 11, 10, .5); color: var(--crema); font: 700 16px "Satoshi", system-ui, sans-serif; cursor: pointer; touch-action: none; -webkit-touch-callout: none; }
+.entrega::before { content: ""; position: absolute; inset: 0; background: rgba(255, 122, 61, .55); transform: scaleX(0); transform-origin: 0 50%; transition: transform .2s; } .entrega.va::before { transform: scaleX(1); transition: transform 1.2s linear; } .entrega span { position: relative; }
+#son { position: fixed; z-index: 3; right: max(10px, calc(50vw - 260px)); top: max(10px, env(safe-area-inset-top)); width: 48px; height: 48px; padding: 12px; border: 0; background: none; color: var(--gris); cursor: pointer; } #son svg { width: 24px; height: 24px; display: block; } #son[aria-pressed="false"] .onda { display: none; } #son[aria-pressed="true"] .tacha { display: none; }
+#volver { position: fixed; z-index: 3; left: max(10px, calc(50vw - 260px)); top: max(10px, env(safe-area-inset-top)); width: 48px; height: 48px; padding: 12px; color: var(--crema); } #volver svg { width: 24px; height: 24px; display: block; }
+/* al llegar se ve un momento la entrada de alewox.com y luego se abre el juego */
+#entrada { position: fixed; z-index: 9; inset: 0; background: #0C0B0A url(media/entrada.webp) center top / cover no-repeat; animation: pasa .7s 1.7s cubic-bezier(.6, 0, .3, 1) both; }
+@keyframes pasa { to { opacity: 0; visibility: hidden; transform: scale(1.14); } }
+.ya #entrada { display: none; } @media (min-aspect-ratio: 3/4) { #entrada { display: none; } }
+:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+[hidden] { display: none !important; }
+@media (max-height: 620px) { .pant { padding-top: 14px; padding-bottom: 8px; } h1 { font-size: 44px; } .tiempo { font-size: 52px; } h2 { font-size: 27px; } .fin .dice { font-size: 16px; } .btn { min-height: 54px; } .btn.grande { min-height: 88px; } .pista { font-size: 17px; margin-bottom: 10px; } .firma a, .liga { padding-block: 8px; } }
+@media (prefers-reduced-motion: reduce) { .ve .tiempo, .ve h2, .ve .dice { animation: none; } @keyframes pasa { to { opacity: 0; visibility: hidden; } } }
+</style>
+</head>
+<body>
+<canvas id="lienzo" aria-hidden="true"></canvas><div id="plano" aria-hidden="true"></div>
+<div id="entrada" aria-hidden="true"></div>
+<a id="volver" href="../../" aria-label="Ir a la página de Alewox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4.5M11 5l-7 7 7 7"/></svg></a>
+<button id="son" type="button" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="onda" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="tacha" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+
+<main>
+  <section class="pant ve" id="inicio">
+    <div><p class="puesto"></p><h1>El hotcake <em>perfecto</em></h1></div>
+    <div>
+      <p class="pista">Voltéalo en el momento perfecto</p>
+      <button class="btn" id="empezar" type="button" disabled>Calentando el sartén</button>
+      <button class="liga" id="verPremio" type="button" hidden>Ver mi premio de hoy</button>
+      <p class="firma"><a href="https://alewox.com/">Hecho por Alewox</a></p>
+    </div>
+  </section>
+  <section class="pant" id="juego" aria-label="Jugando"><div></div><button class="btn grande" id="vuelta" type="button">Dar vuelta</button></section>
+  <section class="pant fin" id="fin" aria-live="polite">
+    <div><p class="tiempo"><span id="seg"></span><small>s</small></p><h2 id="titulo"></h2><p class="dice" id="dice"></p></div>
+    <div>
+      <div id="premio" hidden>
+        <div class="boleto"><strong>Se cobra solo en el puesto, hoy</strong><b id="hora"></b><span id="fecha"></span></div>
+        <button class="entrega" id="entrega" type="button"><span>Puesto: mantén presionado al entregar</span></button>
+      </div>
+      <button class="btn" id="otra" type="button">Intenta otra vez</button>
+      <p class="firma"><a href="https://alewox.com/muestra/">¿Quieres un juego para tu negocio?</a><a href="https://alewox.com/">Hecho por Alewox</a></p>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { crea } from "./escena-blender.js";
+
+/* ---- Lo que se puede cambiar ---- */
+const PUESTO = "";        /* nombre del puesto; vacío = no sale */
+const PERFECTO = 10;      /* segundo en que se gana */
+const MARGEN = .05;       /* cuánto se perdona, arriba o abajo */
+const CORTE = 5;          /* el "día" del premio cambia a las 5 am, por si el puesto cierra tarde */
+/* --------------------------------- */
+
+const $ = (s) => document.querySelector(s), mezcla = (a, b, t) => a + (b - a) * t, tope = (x) => Math.max(0, Math.min(1, x)), suave = (x) => { x = tope(x); return x * x * (3 - 2 * x); };
+const VIERTE = 2300, INCLINA = 1300, VOLTEA = 950, LADO = .66;
+const guarda = { lee(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, pon(k, x) { try { localStorage.setItem(k, JSON.stringify(x)); } catch {} } };
+$(".puesto").textContent = PUESTO;
+
+/* se juega y se gana desde cualquier lugar; el premio se cobra solo en el puesto. El QR trae ?puesto, que se quita de la dirección */
+if (location.search) history.replaceState(null, "", location.pathname);
+const dia = () => { const d = new Date(Date.now() - CORTE * 36e5); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const premioHoy = () => { const p = guarda.lee("hc-premio"); return p && p.dia === dia() ? p : null; };
+
+let esc = crea($("#lienzo")), v = esc.v, listo = false;
+/* respaldo: si el hotcake de Blender no carga (internet lento), entra el dibujado con código */
+const respaldo = async () => {
+  if (listo) return; listo = true; const viejo = $("#lienzo"), nuevo = viejo.cloneNode(); viejo.replaceWith(nuevo);
+  try { const m = await import("./escena.js"); esc = m.crea(nuevo); } catch { esc = { ok: false, v: { uR: 1.08, uPhi: Math.PI, uBot: 10 } }; }
+  v = esc.v; v.uCam = LADO; v.uCy = ALTO.inicio; if (!esc.ok) document.body.classList.add("sin3d"); prepara();
+};
+const prepara = () => { listo = true; const b = $("#empezar"); b.disabled = false; b.textContent = "Empezar"; };
+esc.listo.then(() => { if (!listo) prepara(); }, respaldo); setTimeout(respaldo, 15000);
+let estado = "inicio", t0 = 0, tv = 0, seg = 0, cyA = 0;
+const pantalla = (id) => document.querySelectorAll(".pant").forEach((p) => p.classList.toggle("ve", p.id === id));
+/* altura de la escena en cada pantalla (0 abajo, 1 arriba) */
+const ALTO = { inicio: .5, vierte: .54, cocina: .56, voltea: .54, fin: .5 };
+
+/* ---- sonido: chisporroteo hecho con ruido ---- */
+let audio, sarten, suena = guarda.lee("hc-sonido") !== false;
+const prende = () => {
+  if (!audio) try {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    const n = audio.sampleRate * 3, b = audio.createBuffer(1, n, audio.sampleRate), d = b.getChannelData(0);
+    let gota = 0; for (let i = 0; i < n; i++) { if (Math.random() < .0009) gota = .4 + Math.random() * .6; gota *= .994; d[i] = (Math.random() * 2 - 1) * (.16 + gota); }
+    const f = audio.createBufferSource(); f.buffer = b; f.loop = true; const h = audio.createBiquadFilter(); h.type = "highpass"; h.frequency.value = 2600;
+    sarten = audio.createGain(); sarten.gain.value = 0; f.connect(h).connect(sarten).connect(audio.destination); f.start();
+  } catch {}
+  audio?.resume?.();
+};
+const volumen = (x) => { if (sarten) sarten.gain.setTargetAtTime(suena ? x : 0, audio.currentTime, .18); };
+const golpe = () => { if (!audio || !suena) return; const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(48, t + .16); g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .25); };
+const son = $("#son"); son.setAttribute("aria-pressed", suena);
+son.onclick = () => { suena = !suena; guarda.pon("hc-sonido", suena); son.setAttribute("aria-pressed", suena); if (suena) prende(); volumen(estado === "cocina" ? .13 : 0); };
+
+/* ---- juego ---- */
+const empieza = () => {
+  if (estado === "vierte" || estado === "cocina" || estado === "corte") return;
+  if (!listo) return;
+  prende(); esc.despierta?.(); estado = "corte"; pantalla(""); $("#lienzo").classList.add("corte");
+  setTimeout(() => {
+    Object.assign(v, { uCam: 0, uCook: 0, uBot: 0, uR: 0, uPour: 0, uLad: 0, uLift: 0, uPhi: 0, uGana: 0, uHumo: 0, uCy: ALTO.vierte });
+    esc.vierte?.(); estado = "vierte"; tv = performance.now(); $("#lienzo").classList.remove("corte");
+  }, 290);
+};
+const voltea = (cuando) => {
+  if (estado !== "cocina") return;
+  /* se cuenta el momento del toque, no el del siguiente cuadro de la pantalla */
+  const ya = performance.now(); if (!(Math.abs(ya - cuando) < 1000)) cuando = ya;
+  seg = Math.max(0, Math.round((cuando - t0) / 10) / 100); estado = "voltea"; tv = ya; cyA = v.uCy; esc.voltea?.(seg);
+  pantalla(""); navigator.vibrate?.(25); volumen(.05);
+};
+const resultado = () => {
+  estado = "fin"; esc.quieto?.(seg); golpe(); navigator.vibrate?.(40); volumen(.05); setTimeout(() => estado === "fin" && volumen(0), 2600);
+  const falta = Math.round((PERFECTO - seg) * 100) / 100, gano = Math.abs(falta) <= MARGEN + 1e-9;
+  let premio = false, titulo = "Hotcake perfecto", dice;
+  if (!gano) { titulo = falta > 0 ? "Te faltó" : "Te pasaste"; dice = falta > 0 ? `Te quedaste a ${falta.toFixed(2)} s` : `Por ${(-falta).toFixed(2)} s`; }
+  else {
+    const p = premioHoy();
+    if (!p) { guarda.pon("hc-premio", { dia: dia(), seg, a: Date.now(), dado: false }); premio = true; }
+    else if (!p.dado) premio = true;
+    else dice = "Tu premio de hoy ya se entregó. Mañana puedes ganar otro";
+  }
+  muestra(seg, titulo, dice, gano, premio);
+};
+const PREMIO = "Ganaste media orden extra de hotcakecitos con todo lo que quieras";
+const muestra = (s, titulo, dice, gano, premio) => {
+  $("#seg").textContent = s.toFixed(2); $("#titulo").textContent = titulo; $("#dice").textContent = premio ? PREMIO : dice;
+  $("#fin").classList.toggle("gana", gano); $("#premio").hidden = !premio; $("#otra").hidden = premio; $("#otra").textContent = gano ? "Jugar otra vez" : "Intenta otra vez";
+  $(".boleto").classList.remove("listo"); $("#entrega").hidden = false; reloj(); pantalla("fin");
+};
+const hora = new Intl.DateTimeFormat("es-MX", { hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }), fecha = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const reloj = () => { const d = new Date(); $("#hora").textContent = hora.format(d); $("#fecha").textContent = fecha.format(d); };
+setInterval(() => { if (!$("#premio").hidden && !$(".boleto").matches(".listo")) reloj(); }, 250);
+
+/* el botón de regresar del celular lleva a la página de Alewox, no cierra todo */
+addEventListener("click", () => { if (!history.state?.juego) { history.replaceState({ entrada: 1 }, ""); history.pushState({ juego: 1 }, ""); } }, { once: true });
+addEventListener("popstate", (e) => { if (e.state?.entrada) location.replace("../../"); });
+$("#empezar").onclick = empieza; $("#otra").onclick = empieza;
+const bv = $("#vuelta");
+bv.addEventListener("pointerdown", (e) => { if (e.isPrimary && e.button === 0) voltea(e.timeStamp); });
+bv.addEventListener("click", (e) => { if (!e.detail) voltea(e.timeStamp); }); /* teclado y lectores de pantalla */
+
+/* premio guardado: si se cierra la página sin cobrar, se puede volver a ver */
+const revisa = () => { const p = premioHoy(); $("#verPremio").hidden = !(p && !p.dado); };
+$("#verPremio").onclick = () => { const p = premioHoy(); if (p && !p.dado) { estado = "fin"; esc.quieto?.(p.seg); muestra(p.seg, "Hotcake perfecto", "", true, true); } else revisa(); };
+revisa();
+const en = $("#entrega"); let ht;
+const suelta = () => { cancelAnimationFrame(ht); en.classList.remove("va"); };
+/* cuenta cuadro por cuadro: si la pantalla se congela, no se cobra solo */
+const aprieta = () => { suelta(); en.classList.add("va"); let lleva = 0, a = 0; const paso = (t) => { if (a) lleva += Math.min(120, t - a); a = t; if (lleva >= 1200) entrega(); else ht = requestAnimationFrame(paso); }; ht = requestAnimationFrame(paso); };
+const entrega = () => { suelta(); guarda.pon("hc-premio", { ...premioHoy(), dia: dia(), dado: true }); navigator.vibrate?.(60); $(".boleto").classList.add("listo"); en.hidden = true; $("#dice").textContent = "Premio entregado. Provecho"; $("#otra").hidden = false; revisa(); };
+en.addEventListener("pointerdown", aprieta);
+for (const n of ["pointerup", "pointercancel", "pointerleave"]) en.addEventListener(n, suelta);
+en.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.repeat) aprieta(); }); en.addEventListener("keyup", suelta);
+en.addEventListener("contextmenu", (e) => e.preventDefault());
+
+/* si se sale a media cocción, esa vuelta no cuenta */
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { audio?.suspend?.(); return; }
+  if (suena) audio?.resume?.();
+  if (estado === "cocina" || estado === "vierte") { volumen(0); estado = "inicio"; esc.quieto?.(10); Object.assign(v, { uCam: LADO, uCook: 10, uBot: 10, uR: 1.08, uPour: 0, uLad: 1, uLift: 0, uPhi: Math.PI, uGana: 1, uHumo: 1, uCy: ALTO.inicio }); revisa(); pantalla("inicio"); }
+});
+
+const TONOS = [[0, 240, 208, 146], [5, 235, 184, 105], [10, 190, 104, 38], [13, 92, 44, 18], [16, 24, 16, 13]];
+const tono = (s) => { let i = 0; while (i < 3 && s > TONOS[i + 1][0]) i++; const a = TONOS[i], b = TONOS[i + 1], t = tope((s - a[0]) / (b[0] - a[0])); return `rgb(${[1, 2, 3].map((k) => Math.round(mezcla(a[k], b[k], t)))})`; };
+const cuadro = (marca) => {
+  requestAnimationFrame(cuadro);
+  const ya = performance.now(); v.uT = (marca / 1000) % 1000;
+  if (estado === "vierte") {
+    const x = (ya - tv) / VIERTE;
+    v.uPour = suave((x - .1) / .08) * (1 - suave((x - .9) / .1)); v.uR = 1.08 * Math.sqrt(tope((x - .16) / .82)) * (1 - .06 * (1 - tope(x)));
+    if (esc.blender ? esc.acabo : x >= 1) { /* terminó de caer la masa: aquí arranca el reloj */
+      t0 = ya; estado = "cocina"; v.uPour = 0; v.uR = 1.08; pantalla("juego"); volumen(.13); navigator.vibrate?.(15);
+    }
+  }
+  if (estado === "cocina") {
+    const s = (ya - t0) / 1000, k = suave((ya - t0) / INCLINA);
+    v.uCam = LADO * k; v.uLad = tope(s / .75); v.uCy = mezcla(ALTO.vierte, ALTO.cocina, k); v.uCook = v.uBot = Math.min(s, 18); v.uHumo = tope(s / 2.5); esc.cocina?.(s);
+    if (s > 25) voltea(ya);
+  }
+  if (estado === "voltea") {
+    const x = tope((ya - tv) / VOLTEA); v.uCam += (LADO - v.uCam) * .2; v.uLad = 1;
+    v.uPhi = Math.PI * suave(x * 1.04); v.uLift = 5.6 * x * (1 - x); v.uCy = mezcla(cyA, ALTO.fin, suave(x)); v.uCook = v.uBot = Math.min(seg, 18);
+    if (esc.blender ? esc.acabo : x >= 1) { v.uPhi = Math.PI; v.uLift = 0; resultado(); tv = ya; }
+  }
+  if (estado === "fin" && $("#fin").matches(".gana")) v.uGana = Math.max(v.uGana, suave((ya - tv - 150) / 1100));
+  const sinMover = estado === "inicio" || (estado === "cocina" && ya - t0 > INCLINA) || (estado === "fin" && (v.uGana === 0 || v.uGana === 1));
+  if (esc.ok) esc.pinta(marca, sinMover); else { document.body.classList.add("sin3d"); $("#plano").style.setProperty("--c", tono(v.uBot)); $("#plano").style.scale = `${v.uR / 1.08} ${v.uR / 1.08 * Math.max(.05, Math.abs(Math.cos(v.uPhi)))}`; }
+};
+requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>
