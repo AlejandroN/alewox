@@ -98,46 +98,47 @@ video.aurora { opacity: 0; transition: opacity .8s; } video.aurora.lista { opaci
 
 /* ---------- Secciones ---------- */
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-.sec { padding: clamp(88px, 11vw, 168px) clamp(20px, 3.4vw, 56px); }
-h2 { margin: 0; font-family: var(--t); font-weight: 800; font-size: clamp(42px, 7vw, 112px); line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
+.sec { --lado: max(clamp(20px, 3.4vw, 56px), calc((100vw - 1240px) / 2)); padding: clamp(80px, 8vw, 128px) var(--lado); }
+#hacemos { overflow-x: clip; }
+h2 { margin: 0; font-family: var(--t); font-weight: 800; font-size: clamp(42px, 5vw, 80px); line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
 h2 .acento { letter-spacing: -.015em; }
 .bajada { margin: 22px 0 0; max-width: 54ch; color: #D6CDC3; font-size: clamp(17px, 1.4vw, 20px); }
 h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
 
 /* Qué hacemos: mosaico */
-.mosaico { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
-.pieza { position: relative; overflow: hidden; background: var(--tarjeta); height: clamp(420px, 44vw, 660px); isolation: isolate; }
-.p-web { grid-column: span 8; } .p-chat { grid-column: span 4; }
-.p-foto { grid-column: span 7; } .p-tool { grid-column: span 5; }
-.pieza > img, .pieza .capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pieza figcaption { position: absolute; z-index: 3; inset: auto 0 0; padding: 120px clamp(18px, 2vw, 32px) clamp(18px, 2vw, 30px); background: linear-gradient(transparent, rgba(12, 11, 10, .92) 72%); }
-.pieza h3 { font-size: clamp(26px, 2.7vw, 42px); }
-.pieza figcaption p { margin: 8px 0 0; color: #D6CDC3; max-width: 44ch; text-wrap: balance; }
+.mosaico { margin-top: clamp(32px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pieza { --m: clamp(220px, 20.5vw, 310px); position: relative; overflow: hidden; background: var(--tarjeta); padding-top: var(--m); isolation: isolate; }
+.pieza > img, .pieza .capa { position: absolute; inset: 0 0 auto; width: 100%; height: var(--m); object-fit: cover; }
+.p-web > img { object-position: 50% 0; }
+.pieza figcaption { position: relative; z-index: 3; height: 100%; padding: 22px 26px 26px; background: var(--tarjeta); }
+.pieza h3 { font-size: clamp(26px, 2.2vw, 32px); }
+.pieza figcaption p { margin: 10px 0 0; color: var(--crema); font-size: clamp(18px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; max-width: 46ch; text-wrap: balance; }
 .pieza .capa { --x: 50%; --y: 50%; clip-path: circle(0% at var(--x) var(--y)); transition: clip-path .8s cubic-bezier(.4, 0, .2, 1); }
-.pieza.activa .capa { clip-path: circle(150% at var(--x) var(--y)); transition: clip-path 1.5s cubic-bezier(.45, 0, .2, 1); }
+.pieza.activa .capa { clip-path: circle(150% at var(--x) var(--y)); transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1); }
 /* acercamiento suave hacia donde está el cursor: no tapa nada */
 .pieza > img { transform-origin: var(--x, 50%) var(--y, 50%); }
-.pieza > img:first-child { transition: scale 1.8s var(--sale); }
+.pieza > img:first-child { transition: scale 3s var(--sale); }
+.pieza { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pieza.salto > * { transition: none !important; }
 .pieza > img.capa { transition: clip-path .8s cubic-bezier(.4, 0, .2, 1), scale 1.8s var(--sale); }
-.pieza.activa > img.capa { transition: clip-path 1.5s cubic-bezier(.45, 0, .2, 1), scale 2.4s var(--sale); }
+.pieza.activa > img.capa { transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1), scale 4.2s var(--sale); }
 .pieza.activa > img { scale: 1.07; }
 /* la página de ejemplo entra de cerca y se acomoda completa, para no cortarle la orilla */
 .p-web > img.capa { scale: 1.14; } .p-web.activa > img.capa { scale: 1; }
 /* luz que sigue al cursor y orilla encendida */
 .pieza::after { content: ""; position: absolute; z-index: 4; inset: 0; pointer-events: none; border: 2px solid var(--naranja); opacity: 0; transition: opacity .35s; -webkit-mask: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%); mask: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%); }
-.pieza.activa::after { opacity: 1; }
+.pieza.elegida::after, .pieza.activa::after { opacity: 1; }
 .pista { display: none; color: var(--crema); }
 @media (hover: hover) { .pista { display: inline; } }
 
 /* conversación que se escribe sola */
-.p-chat { background: linear-gradient(200deg, #3d1528, var(--vino) 45%, var(--tarjeta)); }
-.platica { position: absolute; inset: clamp(18px, 2vw, 30px) clamp(16px, 1.8vw, 28px) 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; font-size: 15px; line-height: 1.4; }
+.p-chat { background: linear-gradient(200deg, #4a1a31, var(--vino)); }
+.platica { position: absolute; inset: 0 0 auto; height: var(--m); padding: 20px 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; font-size: 15px; line-height: 1.4; }
 .platica span { max-width: 84%; padding: 10px 14px; background: rgba(245, 239, 230, .1); align-self: flex-start; }
 .platica .yo { align-self: flex-end; background: var(--naranja); color: var(--vino); font-weight: 500; }
 .platica .nuevo { animation: llega .45s var(--sale); }
 @keyframes llega { from { opacity: 0; transform: translateY(12px); } }
 
-.p-chat figcaption { padding-top: 34px; background: none; }
 .platica .puntos { display: flex; gap: 5px; padding: 15px 16px; }
 .platica .puntos i { width: 7px; height: 7px; border-radius: 50%; background: rgba(245, 239, 230, .6); }
 
@@ -149,7 +150,7 @@ h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em
 .tablero dt { font-weight: 500; } .tablero dd { margin: 0; color: #6b5a50; font-variant-numeric: tabular-nums; }
 
 /* cinta: corre de izquierda a derecha */
-.cinta { margin: clamp(28px, 3.4vw, 52px) calc(clamp(20px, 3.4vw, 56px) * -1) 0; overflow: hidden; }
+.cinta { margin: clamp(28px, 3.4vw, 52px) calc(var(--lado) * -1) 0; overflow: hidden; }
 .cinta ul { margin: 0; padding: 0; list-style: none; display: flex; width: max-content; animation: corre 48s linear infinite; }
 @keyframes corre { from { transform: translateX(-50%); } }
 /* letra translúcida; al cruzar el centro, una luz cálida llena cada palabra */
@@ -159,6 +160,8 @@ h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em
 .cinta .luz { position: absolute; inset: 0; padding: inherit; -webkit-mask: linear-gradient(90deg, transparent 26%, #000 46%, #000 54%, transparent 74%); mask: linear-gradient(90deg, transparent 26%, #000 46%, #000 54%, transparent 74%); }
 .cinta .luz li { color: transparent; background: linear-gradient(180deg, #fffaf3 25%, #ffc9a0 62%, #e08aa1 95%); -webkit-background-clip: text; background-clip: text; }
 .cinta .luz li::after { display: none; }
+.cinta.dedo { touch-action: pan-y; -webkit-user-select: none; user-select: none; } .cinta.dedo ul { animation: none; will-change: transform; }
+.cinta.dedo li { color: #6f5f5c; transition: color .5s; } .cinta.dedo li.viva { color: #ffdcc0; }
 
 /* Planes: iguales a los de alewox.com */
 #planes { --es-fondo: #0c0b0a; --es-tarjeta: #141011; --es-texto: #f4efe8; --es-gris: #a79c96; --es-linea: rgba(244, 239, 232, .1); --vino-2: #e08aa1; --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -304,11 +307,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   .menu { grid-template-columns: 1fr auto auto; gap: 8px; } .menu nav { display: none; }
   .abre { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--crema); font: 700 15px var(--c); cursor: pointer; }
   .mosaico { gap: 4px; }
-  .p-web, .p-chat, .p-foto, .p-tool { grid-column: 1 / -1; }
-  .pieza { height: min(118vw, 560px); }
-  .p-web { height: auto; }
-  .p-web > img { position: relative; height: auto; aspect-ratio: 1180 / 820; } .p-web > .capa.capa { position: absolute; bottom: auto; height: auto; }
-  .p-web figcaption { position: relative; padding-top: 18px; background: var(--tarjeta); }
+  .pieza { --m: 32vw; }
   .es-planes { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
   .es-plan.pro { order: -1; }
   .dudas { grid-template-columns: minmax(0, 1fr); }
@@ -344,13 +343,11 @@ details[open] > summary::after { transform: rotate(45deg); }
   .bajada { margin-top: 12px; font-size: 15px; }
   /* servicios de dos en dos: muestra arriba, texto abajo */
   .mosaico { margin-top: 24px; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .p-web, .p-chat, .p-foto, .p-tool { grid-column: auto; }
-  .pieza, .p-web { --m: calc((50vw - 20px) * .76); height: auto; padding-top: var(--m); background: var(--tarjeta); }
-  .pieza > img, .pieza .capa, .p-web > img, .p-web > .capa.capa { position: absolute; inset: 0 0 auto; width: 100%; height: var(--m); aspect-ratio: auto; }
-  .pieza figcaption, .p-web figcaption, .p-chat figcaption { position: relative; inset: auto; padding: 12px 12px 14px; background: var(--tarjeta); }
-  .pieza h3 { font-size: 16.5px; }
-  .pieza figcaption p { margin-top: 5px; font-size: 13px; line-height: 1.4; text-wrap: pretty; }
-  .platica { inset: 0 0 auto; height: var(--m); padding: 8px; gap: 4px; font-size: 11px; line-height: 1.3; background: linear-gradient(200deg, #4a1a31, var(--vino)); }
+  .pieza { --m: calc((50vw - 20px) * .76); }
+  .pieza figcaption { padding: 12px 12px 14px; }
+  .pieza h3 { font-size: 17px; }
+  .pieza figcaption p { margin-top: 6px; font-size: 14px; line-height: 1.35; text-wrap: pretty; }
+  .platica { padding: 8px; gap: 4px; font-size: 11px; line-height: 1.3; background: linear-gradient(200deg, #4a1a31, var(--vino)); }
   .platica span { padding: 5px 8px; } .platica .puntos { padding: 7px 8px; gap: 3px; } .platica .puntos i { width: 5px; height: 5px; }
   .tablero { padding: 10px 11px; gap: 3px; overflow: hidden; } .tablero b { font-size: 13px; line-height: 1.2; }
   .tablero dl div { padding: 4px 0; gap: 6px; font-size: 10.5px; line-height: 1.3; }
@@ -388,7 +385,29 @@ details[open] > summary::after { transform: rotate(45deg); }
   .flota a, .flota button { height: 46px; font-size: 14px; padding: 0 14px; } .flota a { display: none; }
   .hoja { padding-top: 84px; } .hoja a { font-size: 32px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .entra, .platica .nuevo, .asis .m, .cinta ul, .fondo div, .es-planes .es-plan.pro { animation: none; } .pieza .capa.capa, .pieza > img { transition: none; } .cinta { overflow-x: auto; } }
+/* Sin cursor: orilla completa y una línea que marca cuánto falta para el siguiente */
+@media (hover: none) {
+  .pieza.activa .capa, .pieza.activa > img.capa { transition: clip-path 2.2s cubic-bezier(.45, 0, .3, 1), scale 2.8s var(--sale); }
+  .pieza::after { border-width: 1.5px; -webkit-mask: none; mask: none; }
+  .pieza::before { content: ""; position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--m) - 1px); height: 2px; background: var(--naranja); transform: scaleX(0); transform-origin: 0 50%; }
+  .pieza.elegida::before { animation: llena var(--dur, 5s) linear both; }
+  .pieza:active { opacity: .88; }
+}
+@keyframes llena { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 860px) {
+  /* menú: baja como cortina y las opciones suben una tras otra */
+  .hoja { clip-path: inset(0 0 0 0); transition: clip-path .45s var(--sale), visibility 0s; }
+  .hoja[hidden] { opacity: 1; clip-path: inset(0 0 100% 0); transition: clip-path .28s ease-in, visibility 0s .28s; }
+  .hoja a { border-bottom: 1px solid var(--linea); transition: transform .5s var(--sale), opacity .35s, color .15s; }
+  .hoja a:nth-child(1) { transition-delay: .06s; } .hoja a:nth-child(2) { transition-delay: .12s; } .hoja a:nth-child(3) { transition-delay: .18s; }
+  .hoja[hidden] a { opacity: 0; transform: translateY(26px); transition-delay: 0s; }
+  .hoja a:active { color: var(--naranja); transition-delay: 0s; }
+}
+@media (max-width: 699px) {
+  .es-plan.visto { animation: cambia .4s var(--sale); } .es-planes .es-plan.pro.visto { animation: cambia .4s var(--sale), fx-respira 4.5s ease-in-out .4s infinite; }
+}
+@keyframes cambia { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .hoja, .hoja a, .es-planes .es-plan.visto.visto { transition: none; animation: none; } html { scroll-behavior: auto; } .entra, .platica .nuevo, .asis .m, .cinta ul, .fondo div, .es-planes .es-plan.pro { animation: none; } .pieza .capa.capa, .pieza > img { transition: none; } .cinta { overflow-x: auto; } }
 </style>
 </head>
 <body>
@@ -431,7 +450,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 
   <section class="sec" id="hacemos">
     <h2>Todo lo digital, <span class="acento">resuelto.</span></h2>
-    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Pasa el cursor y mira cómo cambia.</span></p>
+    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Pasa el cursor o haz clic y mira cómo cambia.</span></p>
     <div class="mosaico">
       <figure class="pieza p-web" style="margin:0">
         <img src="img/casa-foto.webp" alt="Foto de una casa en el desierto" loading="lazy"><img class="capa" src="img/casa-pagina.webp" alt="La misma casa convertida en página web" loading="lazy">
@@ -530,7 +549,7 @@ const menu = document.querySelector(".menu");
 const alBajar = () => menu.classList.toggle("abajo", scrollY > 40);
 addEventListener("scroll", alBajar, { passive: true }); alBajar();
 
-const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, TACTIL = matchMedia("(hover: none)").matches;
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 
 /* aurora: la foto sale primero; el video entra encima cuando ya corre y se detiene si no se ve */
@@ -638,6 +657,7 @@ if (!quieto) document.fonts.load('600 100px "Unbounded"').then(() => {
     const de = video.matches(".lista") && video.readyState > 1 ? video : foto;
     if (de === foto && !(foto.complete && foto.naturalWidth)) return;
     gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, de);
+    if (TACTIL) { mx = .5 + .75 * Math.sin((ahora - inicio) / 1700); my = -.2 + .5 * Math.sin((ahora - inicio) / 2600); }
     lx += (mx - lx) * .08; ly += (my - ly) * .08;
     gl.uniform2f(uLuz, lx, ly); gl.uniform1f(uT, (ahora - inicio) / 1000);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -658,7 +678,7 @@ abre.onclick = () => ponHoja(hoja.hidden);
 hoja.onclick = (e) => { if (e.target.closest("a")) ponHoja(false); };
 matchMedia("(min-width: 861px)").addEventListener("change", (e) => e.matches && ponHoja(false));
 
-/* mosaico: quieto hasta que el cursor entra; el cambio nace donde entró. En celular se activa el que está en medio de la pantalla */
+/* mosaico: al poner el cursor solo se enciende la orilla; tras la ESPERA, el cambio nace donde está el cursor. En celular se activa el que está en medio de la pantalla */
 const PLATICA = [["yo", "Hola, ¿tienen cita mañana?"], ["", "¡Hola! Sí. ¿Qué te vas a hacer?"], ["yo", "Corte y peinado"], ["", "Tengo mañana a las 12:30 o a las 4:00"], ["yo", "12:30"], ["", "Listo, quedaste mañana a las 12:30. Te aviso un día antes."]];
 const platica = $(".platica"), PASO = 800;
 const burbuja = ([q, t], nuevo) => { const b = document.createElement("span"); b.className = q + (nuevo ? " nuevo" : ""); b.textContent = t; platica.append(b); };
@@ -667,31 +687,51 @@ const sigue = (n) => { if (n < PLATICA.length) { burbuja(PLATICA[n], !quieto); r
 const reposo = () => { platica.replaceChildren(); burbuja(PLATICA[0]); const b = document.createElement("span"); b.className = "puntos"; b.innerHTML = "<i></i><i></i><i></i>"; platica.append(b); };
 reposo();
 const donde = (p, e) => { const c = p.getBoundingClientRect(); return [e.clientX - c.left + "px", e.clientY - c.top + "px"]; };
+let presenta;
+const ESPERA = 2000, DURA = quieto ? 0 : TACTIL ? 2200 : 3500, estado = new Map();
 const activa = (p, e) => {
-  const capa = $(".capa", p), chat = p.matches(".p-chat");
-  if (capa && e && !capa.getAnimations().length) {
-    const [x, y] = donde(p, e);
-    capa.style.transition = "none"; for (const c of [capa, p]) { c.style.setProperty("--x", x); c.style.setProperty("--y", y); }
-    capa.getBoundingClientRect(); capa.style.transition = "";
+  const capa = $(".capa", p), x = estado.get(p);
+  clearTimeout(x.espera); clearTimeout(x.fin);
+  if (capa) {
+    /* se cierra de golpe, se coloca el punto de inicio y de ahí abre */
+    p.classList.add("salto"); p.classList.remove("activa");
+    if (e) { const [a, b] = donde(p, e); for (const c of [capa, p]) { c.style.setProperty("--x", a); c.style.setProperty("--y", b); } }
+    getComputedStyle(capa).clipPath; p.classList.remove("salto"); getComputedStyle(capa).clipPath;
+    x.corre = true; x.fin = setTimeout(() => { x.corre = false; }, DURA);
   }
   p.classList.add("activa");
-  if (chat) { clearTimeout(reloj); platica.replaceChildren(); sigue(0); }
+  if (p.matches(".p-chat")) { clearTimeout(reloj); platica.replaceChildren(); sigue(0); }
 };
 const apaga = (p) => {
-  p.classList.remove("activa");
+  const x = estado.get(p); clearTimeout(x.espera); clearTimeout(x.fin); x.corre = false;
+  p.classList.remove("activa", "elegida");
   if (p.matches(".p-chat")) { clearTimeout(reloj); reposo(); }
 };
-$$(".pieza").forEach((p) => {
-  p.addEventListener("pointerenter", (e) => { if (e.pointerType === "touch") return; activa(p, e); });
-  p.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
-    const [x, y] = donde(p, e); p.style.setProperty("--mx", x); p.style.setProperty("--my", y);
+$$(".pieza").forEach((p, n) => {
+  const x = { corre: false }; estado.set(p, x);
+  const sigueCursor = (e) => { x.cursor = { clientX: e.clientX, clientY: e.clientY }; const [a, b] = donde(p, e); p.style.setProperty("--mx", a); p.style.setProperty("--my", b); };
+  p.addEventListener("pointerenter", (e) => {
+    if (TACTIL || e.pointerType === "touch") return;
+    sigueCursor(e); p.classList.add("elegida");
+    clearTimeout(x.espera); x.espera = setTimeout(() => activa(p, x.cursor), ESPERA);
   });
-  p.addEventListener("pointerleave", (e) => { if (e.pointerType === "touch") return; apaga(p); });
+  p.addEventListener("pointermove", (e) => { if (!TACTIL && e.pointerType !== "touch") sigueCursor(e); });
+  p.addEventListener("pointerleave", (e) => { if (!TACTIL && e.pointerType !== "touch") apaga(p); });
+  /* a media animación el clic no hace nada; ya que terminó, la repite */
+  p.addEventListener("click", (e) => { if (x.corre) return; if (presenta) presenta(n, e.detail ? e : undefined); else activa(p, e); });
 });
-if (matchMedia("(hover: none)").matches) {
-  const medio = new IntersectionObserver((xs) => xs.forEach(({ target: p, isIntersecting: si }) => si ? activa(p) : apaga(p)), { rootMargin: "-36% 0px -36% 0px" });
-  $$(".pieza").forEach((p) => medio.observe(p));
+/* celular: sin cursor, los cuadros se presentan solos, uno a la vez, mientras están en pantalla; al tocar uno, le toca a ese */
+if (TACTIL && !quieto) {
+  const fila = $$(".pieza"); let turno = 0, reloj2;
+  presenta = (n, e) => {
+    clearTimeout(reloj2); fila.forEach((p) => p.matches(".elegida, .activa") && apaga(p));
+    turno = n % fila.length;
+    const p = fila[turno], ms = p.matches(".p-chat") ? 6600 : 5000;
+    if (!e) for (const c of [p, $(".capa", p)]) { c?.style.setProperty("--x", "50%"); c?.style.setProperty("--y", "50%"); }
+    p.style.setProperty("--dur", ms + "ms"); p.getBoundingClientRect(); p.classList.add("elegida"); activa(p, e);
+    reloj2 = setTimeout(presenta, ms, turno + 1);
+  };
+  new IntersectionObserver(([x]) => { if (x.isIntersecting) presenta(turno); else { clearTimeout(reloj2); fila.forEach(apaga); } }, { threshold: .3 }).observe($(".mosaico"));
 }
 
 /* planes: el fondo toma el color del plan que estás viendo */
@@ -720,7 +760,27 @@ $$(".es-tabs button").forEach((b, i, todos) => b.addEventListener("click", () =>
 const tira = $(".cinta ul");
 [...tira.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); tira.append(c); });
 /* la capa de luz es la misma cinta encima, y las dos caminan exactamente juntas */
-if (!quieto) {
+if (TACTIL && !quieto) {
+  const cinta = $(".cinta"), pals = [...tira.children]; cinta.classList.add("dedo");
+  let x = 0, mitad = 1, orden = [], ancho = 0, antes = 0, vel = 38, dedo = null, seVe = false, cual;
+  const mide = () => { mitad = tira.scrollWidth / 2; ancho = cinta.clientWidth; orden = pals.map((p) => p.offsetLeft + p.offsetWidth / 2); };
+  const anda = (t) => {
+    if (!seVe) return; requestAnimationFrame(anda);
+    const dt = Math.min(50, t - antes) / 1000; antes = t;
+    if (dedo === null) { vel += (38 - vel) * Math.min(1, dt * 2.5); x += vel * dt; }
+    x = ((x % mitad) + mitad) % mitad;
+    tira.style.transform = `translate3d(${(x - mitad).toFixed(2)}px,0,0)`;
+    /* la palabra más cercana al centro se enciende */
+    let mejor = 0, d = 1e9; orden.forEach((c, i) => { const q = Math.abs(c + x - mitad - ancho / 2); if (q < d) { d = q; mejor = i; } });
+    if (pals[mejor] !== cual) { cual?.classList.remove("viva"); cual = pals[mejor]; cual.classList.add("viva"); }
+  };
+  mide(); document.fonts.ready.then(mide); new ResizeObserver(mide).observe(cinta);
+  new IntersectionObserver(([e]) => { const si = e.isIntersecting; if (si && !seVe) { seVe = true; antes = performance.now(); requestAnimationFrame(anda); } else seVe = si; }).observe(cinta);
+  let px = 0, pt = 0;
+  cinta.addEventListener("pointerdown", (e) => { dedo = e.pointerId; px = e.clientX; pt = e.timeStamp; vel = 0; });
+  addEventListener("pointermove", (e) => { if (e.pointerId !== dedo) return; const dx = e.clientX - px, dt = Math.max(8, e.timeStamp - pt); x += dx; vel = Math.max(-900, Math.min(900, dx / dt * 1000)); px = e.clientX; pt = e.timeStamp; }, { passive: true });
+  for (const n of ["pointerup", "pointercancel"]) addEventListener(n, (e) => { if (e.pointerId === dedo) dedo = null; });
+} else if (!quieto) {
   const luz = document.createElement("div"); luz.className = "luz"; luz.setAttribute("aria-hidden", "true"); luz.append(tira.cloneNode(true)); $(".cinta").append(luz);
   const [a] = tira.getAnimations(), [b] = luz.firstChild.getAnimations();
   if (a && b) a.startTime = b.startTime = document.timeline.currentTime;
