@@ -283,6 +283,8 @@ details[open] > summary::after { transform: rotate(45deg); }
 .pie nav a { padding: 8px 0; } .pie .logo { color: var(--crema); }
 @media (hover: hover) { .pie nav a:hover { color: var(--crema); } }
 
+.cel, .es-tabs { display: none; }
+
 /* Menú de celular */
 .abre { display: none; }
 .hoja { position: fixed; z-index: 19; inset: 0; background: var(--fondo); padding: 110px 20px 40px; display: flex; flex-direction: column; gap: 6px; transition: opacity .2s, visibility 0s; }
@@ -325,9 +327,66 @@ details[open] > summary::after { transform: rotate(45deg); }
   #panel { right: 12px; bottom: 12px; height: min(620px, calc(100dvh - 24px)); }
   .fondo div { height: 152%; width: 180%; }
 }
-@media (max-width: 699px) and (max-height: 720px) {
-  .portada { --lap: 66svh; }
-  .dicho { padding-top: 74px; }
+/* Celular: letra más chica y todo más junto, para bajar menos */
+@media (max-width: 699px) {
+  .pc { display: none; } .cel { display: inline; }
+  body { font-size: 15px; line-height: 1.5; }
+  .menu, .menu.abajo { padding-block: 8px; }
+  .logo { font-size: 20px; } .logo svg { width: 19px; height: 19px; }
+  .menu > .btn { min-height: 40px; padding: 0 15px; font-size: 14px; } .abre { font-size: 14px; }
+  .portada { --alto: max(104svh, 177.8vw); --lap: 47svh; height: 84svh; min-height: 500px; }
+  .dicho { padding: 84px 0 calc(3svh + 44px); }
+  .portada h1 { font-size: min(11.4vw, 9svh); line-height: 1.12; } .portada h1 .junta { display: inline; } .portada h1 br { display: inline; }
+  .botones { width: max-content; left: 50%; right: auto; translate: -50% -100%; top: calc(var(--lap) - 2.4svh); }
+  .botones .btn { min-height: 44px; font-size: 14px; padding: 0 16px; }
+  .sec { padding: 52px 16px; }
+  h2 { font-size: 31px; line-height: 1; letter-spacing: -.035em; }
+  .bajada { margin-top: 12px; font-size: 15px; }
+  /* servicios de dos en dos: muestra arriba, texto abajo */
+  .mosaico { margin-top: 24px; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .p-web, .p-chat, .p-foto, .p-tool { grid-column: auto; }
+  .pieza, .p-web { --m: calc((50vw - 20px) * .76); height: auto; padding-top: var(--m); background: var(--tarjeta); }
+  .pieza > img, .pieza .capa, .p-web > img, .p-web > .capa.capa { position: absolute; inset: 0 0 auto; width: 100%; height: var(--m); aspect-ratio: auto; }
+  .pieza figcaption, .p-web figcaption, .p-chat figcaption { position: relative; inset: auto; padding: 12px 12px 14px; background: var(--tarjeta); }
+  .pieza h3 { font-size: 16.5px; }
+  .pieza figcaption p { margin-top: 5px; font-size: 13px; line-height: 1.4; text-wrap: pretty; }
+  .platica { inset: 0 0 auto; height: var(--m); padding: 8px; gap: 4px; font-size: 11px; line-height: 1.3; background: linear-gradient(200deg, #4a1a31, var(--vino)); }
+  .platica span { padding: 5px 8px; } .platica .puntos { padding: 7px 8px; gap: 3px; } .platica .puntos i { width: 5px; height: 5px; }
+  .tablero { padding: 10px 11px; gap: 3px; overflow: hidden; } .tablero b { font-size: 13px; line-height: 1.2; }
+  .tablero dl div { padding: 4px 0; gap: 6px; font-size: 10.5px; line-height: 1.3; }
+  .cinta { margin: 22px -16px 0; padding: 13px 0; } .cinta li { font-size: 18px; padding: 0 18px; }
+  /* un plan a la vez */
+  .es-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 20px; padding: 4px; border: 1px solid rgba(245, 239, 230, .14); border-radius: 16px; background: rgba(16, 11, 12, .72); }
+  .es-tabs button { min-height: 48px; border: 0; border-radius: 12px; background: none; color: #CFC5BB; font: 700 14.5px/1.2 "Inter Tight", var(--c); cursor: pointer; transition: background-color .2s, color .2s; }
+  .es-tabs small { display: block; font-size: 12px; font-weight: 500; opacity: .75; }
+  .es-tabs [aria-pressed="true"] { background: var(--crema); color: #1a0d08; }
+  .es-tabs [aria-pressed="true"]:nth-child(2) { background: #ff8a4c; } .es-tabs [aria-pressed="true"]:nth-child(3) { background: #e08aa1; }
+  .es-planes { margin-top: 10px; } .es-plan:not(.visto) { display: none; }
+  #planes[data-tono] .es-plan.hs-activo { transform: none; }
+  .es-plan-cab { padding: 16px 16px 14px; } .es-etq { top: 16px; right: 16px; font-size: 10.5px; }
+  .es-plan-nom { font-size: 20px; line-height: 1.25; } .es-plan-frase, .es-mes { font-size: 13.5px; }
+  .es-precio { margin-top: 10px; } .es-precio b { font-size: 38px; } .es-precio span { font-size: 12.5px; }
+  .es-mes { margin-top: 5px; } .es-quiero { margin-top: 12px; padding: 11px; font-size: 14.5px; } .es-dudas { margin-top: 4px; padding: 6px 0; font-size: 13px; }
+  .es-ilim { margin: 0 16px 12px; padding: 11px 13px 12px; } .es-ilim-t { font-size: 12px; } .es-ilim ul { gap: 4px; margin-top: 7px; }
+  .es-clave { padding: 12px 16px; } .es-clave .es-t { font-size: 14.5px; }
+  .es-clave ul, .es-lista ul { gap: 4px; margin-top: 6px; }
+  .es-ilim li, .es-clave li, .es-lista li { font-size: 13.5px; line-height: 1.4; } .es-clave li::before, .es-lista li::before { margin-top: 5px; }
+  .es-lista { padding: 0 16px 10px; } .es-lista h4 { margin-top: 12px; font-size: 11px; } .es-mas > summary { margin-top: 2px; padding: 13px 0; font-size: 11px; }
+  .es-renovar { margin-top: 10px; padding: 14px 16px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; border-radius: 16px; }
+  .es-renovar div { grid-column: 1 / -1; } .es-renovar b { font-size: 15px; } .es-renovar span { font-size: 13px; } .es-renovar strong { font-size: 18px; }
+  .es-renovar .es-btn { min-height: 44px; padding: 8px 16px; font-size: 13.5px; justify-self: end; }
+  .es-nota { margin-top: 14px; font-size: 12.5px; }
+  .dudas { gap: 28px; } .preguntas { margin-top: 18px; }
+  .preguntas summary { padding: 14px 0; font-size: 16.5px; } .preguntas p { padding: 0 24px 16px 0; font-size: 14.5px; }
+  .tel { --w: min(272px, 100%); }
+  .tel .asis header { padding: 4px 16px 9px; } .tel .asis header b { font-size: 14px; } .tel .asis header small { font-size: 12px; }
+  .tel .asis .msgs { padding: 11px 10px; gap: 7px; } .tel .asis .m { font-size: 13px; padding: 8px 11px; border-radius: 14px 14px 14px 4px; } .tel .asis .m.yo { border-radius: 14px 14px 4px 14px; }
+  .tel .asis .chips { padding: 0 10px 8px; } .tel .asis .chips button { min-height: 38px; padding: 0 12px; font-size: 12.5px; }
+  .tel .asis form { margin: 0 9px 21px; } .tel .asis input { height: 42px; padding: 0 0 0 14px; } .tel .asis form button { padding: 0 12px; font-size: 13px; } .tel .asis form::after { bottom: 7px; height: 3px; }
+  .cierre { min-height: 0; padding: 64px 20px 76px; } .cierre p { margin: 12px 0 20px; font-size: 15px; } .cierre .btn { min-height: 48px; padding: 0 24px; font-size: 15px; }
+  .pie { padding: 24px 16px 84px; gap: 8px; font-size: 14px; } .pie nav { gap: 0 20px; }
+  .flota a, .flota button { height: 46px; font-size: 14px; padding: 0 14px; } .flota a { display: none; }
+  .hoja { padding-top: 84px; } .hoja a { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .entra, .platica .nuevo, .asis .m, .cinta ul, .fondo div, .es-planes .es-plan.pro { animation: none; } .pieza .capa.capa, .pieza > img { transition: none; } .cinta { overflow-x: auto; } }
 </style>
@@ -372,15 +431,15 @@ details[open] > summary::after { transform: rotate(45deg); }
 
   <section class="sec" id="hacemos">
     <h2>Todo lo digital, <span class="acento">resuelto.</span></h2>
-    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos, tu WhatsApp y las herramientas con las que trabajas. <span class="pista">Pasa el cursor y mira cómo cambia.</span></p>
+    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Pasa el cursor y mira cómo cambia.</span></p>
     <div class="mosaico">
       <figure class="pieza p-web" style="margin:0">
         <img src="img/casa-foto.webp" alt="Foto de una casa en el desierto" loading="lazy"><img class="capa" src="img/casa-pagina.webp" alt="La misma casa convertida en página web" loading="lazy">
-        <figcaption><h3>Página web</h3><p>De una foto cualquiera a una página profesional, para lo que quieras.</p></figcaption>
+        <figcaption><h3>Página web</h3><p>De una foto cualquiera a una página profesional<span class="pc">, para lo que quieras</span>.</p></figcaption>
       </figure>
       <figure class="pieza p-chat" style="margin:0">
         <div class="platica" aria-hidden="true"></div>
-        <figcaption><h3>Asistente de WhatsApp</h3><p>Contesta por ti, aunque estés dormido. Agenda citas y toma pedidos.</p></figcaption>
+        <figcaption><h3>Asistente de WhatsApp</h3><p>Contesta por ti, aunque estés dormido. <span class="pc">Agenda citas y toma pedidos.</span></p></figcaption>
       </figure>
       <figure class="pieza p-foto" style="margin:0">
         <img src="img/antes-tacos.webp" alt="Tacos en una foto tomada con celular" loading="lazy"><img class="capa" src="img/despues-tacos.webp" alt="Tacos en una foto publicitaria" loading="lazy">
@@ -389,7 +448,7 @@ details[open] > summary::after { transform: rotate(45deg); }
       <figure class="pieza p-tool" style="margin:0">
         <img src="img/libreta.webp" alt="Libreta con cuentas y citas a mano" loading="lazy">
         <div class="capa tablero" aria-hidden="true"><b>Mi rancho, hoy</b><dl><div><dt>Cabezas de ganado</dt><dd>48</dd></div><div><dt>Vacunas esta semana</dt><dd>6</dd></div><div><dt>Partos por venir</dt><dd>3</dd></div><div><dt>Aviso por WhatsApp</dt><dd>Activado</dd></div></dl></div>
-        <figcaption><h3>Herramientas digitales</h3><p>Lo que hoy anotas en la libreta, en algo hecho a tu medida: citas, inventario, ganado o ventas.</p></figcaption>
+        <figcaption><h3>Herramientas digitales</h3><p>Lo que hoy anotas en la libreta, <span class="pc">en algo </span>hecho a tu medida<span class="pc">: citas, inventario, ganado o ventas</span>.</p></figcaption>
       </figure>
     </div>
     <div class="cinta"><ul aria-label="También incluye"><li>Dominio .com</li><li>Correo con tu nombre</li><li>Logo y colores</li><li>Perfil en Google Maps</li><li>QR de reseñas</li><li>Videos para redes</li><li>Cambios cada mes</li><li>Reporte de visitas</li><li>Botón de WhatsApp</li><li>Imágenes nuevas cada mes</li></ul></div>
@@ -398,6 +457,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   <section class="sec" id="planes">
     <h2>Elige tu <span class="acento">plan.</span></h2>
     <p class="bajada">Un pago de inicio, meses incluidos y luego una mensualidad. Precios en dólares.</p>
+    <div class="es-tabs" role="group" aria-label="Elige un plan"><button type="button" aria-pressed="false">Esencial<small>$75</small></button><button type="button" aria-pressed="true">PRO<small>$115</small></button><button type="button" aria-pressed="false">Élite<small>$199</small></button></div>
     <div class="es-planes">
       <article class="es-plan">
         <div class="es-plan-cab"><div class="es-plan-nom">Esencial</div><div class="es-plan-frase">Para verte profesional en internet</div>
@@ -408,7 +468,7 @@ details[open] > summary::after { transform: rotate(45deg); }
         <div class="es-lista"><h4>Cada mes recibes</h4><ul><li>5 imágenes y 1 video publicitario</li><li>2 cambios a tu página</li><li>Reporte de visitas</li></ul>
           <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li>Página a la medida con animaciones 2D</li><li>Con lo que tu negocio necesite: citas, pedidos, cotizaciones o catálogo</li><li>Dominio .com y correo propio por 1 año</li><li>1 herramienta digital</li><li>Logo y guía de marca</li><li>20 fotos publicitarias</li><li>1 video largo y 3 videos cortos publicitarios</li><li>SEO local para salir en Google</li><li>Google Maps y QR de reseñas</li><li>Tarjeta digital</li><li>2 rondas de ajustes</li></ul></div></details></div>
       </article>
-      <article class="es-plan pro">
+      <article class="es-plan pro visto">
         <div class="es-plan-cab"><span class="es-etq">Más vendido</span><div class="es-plan-nom">PRO</div><div class="es-plan-frase">Para vender más en internet</div>
           <div class="es-precio"><b>$115</b><span>USD<br>pago de inicio</span></div>
           <div class="es-mes"><b>2 meses incluidos</b>, luego $20 al mes</div>
@@ -630,7 +690,7 @@ $$(".pieza").forEach((p) => {
   p.addEventListener("pointerleave", (e) => { if (e.pointerType === "touch") return; apaga(p); });
 });
 if (matchMedia("(hover: none)").matches) {
-  const medio = new IntersectionObserver((xs) => xs.forEach(({ target: p, isIntersecting: si }) => si ? activa(p) : apaga(p)), { rootMargin: "-48% 0px -48% 0px" });
+  const medio = new IntersectionObserver((xs) => xs.forEach(({ target: p, isIntersecting: si }) => si ? activa(p) : apaga(p)), { rootMargin: "-36% 0px -36% 0px" });
   $$(".pieza").forEach((p) => medio.observe(p));
 }
 
@@ -648,6 +708,13 @@ if (matchMedia("(max-width: 860px)").matches) {
   const centro = new IntersectionObserver((xs) => xs.forEach((x) => x.isIntersecting && marca(x.target)), { rootMargin: "-45% 0px -45% 0px" });
   planes.forEach((a) => centro.observe(a));
 }
+
+/* planes en celular: uno a la vez, con pestañas */
+$$(".es-tabs button").forEach((b, i, todos) => b.addEventListener("click", () => {
+  todos.forEach((x) => x.setAttribute("aria-pressed", x === b));
+  planes.forEach((p, n) => p.classList.toggle("visto", n === i));
+  marca(planes[i]);
+}));
 
 /* cinta: se repite para que nunca se corte */
 const tira = $(".cinta ul");
