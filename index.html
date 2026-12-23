@@ -110,24 +110,29 @@ h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em
 
 /* Qué hacemos: mosaico */
 .mosaico { margin-top: clamp(32px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.pieza { --m: clamp(220px, 20.5vw, 310px); position: relative; overflow: hidden; background: var(--tarjeta); padding-top: var(--m); isolation: isolate; }
-.pieza > img, .pieza .capa { position: absolute; inset: 0 0 auto; width: 100%; height: var(--m); object-fit: cover; }
-.p-web > img { object-position: 50% 0; }
-.pieza figcaption { position: relative; z-index: 3; height: 100%; padding: 22px 26px 26px; background: var(--tarjeta); }
-.pieza h3 { font-size: clamp(26px, 2.2vw, 32px); }
-.pieza figcaption p { margin: 10px 0 0; color: var(--crema); font-size: clamp(18px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; max-width: 46ch; text-wrap: balance; }
+.pieza { --m: clamp(220px, 20.5vw, 310px); position: relative; overflow: hidden; padding-top: var(--m); isolation: isolate; }
+.marco { position: absolute; inset: 0 0 auto; height: var(--m); overflow: hidden; }
+.pieza .marco > img, .pieza .capa { position: absolute; inset: 0 0 auto; width: 100%; height: var(--m); object-fit: cover; }
+.p-web .marco > img { object-position: 50% 0; }
+.pieza figcaption { position: relative; z-index: 3; height: 100%; padding: 22px 26px 26px; background: linear-gradient(160deg, rgba(255, 240, 228, .2), rgba(255, 240, 228, .04) 42%, rgba(255, 240, 228, .1)), rgba(12, 9, 10, .22); box-shadow: inset 0 0 0 1px rgba(255, 240, 228, .2), inset 0 1px 0 rgba(255, 246, 238, .42); }
+/* el desenfoque del cristal solo en compu: en celular traba el scroll */
+@media (hover: hover) and (min-width: 861px) { .pieza figcaption { -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); } }
+/* título con volumen: el costado de la letra son sombras sólidas encimadas */
+.pieza h3 { font-weight: 800; font-size: clamp(33px, 3.3vw, 50px); color: #fff8ef; text-shadow: 0.013em 0.013em 0 #e2834f, 0.025em 0.025em 0 #d17646, 0.038em 0.038em 0 #bf693c, 0.050em 0.050em 0 #ae5c33, 0.062em 0.062em 0 #9d4e2a, 0.075em 0.075em 0 #8b4120, 0.088em 0.088em 0 #7a3417, 0.118em 0.177em .16em rgba(0, 0, 0, .55); }
+.pieza.tocada h3, .pieza.tocada.elegida h3 { text-shadow: 0.013em 0.013em 0 #ffc9a6, 0.025em 0.025em 0 #f3b48f, 0.038em 0.038em 0 #e69e77, 0.050em 0.050em 0 #da8860, 0.062em 0.062em 0 #ce7349, 0.075em 0.075em 0 #c15e31, 0.088em 0.088em 0 #b5481a, 0.118em 0.177em .16em rgba(90, 30, 5, .35); }
+.pieza figcaption p { margin: 14px 0 0; color: var(--crema); font-size: clamp(19px, 1.5vw, 22px); font-weight: 500; line-height: 1.4; max-width: 46ch; text-wrap: balance; }
 .pieza .capa { --x: 50%; --y: 50%; clip-path: circle(0% at var(--x) var(--y)); transition: clip-path 1.8s cubic-bezier(.45, 0, .3, 1); }
 .pieza.activa .capa { clip-path: circle(150% at var(--x) var(--y)); transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1); }
 /* acercamiento suave hacia donde está el cursor: no tapa nada */
-.pieza > img { transform-origin: var(--x, 50%) var(--y, 50%); }
-.pieza > img:first-child { transition: scale 3s var(--sale); }
+.pieza .marco > img { transform-origin: var(--x, 50%) var(--y, 50%); }
+.pieza .marco > img:first-child { transition: scale 3s var(--sale); }
 .pieza { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.pieza.salto > * { transition: none !important; }
-.pieza > img.capa { transition: clip-path 1.8s cubic-bezier(.45, 0, .3, 1), scale 2.2s var(--sale); }
-.pieza.activa > img.capa { transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1), scale 4.2s var(--sale); }
-.pieza.activa > img { scale: 1.07; }
+.pieza.salto > *, .pieza.salto .marco > * { transition: none !important; }
+.pieza .marco > img.capa { transition: clip-path 1.8s cubic-bezier(.45, 0, .3, 1), scale 2.2s var(--sale); }
+.pieza.activa .marco > img.capa { transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1), scale 4.2s var(--sale); }
+.pieza.activa .marco > img { scale: 1.07; }
 /* la página de ejemplo entra de cerca y se acomoda completa, para no cortarle la orilla */
-.p-web > img.capa { scale: 1.14; } .p-web.activa > img.capa { scale: 1; }
+.p-web .marco > img.capa { scale: 1.14; } .p-web.activa .marco > img.capa { scale: 1; }
 /* luz que sigue al cursor y orilla encendida */
 .pieza::after { content: ""; position: absolute; z-index: 4; inset: 0; pointer-events: none; border: 2px solid var(--naranja); opacity: 0; transition: opacity .35s; -webkit-mask: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%); mask: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%); }
 .pieza.elegida::after, .pieza.activa::after { opacity: 1; }
@@ -139,18 +144,17 @@ h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em
   .pieza { transition: scale .35s var(--sale), box-shadow .35s; }
   .pieza::after { -webkit-mask: none; mask: none; transition: opacity .25s; }
   .pieza.activa:not(.elegida)::after { opacity: 0; }
-  .pieza h3 { transition: color .25s; }
-  .pieza.elegida { box-shadow: 0 18px 60px -22px rgba(255, 122, 61, .55); } .pieza.elegida h3 { color: var(--naranja); }
+  .pieza h3 { transition: color .25s, text-shadow .25s; }
+  .pieza.elegida { box-shadow: 0 18px 60px -22px rgba(255, 122, 61, .55); } .pieza.elegida h3 { color: #ffd9c0; }
   .pieza:active { scale: .985; transition-duration: .12s; }
 }
 
-/* al dar clic, la parte negra se pone naranja mientras el cuadro está abierto */
+/* al dar clic, el cristal se pone naranja 7 segundos y vuelve a oscuro */
 .pieza figcaption { transition: background-color .4s; } .pieza figcaption p { transition: color .4s; }
-.pieza.tocada figcaption { background: var(--naranja); } .pieza.tocada h3, .pieza.tocada.elegida h3, .pieza.tocada figcaption p { color: #14110f; }
+.pieza.tocada figcaption { background-color: rgba(255, 122, 61, .9); } .pieza.tocada h3, .pieza.tocada.elegida h3, .pieza.tocada figcaption p { color: #14110f; }
 
 /* conversación que se escribe sola */
-.p-chat { background: linear-gradient(200deg, #4a1a31, var(--vino)); }
-.platica { position: absolute; inset: 0 0 auto; height: var(--m); padding: 20px 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; font-size: 15px; line-height: 1.4; }
+.platica { background: linear-gradient(200deg, #4a1a31, var(--vino)); position: absolute; inset: 0 0 auto; height: var(--m); padding: 20px 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; font-size: 15px; line-height: 1.4; }
 .platica span { max-width: 84%; padding: 10px 14px; background: rgba(245, 239, 230, .1); align-self: flex-start; }
 .platica .yo { align-self: flex-end; background: var(--naranja); color: var(--vino); font-weight: 500; }
 .platica .nuevo { animation: llega .45s var(--sale); }
@@ -333,12 +337,12 @@ details[open] > summary::after { transform: rotate(45deg); }
 
 /* Botones flotantes */
 .flota { transition: opacity .2s, visibility 0s; position: fixed; z-index: 30; right: 20px; bottom: 20px; display: flex; gap: 8px; }
-.flota a, .flota button { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px; font: 700 15px var(--c); color: var(--crema); background: rgba(20, 17, 16, .82); border: 1px solid var(--linea); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; transition: transform .16s var(--sale), border-color .2s; }
-.flota button i { width: 10px; height: 10px; background: var(--naranja); }
-.flota a { width: 54px; padding: 0; justify-content: center; background: var(--naranja); border-color: var(--naranja); color: var(--fondo); box-shadow: 0 10px 36px -10px rgba(255, 122, 61, .7); }
+.flota a, .flota button { position: relative; display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: radial-gradient(circle at 32% 22%, #5cf08f, #25d366 46%, #14a94d); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .55), 0 12px 30px -10px rgba(37, 211, 102, .75); cursor: pointer; transition: transform .16s var(--sale), filter .2s; }
+.flota svg { width: 28px; height: 28px; }
+.flota span { position: absolute; right: 50%; bottom: calc(100% + 10px); translate: 50% 0; padding: 7px 12px; border-radius: 99px; background: rgba(12, 9, 10, .9); color: var(--crema); font: 700 13px var(--c); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .18s; } .flota :focus-visible span { opacity: 1; }
+@media (hover: hover) { .flota :hover > span { opacity: 1; } .flota a:hover, .flota button:hover { filter: brightness(1.07); } }
 .flota.fuera { opacity: 0; visibility: hidden; }
 .flota a:active, .flota button:active { transform: scale(.96); }
-.flota button:hover { border-color: rgba(245, 239, 230, .35); }
 
 @media (max-width: 860px) {
   .menu { grid-template-columns: 1fr auto auto; gap: 8px; } .menu nav { display: none; }
@@ -382,7 +386,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   .mosaico { margin-top: 24px; grid-template-columns: 1fr 1fr; gap: 8px; }
   .pieza { --m: calc((50vw - 20px) * .76); }
   .pieza figcaption { padding: 12px 12px 14px; }
-  .pieza h3 { font-size: 17px; }
+  .pieza h3 { font-size: min(5.5vw, 24px); }
   .pieza figcaption p { margin-top: 6px; font-size: 14px; line-height: 1.35; text-wrap: pretty; }
   .platica { padding: 8px; gap: 4px; font-size: 11px; line-height: 1.3; background: linear-gradient(200deg, #4a1a31, var(--vino)); }
   .platica span { padding: 5px 8px; } .platica .puntos { padding: 7px 8px; gap: 3px; } .platica .puntos i { width: 5px; height: 5px; }
@@ -419,12 +423,12 @@ details[open] > summary::after { transform: rotate(45deg); }
   .tel:not(#panel) .asis form { margin: 0 9px 21px; } .tel:not(#panel) .asis input { height: 42px; padding: 0 0 0 14px; } .tel:not(#panel) .asis form button { padding: 0 12px; font-size: 13px; } .tel:not(#panel) .asis form::after { bottom: 7px; height: 3px; }
   .cierre { min-height: 0; padding: 64px 20px 76px; } .cierre p { margin: 12px 0 20px; font-size: 15px; } .cierre .btn { min-height: 48px; padding: 0 24px; font-size: 15px; }
   .pie { padding: 24px 16px 84px; gap: 8px; font-size: 14px; } .pie nav { gap: 0 20px; }
-  .flota a, .flota button { height: 46px; font-size: 14px; padding: 0 14px; } .flota a { display: none; }
+  .flota a, .flota button { width: 54px; height: 54px; } .flota a { display: none; }
   .hoja { padding-top: 84px; } .hoja a { font-size: 32px; }
 }
 /* Sin cursor: orilla completa y una línea que marca cuánto falta para el siguiente */
 @media (hover: none) {
-  .pieza.activa .capa, .pieza.activa > img.capa { transition: clip-path 2.2s cubic-bezier(.45, 0, .3, 1), scale 2.8s var(--sale); }
+  .pieza.activa .capa, .pieza.activa .marco > img.capa { transition: clip-path 2.2s cubic-bezier(.45, 0, .3, 1), scale 2.8s var(--sale); }
   .pieza::after { border-width: 1.5px; -webkit-mask: none; mask: none; }
   .pieza::before { content: ""; position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--m) - 1px); height: 2px; background: var(--naranja); transform: scaleX(0); transform-origin: 0 50%; }
   .pieza.elegida::before { animation: llena var(--dur, 5s) linear both; }
@@ -444,7 +448,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   .es-plan.visto { animation: cambia .4s var(--sale); } .es-planes .es-plan.pro.visto { animation: cambia .4s var(--sale), fx-respira 4.5s ease-in-out .4s infinite; }
 }
 @keyframes cambia { from { opacity: 0; transform: translateY(12px); } }
-@media (prefers-reduced-motion: reduce) { .hoja, .hoja a, .es-planes .es-plan.visto.visto { transition: none; animation: none; } html { scroll-behavior: auto; } .entra, .platica .nuevo, .asis .m, .cinta ul, .fondo div, .es-planes .es-plan.pro { animation: none; } .pieza .capa.capa, .pieza > img { transition: none; } .cinta { overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) { .hoja, .hoja a, .es-planes .es-plan.visto.visto { transition: none; animation: none; } html { scroll-behavior: auto; } .entra, .platica .nuevo, .asis .m, .cinta ul, .fondo div, .es-planes .es-plan.pro { animation: none; } .pieza .capa.capa, .pieza .marco > img { transition: none; } .cinta { overflow-x: auto; } }
 </style>
 </head>
 <body>
@@ -490,7 +494,7 @@ details[open] > summary::after { transform: rotate(45deg); }
     <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Empieza con un clic.</span></p>
     <div class="mosaico">
       <figure class="pieza p-web" style="margin:0">
-        <img src="img/casa-foto.webp" alt="Foto de una casa en el desierto" loading="lazy"><img class="capa" src="img/casa-pagina.webp" alt="La misma casa convertida en página web" loading="lazy">
+        <div class="marco"><img src="img/casa-foto.webp" alt="Foto de una casa en el desierto" loading="lazy"><img class="capa" src="img/casa-pagina.webp" alt="La misma casa convertida en página web" loading="lazy"></div>
         <figcaption><h3>Página web</h3><p>De una foto cualquiera a una página profesional<span class="pc">, para lo que quieras</span>.</p></figcaption>
       </figure>
       <figure class="pieza p-chat" style="margin:0">
@@ -498,12 +502,12 @@ details[open] > summary::after { transform: rotate(45deg); }
         <figcaption><h3>Asistente de WhatsApp</h3><p>Contesta por ti, aunque estés dormido. <span class="pc">Agenda citas y toma pedidos.</span></p></figcaption>
       </figure>
       <figure class="pieza p-foto" style="margin:0">
-        <img src="img/antes-tacos.webp" alt="Tacos en una foto tomada con celular" loading="lazy"><img class="capa" src="img/despues-tacos.webp" alt="Tacos en una foto publicitaria" loading="lazy">
+        <div class="marco"><img src="img/antes-tacos.webp" alt="Tacos en una foto tomada con celular" loading="lazy"><img class="capa" src="img/despues-tacos.webp" alt="Tacos en una foto publicitaria" loading="lazy"></div>
         <figcaption><h3>Fotos y videos</h3><p>De una foto de celular a una foto que se antoja.</p></figcaption>
       </figure>
       <figure class="pieza p-tool" style="margin:0">
-        <img src="img/libreta.webp" alt="Libreta con cuentas y citas a mano" loading="lazy">
-        <div class="capa tablero" aria-hidden="true"><b>Mi rancho, hoy</b><dl><div><dt>Cabezas de ganado</dt><dd>48</dd></div><div><dt>Vacunas esta semana</dt><dd>6</dd></div><div><dt>Partos por venir</dt><dd>3</dd></div><div><dt>Aviso por WhatsApp</dt><dd>Activado</dd></div></dl></div>
+        <div class="marco"><img src="img/libreta.webp" alt="Libreta con cuentas y citas a mano" loading="lazy">
+        <div class="capa tablero" aria-hidden="true"><b>Mi rancho, hoy</b><dl><div><dt>Cabezas de ganado</dt><dd>48</dd></div><div><dt>Vacunas esta semana</dt><dd>6</dd></div><div><dt>Partos por venir</dt><dd>3</dd></div><div><dt>Aviso por WhatsApp</dt><dd>Activado</dd></div></dl></div></div>
         <figcaption><h3>Herramientas digitales</h3><p>Lo que hoy anotas en la libreta, <span class="pc">en algo </span>hecho a tu medida<span class="pc">: citas, inventario, ganado o ventas</span>.</p></figcaption>
       </figure>
     </div>
@@ -575,9 +579,9 @@ details[open] > summary::after { transform: rotate(45deg); }
 
 
 <div class="flota">
-  <button type="button" id="asistente" aria-controls="panel" aria-expanded="false"><i></i>Asistente</button>
+  <button type="button" id="asistente" aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V4.6M9 13v1M15 13v1M1.8 12.5v2.5M22.2 12.5v2.5"/><circle cx="12" cy="3.6" r="1"/></svg><span>Asistente</span></button>
   <a data-wa="Hola, quiero información de Alewox" href="#" aria-label="Escríbenos por WhatsApp">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/><path fill="currentColor" stroke="none" d="M9.2 7.6c.3 0 .5.1.6.4l.6 1.4c.1.3 0 .5-.2.7l-.5.6c.6 1.200 1.500 2.100 2.800 2.700l.6-.7c.2-.2.4-.3.7-.2l1.500.7c.3.1.4.3.4.6-.1 1.300-1.100 2-2.200 1.900-3-.3-5.700-3-6-5.900-.1-1.200.700-2.100 1.700-2.200z"/></svg><span>WhatsApp</span>
   </a>
 </div>
 
@@ -725,12 +729,12 @@ const PLATICA = [["yo", "Hola, ¿tienen cita mañana?"], ["", "¡Hola! Sí. ¿Qu
 const platica = $(".platica"), PASO = 800;
 const burbuja = ([q, t], nuevo) => { const b = document.createElement("span"); b.className = q + (nuevo ? " nuevo" : ""); b.textContent = t; platica.append(b); };
 let reloj;
-const sigue = (n) => { if (n < PLATICA.length) { burbuja(PLATICA[n], !quieto); reloj = setTimeout(sigue, PASO, n + 1); } else platica.closest(".pieza").classList.remove("tocada"); /* al acabar la plática, el recuadro vuelve a negro */ };
+const sigue = (n) => { if (n < PLATICA.length) { burbuja(PLATICA[n], !quieto); reloj = setTimeout(sigue, PASO, n + 1); } };
 const reposo = () => { platica.replaceChildren(); burbuja(PLATICA[0]); const b = document.createElement("span"); b.className = "puntos"; b.innerHTML = "<i></i><i></i><i></i>"; platica.append(b); };
 reposo();
 const donde = (p, e) => { const c = p.getBoundingClientRect(); return [e.clientX - c.left + "px", e.clientY - c.top + "px"]; };
 let presenta;
-const PAUSA = 1500, estado = new Map();
+const TONO = 7000, PAUSA = 1500, estado = new Map();
 /* un clic abre y el siguiente cierra; entre uno y otro hay que esperar la PAUSA */
 const pausa = (x) => { clearTimeout(x.fin); x.corre = true; x.fin = setTimeout(() => { x.corre = false; }, PAUSA); };
 const activa = (p, e) => {
@@ -748,7 +752,7 @@ const activa = (p, e) => {
 const cierra = (p) => {
   const x = estado.get(p); clearTimeout(x.espera);
   if (!x.abierta) return;
-  x.abierta = false; pausa(x); p.classList.remove("activa", "tocada");
+  x.abierta = false; pausa(x); clearTimeout(x.tono); p.classList.remove("activa", "tocada");
   if (p.matches(".p-chat")) {
     clearTimeout(reloj); if (quieto) return reposo();
     platica.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], 800); reloj = setTimeout(reposo, 400);
@@ -766,11 +770,13 @@ $$(".pieza").forEach((p, n) => {
   p.addEventListener("pointerleave", (e) => {
     if (!TACTIL && e.pointerType !== "touch") p.classList.remove("elegida");
   });
-  p.addEventListener("click", (e) => { if (x.corre) return;
+  p.addEventListener("click", (e) => {
+    /* en celular, uno que se abrió solo no cuenta como abierto: tocarlo lo pone naranja */
+    const solo = presenta && !p.classList.contains("tocada"); if (x.corre && !solo) return;
     if (!quieto) p.animate([{ boxShadow: "0 0 0 0 rgba(255, 122, 61, .6)" }, { boxShadow: "0 0 0 16px rgba(255, 122, 61, 0)" }], { duration: 650, easing: "ease-out" });
-    const abierta = x.abierta;
+    const abierta = x.abierta && !solo;
     if (presenta) presenta(n, e, abierta); else if (abierta) cierra(p); else activa(p, e.detail ? e : undefined);
-    if (!abierta) p.classList.add("tocada"); });
+    if (!abierta) { p.classList.add("tocada"); clearTimeout(x.tono); x.tono = setTimeout(() => p.classList.remove("tocada"), TONO); } });
 });
 /* celular: sin cursor, los cuadros se presentan solos, uno a la vez, mientras están en pantalla; al tocar uno, le toca a ese */
 if (TACTIL && !quieto) {
@@ -781,7 +787,7 @@ if (TACTIL && !quieto) {
     if (cerrar) { cierra(fila[n]); fila[n].classList.remove("elegida"); reloj2 = setTimeout(presenta, 3500, n + 1); return; }
     fila.forEach((p) => p.matches(".elegida, .activa") && apaga(p));
     turno = n % fila.length;
-    const p = fila[turno], chat = p.matches(".p-chat"), ms = chat ? 6600 : e ? 5000 : 8000, antes = chat || e ? 0 : ms / 2;
+    const p = fila[turno], chat = p.matches(".p-chat"), ms = e ? TONO : chat ? 6600 : 8000, antes = chat || e ? 0 : ms / 2;
     p.style.setProperty("--dur", ms + "ms"); p.getBoundingClientRect(); p.classList.add("elegida");
     /* las fotos cambian a la mitad de la línea naranja; si la tocas, empieza de una vez */
     if (antes) estado.get(p).espera = setTimeout(activa, antes, p); else activa(p, e?.detail ? e : undefined);
