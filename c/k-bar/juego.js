@@ -79,6 +79,19 @@ export const crea = (lienzo) => {
   };
 };
 
+/* al atinarle: chispas de colores que caen y destellos dorados que salen del número; dura menos de 3 segundos */
+const fiesta = (sec, num) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  sec.querySelector(".fiesta")?.remove(); const l = document.createElement("canvas"), w = sec.clientWidth, h = sec.clientHeight, d = Math.min(devicePixelRatio || 1, 2), s = sec.getBoundingClientRect(), b = num.getBoundingClientRect(), az = (a, z) => a + Math.random() * (z - a);
+  l.className = "fiesta"; l.setAttribute("aria-hidden", "true"); l.width = w * d; l.height = h * d; sec.append(l); const c = l.getContext("2d"), X = b.left - s.left + b.width / 2, Y = b.top - s.top + b.height / 2, g = h * 1.5, P = [];
+  const COL = ["#E8516F", "#F7C948", "#5BB98C", "#F4E8CE", "#5AA9E6", "#F28C38"]; for (let i = 0; i < Math.min(110, 50 + w / 16); i++) P.push({ x: az(0, w), y: az(-.5, -.03) * h, vx: az(-30, 30), vy: az(.1, .45) * h, a: az(0, 6.3), va: az(-7, 7), r: az(2.4, 3.8), k: az(9, 15), c: COL[i % 6], g });
+  for (let i = 0; i < 34; i++) { const a = az(0, 6.3), v = az(120, 430); P.push({ x: X, y: Y, vx: Math.cos(a) * v * 1.3, vy: Math.sin(a) * v - 120, a: 0, va: 0, r: az(1.4, 3.2), k: 0, c: i % 3 ? "#F2C56F" : "#FFF3D2", g: 420, oro: true }); }
+  let t0, an; const paso = (t) => { t0 ??= t; an ??= t; const s = (t - t0) / 1000, dt = Math.min(.04, (t - an) / 1000); an = t; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); if (s > 2.8 || !l.isConnected) return l.remove(); c.lineCap = "round";
+    for (const p of P) { p.vy += p.g * dt; if (!p.oro) p.vy = Math.min(p.vy, h * .75); p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt; c.globalAlpha = Math.max(0, Math.min(1, p.oro ? 1.25 - s : (2.8 - s) * 2)); if (!c.globalAlpha || p.y > h + 20 || p.y < -20) continue;
+      if (p.oro) { c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.3); c.fill(); continue; } const ux = Math.cos(p.a) * p.k / 2, uy = Math.sin(p.a) * p.k / 2, tr = (q, col, dx, dy, m) => { c.strokeStyle = col; c.lineWidth = q; c.beginPath(); c.moveTo(p.x - ux * m + dx, p.y - uy * m + dy); c.lineTo(p.x + ux * m + dx, p.y + uy * m + dy); c.stroke(); }; tr(p.r * 2, p.c, 0, 0, 1); tr(p.r * .55, "rgba(255,255,255,.6)", -p.r * .35, -p.r * .4, .8); }
+    requestAnimationFrame(paso); }; requestAnimationFrame(paso);
+};
+
 /* ---- el reto de hoy: mismo número que en alewox.com, cambia a medianoche ---- */
 const RETOS = [7.5, 11, 6.5, 9, 12, 8, 10.5, 7, 9.5, 6, 11.5, 8.5], MARGEN = .05, RELOJ = 1.5, SEVA = 1.6;
 export const reto = (sec) => {
@@ -98,7 +111,7 @@ export const reto = (sec) => {
   const resultado = () => {
     estado = "fin"; esc.quieto(seg * RITMO); navigator.vibrate?.(40); const falta = Math.round((RETO - seg) * 100) / 100, lejos = Math.abs(falta), gano = lejos <= MARGEN + 1e-9, a = lee();
     ultimo = a && a.dia === HOY && a.lejos <= lejos ? a : { dia: HOY, lejos, seg }; guarda(ultimo); numero(seg);
-    pon("fin", gano ? "Hotcake perfecto" : falta > 0 ? "Te faltó" : "Te pasaste", (gano ? "Le atinaste al reto de hoy" : `Por ${lejos.toFixed(2)} s`) + `<br>Reto <b>${RETO.toFixed(2)}</b>, tu mejor de hoy <b>${ultimo.seg.toFixed(2)}</b>`, gano ? "Jugar otra vez" : "Intenta otra vez", "Compartir"); sec.classList.toggle("gana", gano);
+    pon("fin", gano ? "Hotcake perfecto" : falta > 0 ? "Te faltó" : "Te pasaste", (gano ? "" : `Por ${lejos.toFixed(2)} s<br>`) + `Reto <b>${RETO.toFixed(2)}</b>, tu mejor de hoy <b>${ultimo.seg.toFixed(2)}</b>`, gano ? "Jugar otra vez" : "Intenta otra vez", "Compartir"); sec.classList.toggle("gana", gano); if (gano) { dice.insertAdjacentHTML("afterbegin", '<span class="oye">Recibe tu recompensa. </span>'); fiesta(sec, num); }
   };
   b1.addEventListener("pointerdown", (e) => { if (estado === "cocina" && e.isPrimary && e.button === 0) { voltea(e.timeStamp); b1.sordo = performance.now(); } });
   b1.addEventListener("click", (e) => { if (performance.now() - (b1.sordo || -1e4) < 700) return; if (estado === "cocina") voltea(e.timeStamp); else empieza(); });
