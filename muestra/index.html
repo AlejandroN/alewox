@@ -511,10 +511,10 @@
       // Paquetes: qué agrega cada uno sobre esta muestra; cada botón abre WhatsApp con el paquete y la muestra
       const link = shareUrl({ nombre, giro, color, enfoque });
       const dominio = `${slug(nombre)}.com`;
-      const form = FORMULARIO[giro];
+      const form = FORMULARIO[giro]; const usos = [...new Set([form, 'pedidos', 'cotizaciones', 'catálogo'])], sirve = usos.slice(0, -1).join(', ') + ' o ' + usos.at(-1);
       const planes = [
         { id: 'Esencial', precio: 75, frase: 'Para verte profesional en internet', lead: 'Con tu información real, incluye:', items: [
-          `Página a la medida con animaciones 2D, SEO local y lo que necesites: ${form}, pedidos, cotizaciones o catálogo. Lista en 3 días hábiles`,
+          `Página a la medida con animaciones 2D, SEO local y lo que necesites: ${sirve}. Lista en 3 días hábiles`,
           '2 rondas de ajustes a tu página antes de entregártela',
           `Tu propio dominio por 1 año (${dominio}) y correo propio`,
           '1 herramienta digital',
@@ -527,7 +527,7 @@
           'Cada mes: 5 imágenes y 1 video publicitario, 2 cambios y reporte de visitas',
         ] },
         { id: 'PRO', precio: 115, frase: 'Para vender más en internet', rec: true, lead: 'Con tu información real, incluye:', items: [
-          `Página a la medida con modelos 3D, SEO local y lo que necesites: ${form}, pedidos, cotizaciones o catálogo. Lista en 5 días hábiles`,
+          `Página a la medida con modelos 3D, SEO local y lo que necesites: ${sirve}. Lista en 5 días hábiles`,
           '3 rondas de ajustes a tu página antes de entregártela',
           `Tu propio dominio por 1 año (${dominio}) y correo propio`,
           '1 herramienta digital, y 1 más a los 4 meses',
@@ -542,7 +542,7 @@
         ] },
         { id: 'Élite', precio: 199, frase: 'Todo lo que necesitas', lead: 'Con tu información real, incluye:', items: [
           'Ilimitado: fotos publicitarias durante la producción, ajustes hasta que tú decidas entregar tu página, cambios cada mes y mensajes del asistente de WhatsApp',
-          `Página premium a la medida con modelos 3D y video, SEO local y lo que necesites: ${form}, pedidos, cotizaciones o catálogo. Primera versión en 7 días hábiles`,
+          `Página premium a la medida con modelos 3D y video, SEO local y lo que necesites: ${sirve}. Primera versión en 7 días hábiles`,
           '30 fotos publicitarias más después de la entrega',
           `Tu propio dominio por 2 años (${dominio}) y correo propio`,
           '1 herramienta digital, y 1 más cada 4 meses durante un año',
