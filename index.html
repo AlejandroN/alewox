@@ -90,6 +90,9 @@ video.aurora { opacity: 0; transition: opacity .8s; } video.aurora.lista { opaci
 /* Entrada: una sola vez */
 .entra { animation: entra .8s var(--sale) both; }
 .botones.entra { animation-delay: .18s; }
+/* botones acostados igual que la pantalla de la laptop: misma fuga hacia arriba */
+@media (min-width: 700px) { .botones { perspective: calc(var(--alto) * .95); perspective-origin: 50% 50%; } .botones > div { display: grid; gap: 10px; transform: rotateX(22deg); } .botones .claro { background: linear-gradient(#e6ddd2, #F5EFE6 70%); box-shadow: 0 0 34px rgba(245, 239, 230, .14); } }
+@media (max-width: 699px) { .botones > div { display: contents; } }
 @keyframes entra { from { transform: translateY(16px); } }
 
 /* Aurora de fondo: se queda atrás de toda la página, bajita, y se recorre despacio */
@@ -108,70 +111,54 @@ h2 .acento { letter-spacing: -.015em; }
 .bajada { margin: 22px 0 0; max-width: 54ch; color: #D6CDC3; font-size: clamp(17px, 1.4vw, 20px); }
 h3 { margin: 0; font-family: var(--t); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
 
-/* Qué hacemos: mosaico */
-.mosaico { margin-top: clamp(32px, 3.4vw, 48px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.pieza { --m: clamp(220px, 20.5vw, 310px); position: relative; overflow: hidden; padding-top: var(--m); isolation: isolate; }
-.marco { position: absolute; inset: 0 0 auto; height: var(--m); overflow: hidden; }
-.pieza .marco > img, .pieza .capa { position: absolute; inset: 0 0 auto; width: 100%; height: var(--m); object-fit: cover; }
-.p-web .marco > img { object-position: 50% 0; }
-.pieza figcaption { position: relative; z-index: 3; height: 100%; padding: 22px 26px 26px; background: linear-gradient(160deg, rgba(255, 240, 228, .2), rgba(255, 240, 228, .04) 42%, rgba(255, 240, 228, .1)), rgba(12, 9, 10, .22); box-shadow: inset 0 0 0 1px rgba(255, 240, 228, .2), inset 0 1px 0 rgba(255, 246, 238, .42); }
-/* el desenfoque del cristal solo en compu: en celular traba el scroll */
-@media (hover: hover) and (min-width: 861px) { .pieza figcaption { -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); } }
-/* título con volumen: el costado de la letra son sombras sólidas encimadas */
-.pieza h3 { font-weight: 800; font-size: clamp(33px, 3.3vw, 50px); color: #fff8ef; text-shadow: 0.013em 0.013em 0 #e2834f, 0.025em 0.025em 0 #d17646, 0.038em 0.038em 0 #bf693c, 0.050em 0.050em 0 #ae5c33, 0.062em 0.062em 0 #9d4e2a, 0.075em 0.075em 0 #8b4120, 0.088em 0.088em 0 #7a3417, 0.118em 0.177em .16em rgba(0, 0, 0, .55); }
-.pieza.tocada h3, .pieza.tocada.elegida h3 { text-shadow: 0.013em 0.013em 0 #ffc9a6, 0.025em 0.025em 0 #f3b48f, 0.038em 0.038em 0 #e69e77, 0.050em 0.050em 0 #da8860, 0.062em 0.062em 0 #ce7349, 0.075em 0.075em 0 #c15e31, 0.088em 0.088em 0 #b5481a, 0.118em 0.177em .16em rgba(90, 30, 5, .35); }
-.pieza figcaption p { margin: 14px 0 0; color: var(--crema); font-size: clamp(19px, 1.5vw, 22px); font-weight: 500; line-height: 1.4; max-width: 46ch; text-wrap: balance; }
-.pieza .capa { --x: 50%; --y: 50%; clip-path: circle(0% at var(--x) var(--y)); transition: clip-path 1.8s cubic-bezier(.45, 0, .3, 1); }
-.pieza.activa .capa { clip-path: circle(150% at var(--x) var(--y)); transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1); }
-/* acercamiento suave hacia donde está el cursor: no tapa nada */
-.pieza .marco > img { transform-origin: var(--x, 50%) var(--y, 50%); }
-.pieza .marco > img:first-child { transition: scale 3s var(--sale); }
-.pieza { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.pieza.salto > *, .pieza.salto .marco > * { transition: none !important; }
-.pieza .marco > img.capa { transition: clip-path 1.8s cubic-bezier(.45, 0, .3, 1), scale 2.2s var(--sale); }
-.pieza.activa .marco > img.capa { transition: clip-path 3.5s cubic-bezier(.45, 0, .3, 1), scale 4.2s var(--sale); }
-.pieza.activa .marco > img { scale: 1.07; }
-/* la página de ejemplo entra de cerca y se acomoda completa, para no cortarle la orilla */
-.p-web .marco > img.capa { scale: 1.14; } .p-web.activa .marco > img.capa { scale: 1; }
-/* luz que sigue al cursor y orilla encendida */
-.pieza::after { content: ""; position: absolute; z-index: 4; inset: 0; pointer-events: none; border: 2px solid var(--naranja); opacity: 0; transition: opacity .35s; -webkit-mask: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%); mask: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%); }
-.pieza.elegida::after, .pieza.activa::after { opacity: 1; }
-.pista { display: none; color: var(--crema); }
-@media (hover: hover) { .pista { display: inline; } }
+/* Qué hacemos: apartados a pantalla completa, cuatro cuadros por tema */
+@font-face{font-family:ApAbril;src:url(fuentes/ap-abril.woff2) format("woff2");font-display:swap}@font-face{font-family:ApAnton;src:url(fuentes/ap-anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:ApCormorant;src:url(fuentes/ap-cormorant.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:ApCormorant;src:url(fuentes/ap-cormorant-i.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@media(max-width:860px){.ap>.ap-dice:first-child.ap-dice{padding-top:78px}}
+.ap{--lado:0px;position:relative;background:#0C0B0A;font:500 17px/1.4 var(--c)}.ap p{margin:0}.ap h2{font-size:clamp(32px,6vw,100px);line-height:.93;letter-spacing:-.045em;text-wrap:initial}.ap-m img,.ap-m video{display:block;width:100%;height:100%;object-fit:cover}
+.ap-dice{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:4vw;padding:7.5vw 3vw 3.6vw}.ap-dice p{max-width:36ch;color:#CFC6BB;font-size:18px}
+.ap-m{display:grid;height:min(var(--h,118vh),var(--tope,78vw))}.ap-m>*{position:relative;overflow:hidden;min-width:0;min-height:0;container-type:size}
+.ap-et{position:absolute;left:3vw;bottom:2vw;z-index:4;font-weight:700;font-size:16px}.ap-su{bottom:auto!important;top:2vw}.ap-osc::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
+.ap-G{position:absolute;left:3vw;z-index:3;font:800 var(--f,9vw)/.9 "Cabinet","Arial Black",sans-serif;letter-spacing:-.05em}
+.ap-A{grid-template:58fr 42fr/1.35fr 1fr 1fr}.ap-A>:nth-child(1){grid-column:1/3}.ap-A>:nth-child(2){grid-row:1/3;grid-column:3}
+.ap-B{grid-template:55fr 45fr/1fr 1.25fr 1fr}.ap-B>:nth-child(1){grid-column:1/4}
+.ap-C{grid-template:1fr 1fr/1.6fr 1fr}.ap-C>:nth-child(1){grid-column:1}.ap-C>:nth-child(4){grid-column:2}
+.ap-D{grid-template:1fr/1.15fr 1.5fr .9fr .9fr}
+.ap-E{grid-template:1fr 1fr/1fr 1.35fr}.ap-E>:nth-child(3){grid-column:1}
+.ap-nav{position:absolute;left:4cqw;right:4cqw;top:4cqh;z-index:4;display:flex;justify-content:space-between;font-size:max(9px,1.9cqw);font-weight:700}.ap-nav i{font-style:normal;opacity:.75;font-weight:500}
+.ap-cen{position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center}
+.ap-nar{background:#FF6B2C;color:#1E0A03}.ap-ver{background:#14503A;color:#F5EAD2}.ap-vino{background:#4A0F24;color:#FFD9C4}.ap-wa{background:#1FAF5B;color:#04210F}.ap-cre{background:#F4EBDA;color:#22120A}
+.ap-b{position:absolute;z-index:3;max-width:80%;padding:.7em 1em;border-radius:1.2em;font-size:clamp(11px,4.3cqw,20px);line-height:1.25}.ap-b.ap-c{left:6%;background:#fff;color:#10231a;border-bottom-left-radius:.3em}.ap-b.ap-a{right:6%;background:#0A3D22;color:#EFFFF4;border-bottom-right-radius:.3em}
+.ap-tab{position:absolute;z-index:3;right:0;left:var(--l,40%);bottom:0;padding:clamp(9px,3cqw,26px);background:#FFF4EA;color:#2A0813;font-size:clamp(11px,2.6cqw,19px)}.ap-tab b{display:block;padding-bottom:.45em;font-size:1.15em}.ap-tab span{display:flex;justify-content:space-between;gap:1em;padding:.45em 0;border-top:1px solid #0002}.ap-tab i{font-style:normal;font-weight:700}
+.ap-fin{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:4vw;padding:5vw 3vw}.ap-fin p{font-weight:700;font-size:18px;max-width:38ch}
+.ap-barre,.ap-barre>div{position:absolute;inset:0;will-change:transform}.ap-barre{overflow:hidden;animation:ap-barre 7s cubic-bezier(.65,0,.35,1) infinite}.ap-barre>div{animation:ap-contra 7s cubic-bezier(.65,0,.35,1) infinite}@keyframes ap-barre{0%,12%{transform:translateX(100%)}38%,88%{transform:none}100%{transform:translateX(100%)}}@keyframes ap-contra{0%,12%{transform:translateX(-100%)}38%,88%{transform:none}100%{transform:translateX(-100%)}}
+.ap-raya{position:absolute;inset:0 -3px 0 -3px;border-left:3px solid #fff;z-index:2;pointer-events:none;will-change:transform;animation:ap-raya 7s cubic-bezier(.65,0,.35,1) infinite}@keyframes ap-raya{0%,12%{transform:translateX(100%)}38%,88%{transform:none}100%{transform:translateX(100%)}}
+.ap-colores::before,.ap-colores::after{content:"";position:absolute;inset:0;opacity:0;will-change:opacity;animation:ap-color1 9s infinite}.ap-colores::before{background:#F2C230}.ap-colores::after{background:#7CC4A4;animation-name:ap-color2}.ap-colores .ap-flota{position:relative;z-index:1}@keyframes ap-color1{0%,28%{opacity:0}33%,66%{opacity:1}67%,100%{opacity:0}}@keyframes ap-color2{0%,61%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}.ap-flota{animation:ap-flota 4.5s ease-in-out infinite alternate}@keyframes ap-flota{from{transform:translateY(7%) rotate(-3deg)}to{transform:translateY(1%) rotate(-12deg)}}
+.ap-casas img{position:absolute;inset:0;animation:ap-casas 15s infinite}.ap-casas img:nth-child(2){animation-delay:-10s}.ap-casas img:nth-child(3){animation-delay:-5s}@keyframes ap-casas{0%{opacity:0;transform:scale(1)}7%,33.4%{opacity:1}40.4%,99%{opacity:0}40.4%,100%{transform:scale(1.09)}}
+.ap-burger{--u:min(.8cqw,.5cqh);position:absolute;left:50%;bottom:5cqh;width:calc(100 * var(--u));height:100%;margin-left:calc(-50 * var(--u))}.ap-burger img{position:absolute;animation:capa 6s cubic-bezier(.22,1,.36,1) infinite}@keyframes ap-k0{0%,4%{transform:translateY(-120cqh)}13%,90%{transform:none;animation-timing-function:ease-in}97%,100%{transform:translateY(-120cqh)}}.ap-burger img:nth-child(1){animation-name:ap-k0}@keyframes ap-k1{0%,9%{transform:translateY(-120cqh)}18%,90%{transform:none;animation-timing-function:ease-in}97%,100%{transform:translateY(-120cqh)}}.ap-burger img:nth-child(2){animation-name:ap-k1}@keyframes ap-k2{0%,14%{transform:translateY(-120cqh)}23%,90%{transform:none;animation-timing-function:ease-in}97%,100%{transform:translateY(-120cqh)}}.ap-burger img:nth-child(3){animation-name:ap-k2}@keyframes ap-k3{0%,19%{transform:translateY(-120cqh)}28%,90%{transform:none;animation-timing-function:ease-in}97%,100%{transform:translateY(-120cqh)}}.ap-burger img:nth-child(4){animation-name:ap-k3}@keyframes ap-k4{0%,24%{transform:translateY(-120cqh)}33%,90%{transform:none;animation-timing-function:ease-in}97%,100%{transform:translateY(-120cqh)}}.ap-burger img:nth-child(5){animation-name:ap-k4}@keyframes ap-k5{0%,29%{transform:translateY(-120cqh)}38%,90%{transform:none;animation-timing-function:ease-in}97%,100%{transform:translateY(-120cqh)}}.ap-burger img:nth-child(6){animation-name:ap-k5}@keyframes ap-k6{0%,34%{transform:translateY(-120cqh)}43%,90%{transform:none;animation-timing-function:ease-in}97%,100%{transform:translateY(-120cqh)}}.ap-burger img:nth-child(7){animation-name:ap-k6}
+.ap-corre{position:absolute;left:0;top:-4cqh;white-space:nowrap;animation:ap-corre 16s linear infinite}@keyframes ap-corre{to{transform:translateX(-50%)}}
+.ap-barre .ap-acerca{animation-duration:5s}.ap-acerca{animation:ap-acerca 7s ease-in-out infinite alternate}@keyframes ap-acerca{to{transform:scale(1.16)}}
+.ap-nueva i{display:grid}.ap-nueva u{grid-area:1/1;text-align:right;text-decoration:none}.ap-nueva u{animation:ap-libre 6s infinite}.ap-nueva u+u{animation-name:ap-ocupa}.ap-nueva{animation:ap-marca 6s infinite}@keyframes ap-libre{0%,40%{opacity:1}45%,95%{opacity:0}100%{opacity:1}}@keyframes ap-ocupa{0%,40%{opacity:0;transform:translateY(8px)}48%,93%{opacity:1;transform:none}100%{opacity:0}}@keyframes ap-marca{0%,40%{background:#FFD0B4}50%,95%{background:#BFE8C8}100%{background:#FFD0B4}}
+@keyframes ap-m0{0%,3%{opacity:0;transform:translateY(16px) scale(.94)}8%,93%{opacity:1;transform:none}98%,100%{opacity:0}}.ap-chat .ap-b:nth-child(1){animation:ap-m0 9s cubic-bezier(.22,1,.36,1) infinite}@keyframes ap-m1{0%,20%{opacity:0;transform:translateY(16px) scale(.94)}25%,93%{opacity:1;transform:none}98%,100%{opacity:0}}.ap-chat .ap-b:nth-child(2){animation:ap-m1 9s cubic-bezier(.22,1,.36,1) infinite}@keyframes ap-m2{0%,37%{opacity:0;transform:translateY(16px) scale(.94)}42%,93%{opacity:1;transform:none}98%,100%{opacity:0}}.ap-chat .ap-b:nth-child(3){animation:ap-m2 9s cubic-bezier(.22,1,.36,1) infinite}@keyframes ap-m3{0%,54%{opacity:0;transform:translateY(16px) scale(.94)}59%,93%{opacity:1;transform:none}98%,100%{opacity:0}}.ap-chat .ap-b:nth-child(4){animation:ap-m3 9s cubic-bezier(.22,1,.36,1) infinite}
+.ap-off,.ap-off *{animation-play-state:paused!important}
+@media(max-width:699px){.ap-dice,.ap-fin{grid-template-columns:1fr;gap:8px;padding:34px 16px 18px}.ap-dice p,.ap-fin p{font-size:14px;line-height:1.35}.ap-m{height:var(--hc,96vw)}.ap-et{left:12px;bottom:9px;font-size:12px}.ap-su{top:9px}.ap-G{left:12px}
+.ap-A{grid-template:54fr 46fr/1fr 1fr 1fr}.ap-A>:nth-child(1){grid-column:1/3}.ap-A>:nth-child(2){grid-row:1;grid-column:3}.ap-A>:nth-child(3){grid-column:1}.ap-A>:nth-child(4){grid-column:2/4}
+.ap-B{grid-template:50fr 50fr/1fr 1.2fr 1fr}.ap-C{grid-template:1fr 1fr/1.35fr 1fr}.ap-D{grid-template:1.15fr 1fr/1fr 1fr}.ap-D>:nth-child(1){grid-column:1}.ap-E{grid-template:1fr 1fr/1fr 1.25fr}}
+.ap-flota,.ap-acerca,.ap-corre,.ap-casas img,.ap-burger img{will-change:transform}
+.ap-kb{background:radial-gradient(90% 75% at 50% 42%,#2A6A50,#184936 48%,#0E2F23);color:#F4E8CE}
+.ap-kb-piso{position:absolute;inset:auto 0 0;height:19%;background:linear-gradient(#0C2A1F,#071B14);border-top:1px solid rgba(214,168,90,.4)}
+.ap-kb-n{position:absolute;inset:7cqh 0 auto;text-align:center;white-space:nowrap;font:min(31cqw,38cqh)/1 ApAbril}.ap-kb-n b{font-weight:400;color:#D6A85A}
+.ap-kb-t{position:absolute;left:51cqw;right:4cqw;top:calc(9cqh + min(31cqw,38cqh))}.ap-kb-t p{font:italic 400 min(5cqw,7cqh)/1.12 Gambetta,Georgia,serif;color:#F0DDB4;margin:0 0 3cqh}.ap-kb-t em{color:#FFD98A}
+.ap-kb-t span{display:inline-block;padding:.55em .9em;margin:0 .5em .5em 0;border:1px solid #D6A85A;font:500 min(2.7cqw,4cqh)/1 var(--c)}.ap-kb-t p+span{background:#D6A85A;color:#1b120a}
+.ap-kb-h{--w:min(42cqw,50cqh);position:absolute;left:5cqw;bottom:5cqh;width:var(--w);aspect-ratio:400/452;z-index:2}.ap-kb-c{position:absolute;inset:0;will-change:transform}
+.ap-kb-c>*{position:absolute}.ap-kb-c img{width:100%;height:auto;object-fit:fill}.ap-kb-c .ap-kb-so{left:11.2%;top:81.42%;width:122.1%}.ap-kb-c .ap-kb-ca{left:-4.2%;top:.088%;width:104.3%;transform-origin:52% 104.6%}
+.ap-kb-l{overflow:hidden}.ap-kb-at{left:23.3%;top:73.54%;width:66.9%;aspect-ratio:669/268}.ap-kb-fr{left:7.5%;top:79.027%;width:74.3%;aspect-ratio:743/303}
+@media(max-width:699px){.ap-kb-t{display:none}.ap-kb-h{--w:min(66cqw,58cqh);left:calc(50cqw - var(--w)/2)}}
 
-/* compu: el recuadro completo se pone naranja para avisar que se puede dar clic, y se hunde apenas al presionarlo */
-@media (hover: hover) {
-  .pieza { transition: scale .35s var(--sale), box-shadow .35s; }
-  .pieza::after { -webkit-mask: none; mask: none; transition: opacity .25s; }
-  .pieza.activa:not(.elegida)::after { opacity: 0; }
-  .pieza h3 { transition: color .25s, text-shadow .25s; }
-  .pieza.elegida { box-shadow: 0 18px 60px -22px rgba(255, 122, 61, .55); } .pieza.elegida h3 { color: #ffd9c0; }
-  .pieza:active { scale: .985; transition-duration: .12s; }
-}
-
-/* al dar clic, el cristal se pone naranja 7 segundos y vuelve a oscuro */
-.pieza figcaption { transition: background-color .4s; } .pieza figcaption p { transition: color .4s; }
-.pieza.tocada figcaption { background-color: rgba(255, 122, 61, .9); } .pieza.tocada h3, .pieza.tocada.elegida h3, .pieza.tocada figcaption p { color: #14110f; }
-
-/* conversación que se escribe sola */
-.platica { background: linear-gradient(200deg, #4a1a31, var(--vino)); position: absolute; inset: 0 0 auto; height: var(--m); padding: 20px 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; font-size: 15px; line-height: 1.4; }
-.platica span { max-width: 84%; padding: 10px 14px; background: rgba(245, 239, 230, .1); align-self: flex-start; }
-.platica .yo { align-self: flex-end; background: var(--naranja); color: var(--vino); font-weight: 500; }
-.platica .nuevo { animation: llega .45s var(--sale); }
 @keyframes llega { from { opacity: 0; transform: translateY(12px); } }
 
-.platica .puntos { display: flex; gap: 5px; padding: 15px 16px; }
-.platica .puntos i { width: 7px; height: 7px; border-radius: 50%; background: rgba(245, 239, 230, .6); }
-
-/* herramienta de ejemplo */
-.tablero { background: #F5EFE6; color: #1a1412; padding: clamp(18px, 2vw, 30px); display: flex; flex-direction: column; gap: 14px; }
-.tablero b { font-family: var(--t); font-size: clamp(20px, 1.9vw, 28px); letter-spacing: -.02em; }
-.tablero dl { margin: 0; }
-.tablero dl div { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid rgba(42, 14, 24, .14); font-size: 15px; }
-.tablero dt { font-weight: 500; } .tablero dd { margin: 0; color: #6b5a50; font-variant-numeric: tabular-nums; }
-
 /* cinta: corre de izquierda a derecha */
-.cinta { margin: clamp(28px, 3.4vw, 52px) calc(var(--lado) * -1) 0; overflow: hidden; }
+.cinta { overflow: hidden; }
 .cinta ul { margin: 0; padding: 0; list-style: none; display: flex; width: max-content; animation: corre 48s linear infinite; }
 @keyframes corre { from { transform: translateX(-50%); } }
 /* letra translúcida; al cruzar el centro, una luz cálida llena cada palabra */
@@ -308,18 +295,17 @@ details[open] > summary::after { transform: rotate(45deg); }
 .cierre p { margin: 24px 0 34px; font-size: clamp(17px, 1.5vw, 21px); color: #DDD4CA; }
 .cierre .btn { min-height: 58px; padding: 0 32px; font-size: 17px; }
 /* reto diario */
-.reto { position: relative; overflow: hidden; display: grid; grid-template-columns: 48.5% 1fr auto; align-items: center; min-height: 430px; padding-right: clamp(20px, 4.4vw, 72px); background: #0C0706; }
+.reto { position: relative; overflow: hidden; display: grid; grid-template-columns: 48.5% 1fr; align-items: center; min-height: 430px; padding-right: clamp(20px, 4.4vw, 72px); background: #0C0706; }
 .reto-foto { position: relative; align-self: stretch; min-height: 430px; -webkit-mask: linear-gradient(90deg, #000 62%, transparent); mask: linear-gradient(90deg, #000 62%, transparent); } .reto-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .reto-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0C0706, transparent 16%, transparent 84%, #0C0706); }
 .reto-foto i { position: absolute; left: 42%; top: 6%; width: 34%; aspect-ratio: .8; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 232, 214, .2), transparent); opacity: 0; animation: vaho 5.4s linear infinite paused; } .reto-foto i:nth-of-type(2) { left: 26%; animation-delay: -1.8s; } .reto-foto i:nth-of-type(3) { left: 50%; animation-delay: -3.6s; } .reto.ve .reto-foto i { animation-play-state: running; }
 @keyframes vaho { 0% { transform: translate(0, 42%) scale(.7); opacity: 0; } 35% { opacity: 1; } 100% { transform: translate(9%, -48%) scale(1.45); opacity: 0; } }
 .reto h2 { font-size: clamp(34px, 3.6vw, 56px); } .reto-n { margin: 22px 0 0; font: 700 clamp(64px, 8.2vw, 128px)/1 "Unbounded", system-ui, sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; } .reto-n small { font-size: .38em; font-weight: 500; letter-spacing: 0; margin-left: .12em; } .reto-p { margin: 22px 0 0; max-width: 17em; font-size: clamp(18px, 1.6vw, 23px); font-weight: 500; }
-.reto .btn { display: none; } .reto-qr { width: clamp(180px, 15.7vw, 230px); font-weight: 700; font-size: 19px; text-align: center; } .reto-qr span { display: block; margin-bottom: 14px; padding: 9.5%; background: var(--crema); } .reto-qr svg { display: block; width: 100%; height: auto; }
-@media (hover: none) and (min-width: 861px) { .reto-qr { display: none; } .reto .btn { display: inline-flex; min-height: 58px; margin-top: 24px; padding: 0 48px; font-size: 18px; } }
+.reto .btn { min-height: 58px; margin-top: 28px; padding: 0 52px; font-size: 18px; }
 @media (max-width: 860px) {
   .reto { display: block; min-height: 0; padding: 0 20px 28px; } .reto-foto { min-height: 0; height: min(64vw, 420px); margin: 0 -20px -46px; -webkit-mask: linear-gradient(transparent, #000 14%, #000 60%, transparent); mask: linear-gradient(transparent, #000 14%, #000 60%, transparent); } .reto-foto::after { display: none; }
   .reto-txt { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; } .reto h2 { font-size: 31px; } .reto h2 span { display: block; } .reto-n { margin: 0; font-size: clamp(50px, 16vw, 84px); } .reto-p { grid-column: 1 / -1; max-width: none; margin: 14px 0 16px; font-size: 16px; }
-  .reto .btn { grid-column: 1 / -1; display: flex; min-height: 58px; font-size: 18px; } .reto-qr { display: none; }
+  .reto .btn { grid-column: 1 / -1; display: flex; min-height: 58px; font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .reto-foto i { animation: none; } }
 .pie { padding: 44px clamp(20px, 3.4vw, 56px) 110px; background: #070606; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 60px; font-size: 16px; color: var(--gris); }
@@ -347,8 +333,6 @@ details[open] > summary::after { transform: rotate(45deg); }
 @media (max-width: 860px) {
   .menu { grid-template-columns: 1fr auto auto; gap: 8px; } .menu nav { display: none; }
   .abre { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--crema); font: 700 15px var(--c); cursor: pointer; }
-  .mosaico { gap: 4px; }
-  .pieza { --m: 32vw; }
   .es-planes { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
   .es-plan.pro { order: -1; }
   .dudas { grid-template-columns: minmax(0, 1fr); }
@@ -383,16 +367,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   h2 { font-size: 31px; line-height: 1; letter-spacing: -.035em; }
   .bajada { margin-top: 12px; font-size: 15px; }
   /* servicios de dos en dos: muestra arriba, texto abajo */
-  .mosaico { margin-top: 24px; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pieza { --m: calc((50vw - 20px) * .76); }
-  .pieza figcaption { padding: 12px 12px 14px; }
-  .pieza h3 { font-size: min(5.5vw, 24px); }
-  .pieza figcaption p { margin-top: 6px; font-size: 14px; line-height: 1.35; text-wrap: pretty; }
-  .platica { padding: 8px; gap: 4px; font-size: 11px; line-height: 1.3; background: linear-gradient(200deg, #4a1a31, var(--vino)); }
-  .platica span { padding: 5px 8px; } .platica .puntos { padding: 7px 8px; gap: 3px; } .platica .puntos i { width: 5px; height: 5px; }
-  .tablero { padding: 10px 11px; gap: 3px; overflow: hidden; } .tablero b { font-size: 13px; line-height: 1.2; }
-  .tablero dl div { padding: 4px 0; gap: 6px; font-size: 10.5px; line-height: 1.3; }
-  .cinta { margin: 22px -16px 0; padding: 13px 0; } .cinta li { font-size: 18px; padding: 0 18px; }
+  .cinta { margin: 0; padding: 13px 0; } .cinta li { font-size: 18px; padding: 0 18px; }
   /* un plan a la vez */
   .es-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 20px; padding: 4px; border: 1px solid rgba(245, 239, 230, .14); border-radius: 16px; background: rgba(16, 11, 12, .72); }
   .es-tabs button { min-height: 48px; border: 0; border-radius: 12px; background: none; color: #CFC5BB; font: 700 14.5px/1.2 "Inter Tight", var(--c); cursor: pointer; transition: background-color .2s, color .2s; }
@@ -426,15 +401,6 @@ details[open] > summary::after { transform: rotate(45deg); }
   .flota a, .flota button { width: 54px; height: 54px; } .flota a { display: none; }
   .hoja { padding-top: 84px; } .hoja a { font-size: 32px; }
 }
-/* Sin cursor: orilla completa y una línea que marca cuánto falta para el siguiente */
-@media (hover: none) {
-  .pieza.activa .capa, .pieza.activa .marco > img.capa { transition: clip-path 2.2s cubic-bezier(.45, 0, .3, 1), scale 2.8s var(--sale); }
-  .pieza::after { border-width: 1.5px; -webkit-mask: none; mask: none; }
-  .pieza::before { content: ""; position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--m) - 1px); height: 2px; background: var(--naranja); transform: scaleX(0); transform-origin: 0 50%; }
-  .pieza.elegida::before { animation: llena var(--dur, 5s) linear both; }
-  .pieza:active { opacity: .88; }
-}
-@keyframes llena { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 860px) {
   /* menú: baja como cortina y las opciones suben una tras otra */
   .hoja { clip-path: inset(0 0 0 0); transition: clip-path .45s var(--sale), visibility 0s; }
@@ -448,7 +414,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   .es-plan.visto { animation: cambia .4s var(--sale); } .es-planes .es-plan.pro.visto { animation: cambia .4s var(--sale), fx-respira 4.5s ease-in-out .4s infinite; }
 }
 @keyframes cambia { from { opacity: 0; transform: translateY(12px); } }
-@media (prefers-reduced-motion: reduce) { .hoja, .hoja a, .es-planes .es-plan.visto.visto { transition: none; animation: none; } html { scroll-behavior: auto; } .entra, .platica .nuevo, .asis .m, .cinta ul, .fondo div, .es-planes .es-plan.pro { animation: none; } .pieza .capa.capa, .pieza .marco > img { transition: none; } .cinta { overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) { .hoja, .hoja a, .es-planes .es-plan.visto.visto { transition: none; animation: none; } html { scroll-behavior: auto; } .entra, .asis .m, .cinta ul, .fondo div, .es-planes .es-plan.pro { animation: none; } .ap [data-anim], .ap [data-anim] * { animation: none; } .ap-raya, .ap-casas img + img, .ap-nueva u + u { display: none; } .cinta { overflow-x: auto; } }
 </style>
 </head>
 <body>
@@ -483,34 +449,45 @@ details[open] > summary::after { transform: rotate(45deg); }
     <div class="dicho">
       <h1><span class="junta">La era</span> <span class="junta">digital</span><br> <span class="junta">ya está</span> <span class="junta">aquí.</span></h1>
     </div>
-    <div class="botones entra">
+    <div class="botones entra"><div>
       <a class="btn claro" data-wa="Hola, quiero digitalizarme con Alewox" href="#">Platiquemos por WhatsApp</a>
       <a class="btn borde" href="#planes">Ver precios</a>
-    </div>
+    </div></div>
   </section>
 
-  <section class="sec" id="hacemos">
-    <h2>Todo lo digital, <span class="acento">resuelto.</span></h2>
-    <p class="bajada">Un solo equipo para tu página, tus fotos, tus videos<span class="pc">, tu WhatsApp y las herramientas con las que trabajas</span><span class="cel"> y tu WhatsApp</span>. <span class="pista">Empieza con un clic.</span></p>
-    <div class="mosaico">
-      <figure class="pieza p-web" style="margin:0">
-        <div class="marco"><img src="img/casa-foto.webp" alt="Foto de una casa en el desierto" loading="lazy"><img class="capa" src="img/casa-pagina.webp" alt="La misma casa convertida en página web" loading="lazy"></div>
-        <figcaption><h3>Página web</h3><p>De una foto cualquiera a una página profesional<span class="pc">, para lo que quieras</span>.</p></figcaption>
-      </figure>
-      <figure class="pieza p-chat" style="margin:0">
-        <div class="platica" aria-hidden="true"></div>
-        <figcaption><h3>Asistente de WhatsApp</h3><p>Contesta por ti, aunque estés dormido. <span class="pc">Agenda citas y toma pedidos.</span></p></figcaption>
-      </figure>
-      <figure class="pieza p-foto" style="margin:0">
-        <div class="marco"><img src="img/antes-tacos.webp" alt="Tacos en una foto tomada con celular" loading="lazy"><img class="capa" src="img/despues-tacos.webp" alt="Tacos en una foto publicitaria" loading="lazy"></div>
-        <figcaption><h3>Fotos y videos</h3><p>De una foto de celular a una foto que se antoja.</p></figcaption>
-      </figure>
-      <figure class="pieza p-tool" style="margin:0">
-        <div class="marco"><img src="img/libreta.webp" alt="Libreta con cuentas y citas a mano" loading="lazy">
-        <div class="capa tablero" aria-hidden="true"><b>Mi rancho, hoy</b><dl><div><dt>Cabezas de ganado</dt><dd>48</dd></div><div><dt>Vacunas esta semana</dt><dd>6</dd></div><div><dt>Partos por venir</dt><dd>3</dd></div><div><dt>Aviso por WhatsApp</dt><dd>Activado</dd></div></dl></div></div>
-        <figcaption><h3>Herramientas digitales</h3><p>Lo que hoy anotas en la libreta, <span class="pc">en algo </span>hecho a tu medida<span class="pc">: citas, inventario, ganado o ventas</span>.</p></figcaption>
-      </figure>
-    </div>
+  <section class="ap" id="hacemos" aria-label="Qué hacemos">
+<div class="ap-dice"><h2>Todo tipo<br>de imágenes</h2><p>Comida, productos, personas o espacios. Realistas, aunque solo tengas una foto de tu celular.</p></div>
+<div class="ap-m ap-A"><div class="ap-osc"><img src="img/antes-tacos.webp" style="object-position:50% 78%" alt="Tacos en una foto tomada con celular" loading="lazy" decoding="async"><div class="ap-barre" data-anim><div><img class="ap-acerca" data-anim src="img/despues-tacos.webp" style="object-position:50% 60%" alt="Los mismos tacos en una foto publicitaria" loading="lazy" decoding="async"></div></div><i class="ap-raya" data-anim></i><div class="ap-G" style="--f:clamp(38px,9.4vw,160px);bottom:max(28px,4.6vw)">Se antoja.</div><div class="ap-et">Comida</div></div>
+<div class="ap-osc"><img class="ap-acerca" data-anim src="img/ap/barberia-3.webp" style="object-position:34% 50%" alt="Retrato de un hombre con barba" loading="lazy" decoding="async"><div class="ap-et">Personas</div></div>
+<div class="ap-osc"><img src="img/ap/estetica-hero.webp" style="object-position:50% 62%" alt="Tocador de una estética" loading="lazy" decoding="async"><div class="ap-et">Espacios</div></div>
+<div class="ap-nar ap-colores" data-anim><img class="ap-flota" data-anim src="img/ap/tenis-foto.webp" alt="Tenis de estudio" loading="lazy" decoding="async"><div class="ap-et ap-su">Productos</div></div></div>
+
+<div class="ap-dice"><h2>Páginas desde<br>cualquier referencia</h2><p>Mándanos una foto, un dibujo o una página que te guste. De ahí sacamos la tuya, a tu medida.</p></div>
+<div class="ap-m ap-B" style="--h:126vh;--tope:82vw"><div><div class="ap-casas" data-anim style="position:absolute;inset:0"><img src="img/ap/casa-inicio.webp" style="object-position:50% 45%" alt="Página de ejemplo de una casa" loading="lazy" decoding="async"><img src="img/ap/casa-alberca.webp" alt="" loading="lazy" decoding="async"><img src="img/ap/casa-interior.webp" alt="" loading="lazy" decoding="async"></div><div class="ap-nav"><span>Palo Verde</span><i>Casas&ensp; Estudio&ensp; Contacto</i></div><div class="ap-cen" style="background:rgba(0,0,0,.2);font:500 8.6cqw/.95 ApCormorant"><span>Casas que <em>entienden</em><br>el desierto</span></div></div>
+<div style="background:#110d0b"><div aria-hidden="true" class="ap-burger" data-anim><img src="img/ap/capa-pan-abajo.webp" style="width:100%;left:0%;height:calc(21.0 * var(--u));bottom:calc(0.0 * var(--u));object-fit:fill;z-index:1" alt="" loading="lazy" decoding="async"><img src="img/ap/capa-carne.webp" style="width:98%;left:1%;height:calc(27.0 * var(--u));bottom:calc(13.0 * var(--u));object-fit:fill;z-index:2" alt="" loading="lazy" decoding="async"><img src="img/ap/capa-queso.webp" style="width:104%;left:-2%;height:calc(27.9 * var(--u));bottom:calc(26.5 * var(--u));object-fit:fill;z-index:3" alt="" loading="lazy" decoding="async"><img src="img/ap/capa-tocino.webp" style="width:94%;left:3%;height:calc(21.9 * var(--u));bottom:calc(39.1 * var(--u));object-fit:fill;z-index:4" alt="" loading="lazy" decoding="async"><img src="img/ap/capa-tomate.webp" style="width:92%;left:4%;height:calc(12.8 * var(--u));bottom:calc(50.1 * var(--u));object-fit:fill;z-index:5" alt="" loading="lazy" decoding="async"><img src="img/ap/capa-lechuga.webp" style="width:108%;left:-4%;height:calc(16.0 * var(--u));bottom:calc(56.4 * var(--u));object-fit:fill;z-index:6" alt="" loading="lazy" decoding="async"><img src="img/ap/capa-pan-arriba.webp" style="width:100%;left:0%;height:calc(42.7 * var(--u));bottom:calc(63.6 * var(--u));object-fit:fill;z-index:7" alt="" loading="lazy" decoding="async"></div><div class="ap-nav"><span>Brasa</span><i>Menú</i></div><div style="position:absolute;left:5cqw;top:11cqh;z-index:3;font:400 min(19cqw,17cqh)/1 ApAnton;color:#FFB627">CAPA<br>POR CAPA</div></div>
+<div class="ap-kb" data-anim role="img" aria-label="Portada de K-BAR con su carrito de antojos"><i class="ap-kb-piso"></i><div class="ap-kb-n">K<b>-</b>BAR</div><div class="ap-kb-t"><p>La barra de <em>antojos</em> que llega a tu fiesta</p><span>Jugar</span><span>Ver los antojos</span></div>
+<div class="ap-kb-h"><div class="ap-kb-c"><img class="ap-kb-so" src="img/ap/kbar-sombra.webp" alt="" loading="lazy" decoding="async"><div class="ap-kb-l ap-kb-at"><img src="img/ap/kbar-atras.webp" alt="" loading="lazy" decoding="async"></div><img class="ap-kb-ca" src="img/ap/kbar-caja.webp" alt="" loading="lazy" decoding="async"><div class="ap-kb-l ap-kb-fr"><img src="img/ap/kbar-frente.webp" alt="" loading="lazy" decoding="async"></div></div></div></div>
+<div style="background:#EBC9C0;color:#5A2B2B"><img src="img/ap/estetica-facial.webp" style="object-position:62% 50%;height:62%;position:absolute;bottom:0" alt="Página de ejemplo de una estética" loading="lazy" decoding="async"><div class="ap-nav"><span>Bella</span><i>Citas</i></div><div style="position:absolute;left:5cqw;top:13cqh;z-index:3;font:italic 500 13cqw/.95 ApCormorant">Tu momento</div></div></div>
+
+<div class="ap-dice"><h2>Videos que<br>detienen el dedo</h2><p>Para tus redes, tu portada o tu marca. Se hacen desde una idea, sin que tengas que grabar.</p></div>
+<div class="ap-m ap-C" style="--h:112vh;--tope:74vw;--hc:84vw"><div class="ap-osc"><video class="ap-mv" data-anim data-src="img/ap/escritorio.mp4" poster="img/ap/escritorio.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="object-position:56% 78%"></video><div class="ap-et">Portadas</div></div>
+<div class="ap-cre"><video class="ap-mv" data-anim data-src="img/ap/hotcakes.mp4" poster="img/ap/hotcakes.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="object-position:50% 90%"></video><div class="ap-et ap-su">Comida</div></div>
+<div class="ap-osc"><video class="ap-mv" data-anim data-src="img/ap/taqueria.mp4" poster="img/ap/taqueria.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="object-position:60% 50%"></video><div class="ap-et">Tu oficio</div></div>
+<div><video class="ap-mv" data-anim data-src="img/ap/taller.mp4" poster="img/ap/taller.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="object-position:55% 50%"></video><div class="ap-et">Tu espacio</div></div></div>
+
+<div class="ap-dice"><h2>Un WhatsApp que<br>contesta por ti</h2><p>Responde a cualquier hora, agenda citas y toma pedidos con la información que tú le das.</p></div>
+<div class="ap-m ap-D" style="--h:86vh;--tope:56vw;--hc:112vw"><div aria-hidden="true" class="ap-wa ap-chat" data-anim><div class="ap-b ap-c" style="top:9%">Hola, ¿hay lugar mañana?</div><div class="ap-b ap-a" style="top:29%">Sí, a las 11:00 y a las 4:30. ¿Cuál te aparto?</div><div class="ap-b ap-c" style="top:56%">A las 4:30</div><div class="ap-b ap-a" style="top:73%">Listo, quedó tu cita.</div></div>
+<div class="ap-osc"><video class="ap-mv" data-anim data-src="img/ap/cafe.mp4" poster="img/ap/cafe.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" style="object-position:44% 30%"></video><div class="ap-et">Tú sigue en lo tuyo</div></div>
+<div class="ap-osc"><img class="ap-acerca" data-anim src="img/ap/celular.webp" style="object-position:40% 60%;transform-origin:45% 55%" alt="Una página abierta en un celular" loading="lazy" decoding="async"><div class="ap-et">A cualquier hora</div></div>
+<div class="ap-osc"><img src="img/ap/mostrador.webp" style="object-position:50% 60%" alt="Código QR en un mostrador" loading="lazy" decoding="async"><div class="ap-et">Entran con un QR</div></div></div>
+
+<div class="ap-dice"><h2 style="white-space:nowrap;font-size:clamp(31px,5.5vw,92px)">Herramientas adaptadas<br>a lo que necesitas</h2><p>Lo que hoy anotas a mano, en algo hecho para ti y fácil de usar desde tu celular.</p></div>
+<div class="ap-m ap-E" style="--h:120vh;--tope:80vw;--hc:104vw"><div class="ap-osc"><img src="img/libreta.webp" style="object-position:30% 40%" alt="Libreta con cuentas y citas a mano" loading="lazy" decoding="async"><div class="ap-G" style="--f:clamp(28px,5.4vw,92px);bottom:2.4vw">Adiós,<br>libreta.</div></div>
+<div><img class="ap-acerca" data-anim src="img/ap/barberia.webp" style="object-position:78% 40%" alt="Barbero atendiendo" loading="lazy" decoding="async"><div aria-hidden="true" class="ap-tab ap-citas" data-anim style="--l:60%"><b>Citas</b><span>11:00<i>Corte</i></span><span>1:00<i>Barba</i></span><span class="ap-nueva">4:30<i><u>Libre</u><u>Corte</u></i></span></div></div>
+<div class="ap-vino"><div class="ap-G" style="--f:clamp(24px,4.4vw,74px);top:2.6vw">Tu rancho,<br>al día.</div><div aria-hidden="true" class="ap-tab" style="--l:3vw"><b>Hoy</b><span>Ganado<i>48</i></span><span>Vacunas<i>6</i></span></div></div>
+<div><img class="ap-acerca" data-anim src="img/ap/tienda-regalos.webp" style="object-position:40% 50%" alt="Regalos en una tienda" loading="lazy" decoding="async"><div aria-hidden="true" class="ap-tab ap-inv" data-anim style="--l:46%"><b>Inventario</b><span>Velas<i class="ap-num" data-de="24" data-a="9">24</i></span><span>Cajas<i class="ap-num" data-de="12" data-a="3">12</i></span><span>Moños<i>Pedir más</i></span></div></div></div>
+
+<div class="ap-fin ap-nar"><h2>Y todo lo demás,<br>también.</h2><p>Lo que hace falta para estar en internet, según el plan que elijas.</p></div>
     <div class="cinta"><ul aria-label="También incluye"><li>Dominio .com</li><li>Correo con tu nombre</li><li>Logo y colores</li><li>Perfil en Google Maps</li><li>QR de reseñas</li><li>Videos para redes</li><li>Cambios cada mes</li><li>Reporte de visitas</li><li>Botón de WhatsApp</li><li>Imágenes nuevas cada mes</li></ul></div>
   </section>
 
@@ -526,7 +503,7 @@ details[open] > summary::after { transform: rotate(45deg); }
           <a class="es-quiero" data-plan="Esencial" href="https://alewox.com/pagar/index.html?plan=esencial" target="_blank" rel="noopener">Pagar con PayPal o tarjeta</a><a class="es-dudas" data-wa="Hola, tengo dudas sobre el plan Esencial" href="#">¿Tienes dudas? Escríbenos por WhatsApp</a></div>
         <div class="es-clave"><div class="es-t">Página a la medida en 3 días</div><ul><li>Dominio .com y correo propio por 1 año</li><li>20 fotos y 4 videos publicitarios</li></ul></div>
         <div class="es-lista"><h4>Cada mes recibes</h4><ul><li>5 imágenes y 1 video publicitario</li><li>2 cambios a tu página</li><li>Reporte de visitas</li></ul>
-          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li>Página a la medida con animaciones 2D</li><li>Con lo que tu negocio necesite: citas, pedidos, cotizaciones o catálogo</li><li>Dominio .com y correo propio por 1 año</li><li>1 herramienta digital</li><li>Logo y guía de marca</li><li>20 fotos publicitarias</li><li>1 video largo y 3 videos cortos publicitarios</li><li>SEO local para salir en Google</li><li>Google Maps y QR de reseñas</li><li>Tarjeta digital</li><li>2 rondas de ajustes</li></ul></div></details></div>
+          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li>Página a la medida con animaciones 2D, SEO local y lo que necesites: citas, pedidos, cotizaciones o catálogo</li><li>2 rondas de ajustes a tu página antes de entregártela</li><li>Dominio .com y correo propio por 1 año</li><li>1 herramienta digital</li><li>Logo</li><li>20 fotos publicitarias</li><li>1 video largo y 3 videos cortos publicitarios</li><li>Google Maps y QR de reseñas</li></ul></div></details></div>
       </article>
       <article class="es-plan pro visto">
         <div class="es-plan-cab"><span class="es-etq">Más vendido</span><div class="es-plan-nom">PRO</div><div class="es-plan-frase">Para vender más en internet</div>
@@ -535,7 +512,7 @@ details[open] > summary::after { transform: rotate(45deg); }
           <a class="es-quiero" data-plan="PRO" href="https://alewox.com/pagar/index.html?plan=pro" target="_blank" rel="noopener">Pagar con PayPal o tarjeta</a><a class="es-dudas" data-wa="Hola, tengo dudas sobre el plan PRO" href="#">¿Tienes dudas? Escríbenos por WhatsApp</a></div>
         <div class="es-clave"><div class="es-t">Página con modelos 3D en 5 días</div><ul><li>Asistente de WhatsApp personalizado</li><li>30 fotos y 13 videos publicitarios</li></ul></div>
         <div class="es-lista"><h4>Cada mes recibes</h4><ul><li class="m">8 imágenes y 2 videos publicitarios</li><li class="m">Asistente de WhatsApp personalizado, las 24 horas</li><li class="m">5 cambios a tu página</li><li class="m">1 herramienta digital más a los 4 meses</li><li>Reporte de visitas</li></ul>
-          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li class="m">Página a la medida con modelos 3D</li><li class="m">30 fotos publicitarias</li><li class="m">3 videos largos y 10 videos cortos publicitarios</li><li class="m">Asistente de WhatsApp personalizado: contesta a tus clientes las 24 horas, con la información de tu negocio</li><li class="m">3 rondas de ajustes</li><li>Con lo que tu negocio necesite: citas, pedidos, cotizaciones o catálogo</li><li>Dominio .com y correo propio por 1 año</li><li>1 herramienta digital</li><li>Logo y guía de marca</li><li>SEO local para salir en Google</li><li>Google Maps y QR de reseñas</li><li>Tarjeta digital</li></ul></div></details></div>
+          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li class="m">Página a la medida con modelos 3D, SEO local y lo que necesites: citas, pedidos, cotizaciones o catálogo</li><li class="m">3 rondas de ajustes a tu página antes de entregártela</li><li class="m">30 fotos publicitarias</li><li class="m">3 videos largos y 10 videos cortos publicitarios</li><li class="m">Asistente de WhatsApp personalizado: contesta a tus clientes las 24 horas, con la información de tu negocio</li><li>Dominio .com y correo propio por 1 año</li><li>1 herramienta digital</li><li class="m">Logo y guía de marca</li><li>Google Maps y QR de reseñas</li><li class="m">Tarjeta digital</li></ul></div></details></div>
       </article>
       <article class="es-plan elite">
         <div class="es-plan-cab"><span class="es-etq">Todo incluido</span><div class="es-plan-nom">Élite</div><div class="es-plan-frase">Todo lo que necesitas</div>
@@ -543,9 +520,9 @@ details[open] > summary::after { transform: rotate(45deg); }
           <div class="es-mes"><b>3 meses incluidos</b>, luego $30 al mes</div>
           <a class="es-quiero" data-plan="Élite" href="https://alewox.com/pagar/index.html?plan=elite" target="_blank" rel="noopener">Pagar con PayPal o tarjeta</a><a class="es-dudas" data-wa="Hola, tengo dudas sobre el plan Élite" href="#">¿Tienes dudas? Escríbenos por WhatsApp</a></div>
         <div class="es-ilim"><div class="es-ilim-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 12c-2-2.7-3.6-4-5.3-4a4 4 0 0 0 0 8c1.7 0 3.3-1.3 5.3-4zm0 0c2 2.7 3.6 4 5.3 4a4 4 0 0 0 0-8c-1.7 0-3.3 1.3-5.3 4z"/></svg>Todo esto, ilimitado</div><ul><li><b>Fotos publicitarias</b> durante la producción de tu página</li><li><b>Ajustes:</b> tu página no se entrega hasta que tú lo decidas</li><li><b>Cambios a tu página</b> cada mes</li><li><b>Asistente de WhatsApp:</b> mensajes sin límite, las 24 horas</li></ul></div>
-        <div class="es-clave"><div class="es-t">Página profesional desde cero</div><ul><li>Video de marca tipo comercial</li><li>Asistente de WhatsApp avanzado</li></ul></div>
+        <div class="es-clave"><div class="es-t">Página premium con modelos 3D y video</div><ul><li>8 videos largos y 10 cortos publicitarios</li><li>Asistente de WhatsApp avanzado</li></ul></div>
         <div class="es-lista"><h4>Cada mes recibes</h4><ul><li class="m">10 imágenes y 3 videos publicitarios</li><li class="m">Asistente de WhatsApp avanzado: agenda citas y toma pedidos</li><li class="m">Cambios ilimitados y soporte en 24 horas</li><li class="m">1 herramienta digital más cada 4 meses, durante un año</li><li>Reporte de visitas</li></ul>
-          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li class="m">Página profesional desde cero</li><li class="m">Dominio .com y correo propio por 2 años</li><li class="m">Logo premium y manual de marca</li><li class="m">Fotos publicitarias ilimitadas durante la producción</li><li class="m">5 videos largos y 10 videos cortos publicitarios</li><li class="m">Video de marca tipo comercial</li><li class="m">Video de presentación y portada en la mejor calidad</li><li class="m">Asistente de WhatsApp avanzado: personalizado y más inteligente, agenda citas y toma pedidos por ti. Las 24 horas, sin límite de mensajes</li><li class="m">Atención prioritaria</li><li class="m">Ajustes ilimitados: tu página no se entrega hasta que tú lo decidas</li><li>Con lo que tu negocio necesite: citas, pedidos, cotizaciones o catálogo</li><li>1 herramienta digital</li><li>SEO local para salir en Google</li><li>Google Maps y QR de reseñas</li><li>Tarjeta digital</li><li>Primera versión en 7 días hábiles</li></ul></div></details></div>
+          <details class="es-mas"><summary>Ver todo lo que incluye</summary><div><ul><li class="m">Página premium a la medida con modelos 3D y video, SEO local y lo que necesites: citas, pedidos, cotizaciones o catálogo</li><li class="m">Ajustes ilimitados: tu página no se entrega hasta que tú lo decidas</li><li class="m">Dominio .com y correo propio por 2 años</li><li class="m">Fotos publicitarias ilimitadas durante la producción y 30 más después de la entrega</li><li class="m">8 videos largos y 10 videos cortos publicitarios</li><li class="m">Asistente de WhatsApp avanzado: personalizado y más inteligente, agenda citas y toma pedidos por ti. Las 24 horas, sin límite de mensajes</li><li class="m">Atención prioritaria</li><li>1 herramienta digital</li><li>Logo</li><li>Google Maps y QR de reseñas</li><li>Tarjeta digital</li><li>Primera versión en 7 días hábiles</li></ul></div></details></div>
       </article>
     </div>
     <div class="es-renovar"><div><b>Renovar dominio</b><span>¿Ya se cumplió el tiempo incluido de tu .com? Renuévalo para que tu negocio conserve su dirección.</span></div><strong>$25 USD<small>al año</small></strong><a class="es-btn" data-wa="Hola, quiero renovar mi dominio" href="#">Renovar mi dominio</a></div>
@@ -565,7 +542,6 @@ details[open] > summary::after { transform: rotate(45deg); }
   <section class="reto" id="reto">
     <div class="reto-foto" aria-hidden="true"><img src="img/reto.webp" width="720" height="540" alt="" loading="lazy"><i></i><i></i><i></i></div>
     <div class="reto-txt"><h2>El reto <span class="acento">de hoy</span></h2><p class="reto-n"><span>7.50</span><small>s</small></p><p class="reto-p">Voltea el hotcake en ese segundo exacto. Mañana cambia.</p><a class="btn naranja" href="c/k-bar/">Jugar</a></div>
-    <a class="reto-qr" href="c/k-bar/"><span><svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="Código QR para jugar"><path fill="#0C0B0A" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM16 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM28 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM24 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM28 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM10 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg></span>Escanéalo y juega</a>
   </section>
 </main>
 
@@ -602,13 +578,15 @@ const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [..
 if (!quieto && !navigator.connection?.saveData) {
   const cel = matchMedia("(max-width: 699px)");
   /* el del fondo descansa mientras la portada tapa la pantalla */
-  let lejos = false;
+  let lejos = false, tapa = false;
   const cielo = new IntersectionObserver((xs) => xs.forEach(({ target: v, isIntersecting: si }) => {
-    if (!si || (v.closest(".fondo") && !lejos)) return v.pause();
+    if (!si || (v.closest(".fondo") && (!lejos || tapa))) return v.pause();
     if (!v.src) v.src = cel.matches ? "media/portada-aurora-ligero.mp4" : "media/portada-aurora.mp4";
     v.play().catch(() => {});
   }), { rootMargin: "200px" });
-  new IntersectionObserver(([x]) => { lejos = x.intersectionRatio < .9; const v = $(".fondo video"); cielo.unobserve(v); cielo.observe(v); }, { threshold: [0, .9] }).observe($(".portada"));
+  const otra = () => { const v = $(".fondo video"); cielo.unobserve(v); cielo.observe(v); };
+  new IntersectionObserver(([x]) => { lejos = x.intersectionRatio < .9; otra(); }, { threshold: [0, .9] }).observe($(".portada"));
+  new IntersectionObserver(([x]) => { tapa = x.isIntersecting; otra(); }, { rootMargin: "-49% 0px -49% 0px" }).observe($(".ap"));
   $$("video.aurora").forEach((v) => {
     v.addEventListener("playing", () => v.classList.add("lista"));
     cielo.observe(v);
@@ -724,77 +702,36 @@ abre.onclick = () => ponHoja(hoja.hidden);
 hoja.onclick = (e) => { if (e.target.closest("a")) ponHoja(false); };
 matchMedia("(min-width: 861px)").addEventListener("change", (e) => e.matches && ponHoja(false));
 
-/* mosaico: en compu el cursor solo enciende la orilla y nada pasa sin clic; el cambio nace donde se da el clic */
-const PLATICA = [["yo", "Hola, ¿tienen cita mañana?"], ["", "¡Hola! Sí. ¿Qué te vas a hacer?"], ["yo", "Corte y peinado"], ["", "Tengo mañana a las 12:30 o a las 4:00"], ["yo", "12:30"], ["", "Listo, quedaste mañana a las 12:30. Te aviso un día antes."]];
-const platica = $(".platica"), PASO = 800;
-const burbuja = ([q, t], nuevo) => { const b = document.createElement("span"); b.className = q + (nuevo ? " nuevo" : ""); b.textContent = t; platica.append(b); };
-let reloj;
-const sigue = (n) => { if (n < PLATICA.length) { burbuja(PLATICA[n], !quieto); reloj = setTimeout(sigue, PASO, n + 1); } };
-const reposo = () => { platica.replaceChildren(); burbuja(PLATICA[0]); const b = document.createElement("span"); b.className = "puntos"; b.innerHTML = "<i></i><i></i><i></i>"; platica.append(b); };
-reposo();
-const donde = (p, e) => { const c = p.getBoundingClientRect(); return [e.clientX - c.left + "px", e.clientY - c.top + "px"]; };
-let presenta;
-const TONO = 7000, PAUSA = 1500, estado = new Map();
-/* un clic abre y el siguiente cierra; entre uno y otro hay que esperar la PAUSA */
-const pausa = (x) => { clearTimeout(x.fin); x.corre = true; x.fin = setTimeout(() => { x.corre = false; }, PAUSA); };
-const activa = (p, e) => {
-  const capa = $(".capa", p), x = estado.get(p), chat = p.matches(".p-chat");
-  clearTimeout(x.espera); x.abierta = true; pausa(x);
-  /* el punto de inicio solo se mueve si el círculo ya está cerrado; si no, sigue desde donde va */
-  if (capa && parseFloat(getComputedStyle(capa).clipPath.slice(7)) < .5) {
-    const [a, b] = e ? donde(p, e) : ["50%", "50%"];
-    p.classList.add("salto"); for (const c of [capa, p]) { c.style.setProperty("--x", a); c.style.setProperty("--y", b); }
-    getComputedStyle(capa).clipPath; p.classList.remove("salto"); getComputedStyle(capa).clipPath;
-  }
-  p.classList.add("activa");
-  if (chat) { clearTimeout(reloj); platica.getAnimations().forEach((a) => a.cancel()); platica.replaceChildren(); sigue(0); }
-};
-const cierra = (p) => {
-  const x = estado.get(p); clearTimeout(x.espera);
-  if (!x.abierta) return;
-  x.abierta = false; pausa(x); clearTimeout(x.tono); p.classList.remove("activa", "tocada");
-  if (p.matches(".p-chat")) {
-    clearTimeout(reloj); if (quieto) return reposo();
-    platica.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], 800); reloj = setTimeout(reposo, 400);
-  }
-};
-const apaga = (p) => { const x = estado.get(p); cierra(p); clearTimeout(x.fin); x.corre = false; p.classList.remove("elegida"); };
-$$(".pieza").forEach((p, n) => {
-  const x = { corre: false, abierta: false }; estado.set(p, x);
-  const sigueCursor = (e) => { const [a, b] = donde(p, e); p.style.setProperty("--mx", a); p.style.setProperty("--my", b); };
-  p.addEventListener("pointerenter", (e) => {
-    if (TACTIL || e.pointerType === "touch") return;
-    sigueCursor(e); p.classList.add("elegida");
-  });
-  p.addEventListener("pointermove", (e) => { if (!TACTIL && e.pointerType !== "touch") sigueCursor(e); });
-  p.addEventListener("pointerleave", (e) => {
-    if (!TACTIL && e.pointerType !== "touch") p.classList.remove("elegida");
-  });
-  p.addEventListener("click", (e) => {
-    /* en celular, uno que se abrió solo no cuenta como abierto: tocarlo lo pone naranja */
-    const solo = presenta && !p.classList.contains("tocada"); if (x.corre && !solo) return;
-    if (!quieto) p.animate([{ boxShadow: "0 0 0 0 rgba(255, 122, 61, .6)" }, { boxShadow: "0 0 0 16px rgba(255, 122, 61, 0)" }], { duration: 650, easing: "ease-out" });
-    const abierta = x.abierta && !solo;
-    if (presenta) presenta(n, e, abierta); else if (abierta) cierra(p); else activa(p, e.detail ? e : undefined);
-    if (!abierta) { p.classList.add("tocada"); clearTimeout(x.tono); x.tono = setTimeout(() => p.classList.remove("tocada"), TONO); } });
-});
-/* celular: sin cursor, los cuadros se presentan solos, uno a la vez, mientras están en pantalla; al tocar uno, le toca a ese */
-if (TACTIL && !quieto) {
-  const fila = $$(".pieza"); let turno = 0, reloj2;
-  presenta = (n, e, cerrar) => {
-    clearTimeout(reloj2);
-    /* tocar el que ya está abierto lo cierra; un momento después sigue el próximo */
-    if (cerrar) { cierra(fila[n]); fila[n].classList.remove("elegida"); reloj2 = setTimeout(presenta, 3500, n + 1); return; }
-    fila.forEach((p) => p.matches(".elegida, .activa") && apaga(p));
-    turno = n % fila.length;
-    const p = fila[turno], chat = p.matches(".p-chat"), ms = e ? TONO : chat ? 6600 : 8000, antes = chat || e ? 0 : ms / 2;
-    p.style.setProperty("--dur", ms + "ms"); p.getBoundingClientRect(); p.classList.add("elegida");
-    /* las fotos cambian a la mitad de la línea naranja; si la tocas, empieza de una vez */
-    if (antes) estado.get(p).espera = setTimeout(activa, antes, p); else activa(p, e?.detail ? e : undefined);
-    reloj2 = setTimeout(presenta, ms, turno + 1);
+/* la aurora del fondo no se dibuja mientras los apartados la tapan completa */
+const apTodo = $(".ap"), apFondo = $(".fondo");
+const apTapa = () => { const c = apTodo.getBoundingClientRect(), v = c.top <= 0 && c.bottom >= innerHeight ? "hidden" : ""; if (apFondo.style.visibility !== v) apFondo.style.visibility = v; };
+addEventListener("scroll", apTapa, { passive: true }); addEventListener("resize", apTapa); apTapa();
+/* carrito de K-BAR: llega rodando, se detiene y se va; solo trabaja mientras se ve */
+const kb = $(".ap-kb"), kbC = $(".ap-kb-c"), kbCa = $(".ap-kb-ca"), kbL = document.querySelectorAll(".ap-kb-l img");
+if (kb && !quieto) {
+  const VUELTA = .5 / 4 * Math.PI / 60; let anda = 0, t = 0, antes = 0, giro = -1, w = 1, izq = 1, der = 1;
+  const mide = () => { const h = kbC.parentNode; w = h.offsetWidth; izq = h.offsetLeft + w * 1.4; der = kb.offsetWidth - h.offsetLeft + w * .1; };
+  const pinta = (ya) => {
+    t = (t + Math.min(50, ya - antes)) % 8600; antes = ya;
+    const a = Math.min(1, t / 2000), s = Math.max(0, Math.min(1, (t - 5200) / 2600)), q = (t - 1050) / 1000,
+      x = -Math.pow(1 - a, 3) * izq + Math.pow(s, 2.2) * der, m = q > 0 && s === 0 ? 2.4 * Math.exp(-q * 2.3) * Math.sin(q * 8.5) : 0,
+      g = ((Math.round(x / w / VUELTA) % 10) + 10) % 10;
+    kbC.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; kbCa.style.transform = `rotate(${m.toFixed(2)}deg)`;
+    if (g !== giro) { giro = g; kbL.forEach((l) => (l.style.transform = `translate3d(0,${-g * 10}%,0)`)); }
+    anda = requestAnimationFrame(pinta);
   };
-  new IntersectionObserver(([x]) => { if (x.isIntersecting) presenta(turno); else { clearTimeout(reloj2); fila.forEach(apaga); } }, { threshold: .3 }).observe($(".mosaico"));
+  new ResizeObserver(mide).observe(kb);
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(anda); if (e.isIntersecting) { mide(); antes = performance.now(); anda = requestAnimationFrame(pinta); } }).observe(kb);
 }
+/* apartados: cada cuadro se mueve solo mientras se ve; fuera de pantalla descansa, y el video se baja hasta que hace falta */
+const apSe = new IntersectionObserver((xs) => xs.forEach(({ target: t, isIntersecting: si }) => {
+  if (t.tagName !== "VIDEO") return t.classList.toggle("ap-off", !si);
+  if (!si || quieto || navigator.connection?.saveData) return t.pause();
+  if (!t.src) t.src = innerWidth < 700 ? "img/ap/cel-" + t.dataset.src.split("/").pop() : t.dataset.src;
+  t.play().catch(() => {});
+}), { rootMargin: "80px" });
+$$(".ap [data-anim]").forEach((e) => apSe.observe(e));
+if (!quieto) setInterval(() => $$(".ap-inv:not(.ap-off) .ap-num").forEach((e) => { const n = e.textContent - 1; e.textContent = n < e.dataset.a ? e.dataset.de : n; }), 900);
 
 /* planes: el fondo toma el color del plan que estás viendo */
 const secPlanes = $("#planes"), planes = $$(".es-plan");
@@ -854,7 +791,7 @@ const wa = (t) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
 const PLANES = ["Ver los planes", "#planes"], PERSONA = ["Escribir por WhatsApp", wa("Hola, vengo del asistente de Alewox y tengo una duda")], FORMA = ["Llenar el formulario", "https://alewox.com/formulario/"];
 const RESP = [
   [/solo.*negocio|para negocio|personal|proyecto|escuela/, "No es solo para negocios. Es para digitalizarte: tu negocio, tu proyecto, tu marca personal o lo que quieras."],
-  [/conviene|recomiend|cual (plan|me)|cual es mejor|no se cual|diferencia/, "Depende de lo que quieras lograr:\n\nEsencial: verte profesional, con página a la medida en 3 días.\nPRO: vender más, con modelos 3D, más fotos y videos, y asistente de WhatsApp las 24 horas.\nÉlite: todo incluido, con video tipo comercial y ajustes ilimitados.", PLANES],
+  [/conviene|recomiend|cual (plan|me)|cual es mejor|no se cual|diferencia/, "Depende de lo que quieras lograr:\n\nEsencial: verte profesional, con página a la medida en 3 días.\nPRO: vender más, con modelos 3D, más fotos y videos, y asistente de WhatsApp las 24 horas.\nÉlite: todo incluido, con 18 videos y ajustes ilimitados.", PLANES],
   [/pago|pagar|paypal|tarjeta|deposit|transfer|anticip/, "Pagas con PayPal o tarjeta, en un solo pago. La mensualidad empieza cuando terminan tus meses incluidos. Al pagar te mandamos una muestra gratis.", PLANES],
   [/mensual|al mes|cada mes|renta|cancel|minimo|contrato/, "Cada plan trae meses incluidos: Esencial 1, PRO 2 y Élite 3. Después son $10, $20 o $30 USD al mes, con hospedaje, soporte, cambios y contenido nuevo. No hay tiempo mínimo."],
   [/dominio|\.com|correo|email|mail/, "Esencial y PRO traen dominio .com y correo propio por 1 año, y Élite por 2. Después se renueva por $25 USD al año, con el correo incluido."],
